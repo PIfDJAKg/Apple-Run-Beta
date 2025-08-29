@@ -1,4 +1,4 @@
-[gd_scene load_steps=48 format=3 uid="uid://sxhax6lahymf"]
+[gd_scene load_steps=49 format=3 uid="uid://sxhax6lahymf"]
 
 [ext_resource type="Texture2D" uid="uid://bx0d0ldy3h06d" path="res://assets/textures/Clouds.png" id="1_e23ap"]
 [ext_resource type="Texture2D" uid="uid://dqeh7r7tfso4o" path="res://assets/textures/Hills_bg.png" id="2_sn23y"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://c565mvbikk3es" path="res://assets/textures/UI/Logo.png" id="7_6gvf8"]
 [ext_resource type="Script" uid="uid://bukt07fq8ixs2" path="res://menu_btns.gd" id="7_itnin"]
 [ext_resource type="Texture2D" uid="uid://c34cdf2pd80k0" path="res://assets/textures/UI/menu_black2.png" id="9_itnin"]
+[ext_resource type="AudioStream" uid="uid://c3hmbn2x28dm" path="res://assets/music/1272765_Apple-Run---Menu-OST(1).mp3" id="10_wvo6i"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6gvf8"]
 atlas = ExtResource("1_e23ap")
@@ -486,6 +487,11 @@ offset_bottom = 40.0
 position = Vector2(960, 540)
 scale = Vector2(6, 6)
 texture = ExtResource("9_itnin")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_wvo6i")
+autoplay = true
+bus = &"Music"
 
 [connection signal="pressed" from="MenuGUI/Buttons/Exit_btn" to="MenuGUI/Buttons" method="_on_exit_btn_pressed"]
 [connection signal="pressed" from="MenuGUI/Buttons/Telegram_btn" to="MenuGUI/Buttons" method="_on_telegram_btn_pressed"]
