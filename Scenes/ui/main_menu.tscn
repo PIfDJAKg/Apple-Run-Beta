@@ -1,3 +1,156 @@
-[gd_scene format=3 uid="uid://sxhax6lahymf"]
+[gd_scene load_steps=13 format=3 uid="uid://sxhax6lahymf"]
 
-[node name="MainMenu" type="Node2D"]
+[ext_resource type="Texture2D" uid="uid://dy5xdxegvpwlp" path="res://assets/textures/Clouds.png" id="1_e23ap"]
+[ext_resource type="Texture2D" uid="uid://ck4nyg2yfn4nm" path="res://assets/textures/Hills_bg.png" id="2_sn23y"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_baxwh"]
+atlas = ExtResource("1_e23ap")
+region = Rect2(0, 0, 320, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1u1h3"]
+atlas = ExtResource("1_e23ap")
+region = Rect2(0, 90, 320, 85)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0js1b"]
+atlas = ExtResource("2_sn23y")
+region = Rect2(0, 387, 384, 142)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iug37"]
+atlas = ExtResource("2_sn23y")
+region = Rect2(0, 0, 384, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6gvf8"]
+atlas = ExtResource("2_sn23y")
+region = Rect2(0, 106, 384, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_itnin"]
+atlas = ExtResource("2_sn23y")
+region = Rect2(0, 207, 384, 94)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wvo6i"]
+atlas = ExtResource("2_sn23y")
+region = Rect2(0, 302, 384, 85)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iiquc"]
+atlas = ExtResource("2_sn23y")
+region = Rect2(0, 530, 380, 67)
+
+[sub_resource type="Gradient" id="Gradient_ll7s5"]
+offsets = PackedFloat32Array(0, 0.441558, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0.694805, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_7b74l"]
+gradient = SubResource("Gradient_ll7s5")
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Parralax" type="Node2D" parent="."]
+position = Vector2(0, 128)
+
+[node name="ColorRect" type="ColorRect" parent="Parralax"]
+offset_left = -2982.0
+offset_top = -1641.0
+offset_right = 6856.0
+offset_bottom = 3246.0
+color = Color(0.447059, 0.694118, 1, 1)
+
+[node name="Clouds_1" type="Parallax2D" parent="Parralax"]
+repeat_size = Vector2(1920, 1080)
+autoscroll = Vector2(-60, 0)
+
+[node name="TextureRect" type="TextureRect" parent="Parralax/Clouds_1"]
+offset_top = -192.0
+offset_right = 320.0
+offset_bottom = -102.0
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_baxwh")
+
+[node name="Clouds_2" type="Parallax2D" parent="Parralax"]
+repeat_size = Vector2(1920, 1080)
+autoscroll = Vector2(-60, 0)
+
+[node name="TextureRect" type="TextureRect" parent="Parralax/Clouds_2"]
+offset_top = -248.0
+offset_right = 320.0
+offset_bottom = -158.0
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_1u1h3")
+
+[node name="Mountines" type="Parallax2D" parent="Parralax"]
+repeat_size = Vector2(2304, 1080)
+autoscroll = Vector2(-60, 0)
+
+[node name="TextureRect" type="TextureRect" parent="Parralax/Mountines"]
+offset_top = 224.0
+offset_right = 384.0
+offset_bottom = 366.0
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_0js1b")
+
+[node name="Hill_1" type="Parallax2D" parent="Parralax"]
+repeat_size = Vector2(2304, 1080)
+autoscroll = Vector2(-60, 0)
+
+[node name="TextureRect" type="TextureRect" parent="Parralax/Hill_1"]
+offset_top = 440.0
+offset_right = 384.0
+offset_bottom = 546.0
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_iug37")
+
+[node name="Hill_2" type="Parallax2D" parent="Parralax"]
+repeat_size = Vector2(2304, 1080)
+autoscroll = Vector2(-60, 0)
+
+[node name="TextureRect" type="TextureRect" parent="Parralax/Hill_2"]
+offset_top = 464.0
+offset_right = 384.0
+offset_bottom = 564.0
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_6gvf8")
+
+[node name="Hill_3" type="Parallax2D" parent="Parralax"]
+repeat_size = Vector2(2304, 1080)
+autoscroll = Vector2(-60, 0)
+
+[node name="TextureRect" type="TextureRect" parent="Parralax/Hill_3"]
+offset_top = 494.0
+offset_right = 384.0
+offset_bottom = 588.0
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_itnin")
+
+[node name="Hill_4" type="Parallax2D" parent="Parralax"]
+repeat_size = Vector2(2304, 1080)
+autoscroll = Vector2(-60, 0)
+
+[node name="TextureRect" type="TextureRect" parent="Parralax/Hill_4"]
+offset_top = 548.0
+offset_right = 384.0
+offset_bottom = 633.0
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_wvo6i")
+
+[node name="Ground" type="Parallax2D" parent="Parralax"]
+repeat_size = Vector2(2280, 1080)
+autoscroll = Vector2(-60, 0)
+
+[node name="TextureRect" type="TextureRect" parent="Parralax/Ground"]
+offset_top = 676.0
+offset_right = 380.0
+offset_bottom = 743.0
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_iiquc")
+
+[node name="TextureRect" type="TextureRect" parent="Parralax"]
+offset_left = 1.0
+offset_top = 1077.0
+offset_right = 359.0
+offset_bottom = 2996.0
+rotation = -1.57079
+texture = SubResource("GradientTexture1D_7b74l")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(960, 540)
