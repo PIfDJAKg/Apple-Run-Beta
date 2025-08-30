@@ -1,6 +1,34 @@
-[gd_resource type="SpriteFrames" load_steps=12 format=3 uid="uid://k3qj6wv7dnkw"]
+[gd_resource type="SpriteFrames" load_steps=19 format=3 uid="uid://k3qj6wv7dnkw"]
 
 [ext_resource type="Texture2D" uid="uid://bcvo2eti5ij6k" path="res://assets/textures/skins/Apple_Sprites.png" id="1_can1o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b0cnm"]
+atlas = ExtResource("1_can1o")
+region = Rect2(175, 29, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6gduc"]
+atlas = ExtResource("1_can1o")
+region = Rect2(210, 29, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_litbt"]
+atlas = ExtResource("1_can1o")
+region = Rect2(245, 29, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_514mp"]
+atlas = ExtResource("1_can1o")
+region = Rect2(280, 29, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6f0jn"]
+atlas = ExtResource("1_can1o")
+region = Rect2(35, 29, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a50ch"]
+atlas = ExtResource("1_can1o")
+region = Rect2(70, 29, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_htgnc"]
+atlas = ExtResource("1_can1o")
+region = Rect2(0, 29, 35, 29)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_can1o"]
 atlas = ExtResource("1_can1o")
@@ -44,6 +72,42 @@ region = Rect2(315, 0, 35, 29)
 
 [resource]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b0cnm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6gduc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_litbt")
+}, {
+"duration": 10000.0,
+"texture": SubResource("AtlasTexture_514mp")
+}],
+"loop": true,
+"name": &"damage",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6f0jn")
+}, {
+"duration": 1000.0,
+"texture": SubResource("AtlasTexture_a50ch")
+}],
+"loop": true,
+"name": &"fall",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_htgnc")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_can1o")

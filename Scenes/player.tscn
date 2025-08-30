@@ -14,7 +14,7 @@ metadata/_edit_horizontal_guides_ = [87.0]
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
 scale = Vector2(6, 6)
 sprite_frames = ExtResource("1_v0iea")
-animation = &"run"
+animation = &"fall"
 
 [node name="Collision" type="CollisionShape2D" parent="."]
 position = Vector2(3, 26)
