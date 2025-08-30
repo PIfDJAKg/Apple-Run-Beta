@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://cxy2c7ncu4sh8"]
+
+[ext_resource type="Script" uid="uid://c1wemfqle8dmh" path="res://Scripts/player.gd" id="1_cvnsp"]
+[ext_resource type="SpriteFrames" uid="uid://k3qj6wv7dnkw" path="res://skins/green.tres" id="1_v0iea"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cvnsp"]
+radius = 60.0
+height = 122.0
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_cvnsp")
+metadata/_edit_horizontal_guides_ = [87.0]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+scale = Vector2(6, 6)
+sprite_frames = ExtResource("1_v0iea")
+animation = &"run"
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(3, 26)
+shape = SubResource("CapsuleShape2D_cvnsp")

@@ -1,6 +1,14 @@
-[gd_scene load_steps=2 format=3 uid="uid://bpo3620js850p"]
+[gd_scene load_steps=6 format=3 uid="uid://bpo3620js850p"]
 
 [ext_resource type="PackedScene" uid="uid://cwndlc0m4tugh" path="res://Scenes/other/parralax_bg.tscn" id="1_6srt2"]
+[ext_resource type="PackedScene" uid="uid://cxy2c7ncu4sh8" path="res://Scenes/player.tscn" id="2_x8f4u"]
+[ext_resource type="PackedScene" path="res://Scenes/other/parallax_fg.tscn" id="3_55fpi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6srt2"]
+size = Vector2(3061, 29)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x8f4u"]
+size = Vector2(32, 282.5)
 
 [node name="Plains_Game" type="Node2D"]
 
@@ -8,3 +16,18 @@
 
 [node name="Camera" type="Camera2D" parent="."]
 position = Vector2(960, 540)
+
+[node name="Parallax_FG" parent="." instance=ExtResource("3_55fpi")]
+
+[node name="Floor_collision" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor_collision"]
+position = Vector2(982.5, 836.5)
+shape = SubResource("RectangleShape2D_6srt2")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Floor_collision"]
+position = Vector2(434, 696)
+shape = SubResource("RectangleShape2D_x8f4u")
+
+[node name="Player" parent="." instance=ExtResource("2_x8f4u")]
+position = Vector2(507, 735)
