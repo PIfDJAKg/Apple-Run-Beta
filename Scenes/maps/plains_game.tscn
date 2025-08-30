@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cwndlc0m4tugh" path="res://Scenes/other/parralax_bg.tscn" id="1_6srt2"]
 [ext_resource type="PackedScene" uid="uid://cxy2c7ncu4sh8" path="res://Scenes/player.tscn" id="2_x8f4u"]
-[ext_resource type="PackedScene" path="res://Scenes/other/parallax_fg.tscn" id="3_55fpi"]
+[ext_resource type="PackedScene" uid="uid://ciepvvuomy1ha" path="res://Scenes/other/parallax_fg.tscn" id="3_55fpi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6srt2"]
 size = Vector2(3061, 29)

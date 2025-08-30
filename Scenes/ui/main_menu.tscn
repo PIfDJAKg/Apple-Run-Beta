@@ -1,4 +1,4 @@
-[gd_scene load_steps=49 format=3 uid="uid://sxhax6lahymf"]
+[gd_scene load_steps=48 format=3 uid="uid://sxhax6lahymf"]
 
 [ext_resource type="Texture2D" uid="uid://bx0d0ldy3h06d" path="res://assets/textures/Clouds.png" id="1_e23ap"]
 [ext_resource type="Texture2D" uid="uid://dqeh7r7tfso4o" path="res://assets/textures/Hills_bg.png" id="2_sn23y"]
@@ -7,7 +7,6 @@
 [ext_resource type="Texture2D" uid="uid://dvn80i4hsoudn" path="res://assets/textures/UI/menu_black3.png" id="4_iug37"]
 [ext_resource type="Texture2D" uid="uid://7xdyvdngvr5s" path="res://assets/textures/UI/Texts_rus.png" id="5_0js1b"]
 [ext_resource type="Texture2D" uid="uid://c565mvbikk3es" path="res://assets/textures/UI/Logo.png" id="7_6gvf8"]
-[ext_resource type="Script" path="res://menu_btns.gd" id="7_itnin"]
 [ext_resource type="Texture2D" uid="uid://c34cdf2pd80k0" path="res://assets/textures/UI/menu_black2.png" id="9_itnin"]
 [ext_resource type="AudioStream" uid="uid://c3hmbn2x28dm" path="res://assets/music/1272765_Apple-Run---Menu-OST(1).mp3" id="10_wvo6i"]
 
@@ -314,7 +313,6 @@ offset_left = 1188.0
 offset_top = 24.0
 offset_right = 1896.0
 offset_bottom = 1056.0
-script = ExtResource("7_itnin")
 
 [node name="Play_btn" type="TextureButton" parent="MenuGUI/Buttons"]
 layout_mode = 1
