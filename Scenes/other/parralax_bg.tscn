@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://cwndlc0m4tugh"]
+
+[node name="ParralaxBG" type="Node2D"]
+
+[node name="Parallax2D" type="Parallax2D" parent="."]
