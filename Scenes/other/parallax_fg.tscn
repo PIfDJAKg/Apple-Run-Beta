@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://ciepvvuomy1ha"]
+
+[ext_resource type="Texture2D" uid="uid://dqeh7r7tfso4o" path="res://assets/textures/Hills_bg.png" id="1_263g3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_14wbp"]
+atlas = ExtResource("1_263g3")
+region = Rect2(0, 432, 400, 48)
+
+[sub_resource type="Gradient" id="Gradient_e23ap"]
+colors = PackedColorArray(0, 0, 0, 0.784314, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_a5bka"]
+gradient = SubResource("Gradient_e23ap")
+width = 100
+
+[node name="Parallax_FG" type="Node2D"]
+
+[node name="FG" type="Parallax2D" parent="."]
+repeat_size = Vector2(2280, 0)
+
+[node name="TextureRect" type="TextureRect" parent="FG"]
+offset_top = 792.0
+offset_right = 400.0
+offset_bottom = 840.0
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_14wbp")
+
+[node name="TextureRect3" type="TextureRect" parent="FG"]
+offset_top = 1080.0
+offset_right = 186.0
+offset_bottom = 3360.0
+rotation = -1.5708
+texture = SubResource("GradientTexture1D_a5bka")
