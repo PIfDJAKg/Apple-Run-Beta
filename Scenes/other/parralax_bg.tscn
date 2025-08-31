@@ -1,8 +1,9 @@
-[gd_scene load_steps=11 format=3 uid="uid://cwndlc0m4tugh"]
+[gd_scene load_steps=12 format=3 uid="uid://cwndlc0m4tugh"]
 
 [ext_resource type="Texture2D" uid="uid://dqeh7r7tfso4o" path="res://assets/textures/Hills_bg.png" id="1_l2pqu"]
 [ext_resource type="Texture2D" uid="uid://bx0d0ldy3h06d" path="res://assets/textures/Clouds.png" id="1_uclm5"]
 [ext_resource type="Script" uid="uid://bu3xakmjpvfpt" path="res://Scripts/scrolling_parallax.gd" id="1_wo5qq"]
+[ext_resource type="Texture2D" uid="uid://brs3chxthq6j" path="res://assets/textures/Sun.png" id="2_ngdvl"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sox5b"]
 atlas = ExtResource("1_uclm5")
@@ -34,13 +35,13 @@ region = Rect2(0, 363, 384, 69)
 
 [node name="ParralaxBG" type="Node2D"]
 script = ExtResource("1_wo5qq")
-Clouds_one = 0.08
-Clouds_two = 0.08
-Mountains = 0.14
-Hills_one = 0.25
-Hills_two = 0.33
-Hills_three = 0.44
-Hills_four = 0.84
+base_scale = 300
+Clouds_one = 0.01
+Clouds_two = 0.02
+Mountains = 0.1
+Hills_one = 0.4
+Hills_two = 0.7
+Hills_four = 1.3
 
 [node name="ColorRect" type="ColorRect" parent="."]
 offset_left = -3332.0
@@ -48,6 +49,14 @@ offset_top = -1746.0
 offset_right = 6506.0
 offset_bottom = 3141.0
 color = Color(0.447059, 0.694118, 1, 1)
+
+[node name="Sun" type="TextureRect" parent="."]
+offset_left = 1410.0
+offset_top = 186.0
+offset_right = 1435.0
+offset_bottom = 211.0
+scale = Vector2(6, 6)
+texture = ExtResource("2_ngdvl")
 
 [node name="Clouds 1" type="Parallax2D" parent="."]
 repeat_size = Vector2(1920, 0)

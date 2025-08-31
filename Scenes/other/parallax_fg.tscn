@@ -17,6 +17,7 @@ width = 100
 
 [node name="FG" type="Parallax2D" parent="."]
 repeat_size = Vector2(2280, 0)
+autoscroll = Vector2(-700, 0)
 
 [node name="TextureRect" type="TextureRect" parent="FG"]
 offset_top = 792.0

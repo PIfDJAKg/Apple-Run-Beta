@@ -1,6 +1,7 @@
-[gd_scene load_steps=49 format=3 uid="uid://sxhax6lahymf"]
+[gd_scene load_steps=50 format=3 uid="uid://sxhax6lahymf"]
 
 [ext_resource type="Texture2D" uid="uid://bx0d0ldy3h06d" path="res://assets/textures/Clouds.png" id="1_e23ap"]
+[ext_resource type="Texture2D" uid="uid://brs3chxthq6j" path="res://assets/textures/Sun.png" id="1_iiquc"]
 [ext_resource type="Texture2D" uid="uid://dqeh7r7tfso4o" path="res://assets/textures/Hills_bg.png" id="2_sn23y"]
 [ext_resource type="Texture2D" uid="uid://danj2w8ud1pkw" path="res://assets/textures/UI/menu_black1.png" id="3_sn23y"]
 [ext_resource type="Texture2D" uid="uid://bxm0fidynsgaj" path="res://assets/textures/UI/Buttons.png" id="4_1u1h3"]
@@ -176,6 +177,14 @@ offset_right = 6856.0
 offset_bottom = 3246.0
 color = Color(0.447059, 0.694118, 1, 1)
 
+[node name="Sun" type="TextureRect" parent="Parralax"]
+offset_left = 1410.0
+offset_top = 58.0
+offset_right = 1435.0
+offset_bottom = 83.0
+scale = Vector2(6, 6)
+texture = ExtResource("1_iiquc")
+
 [node name="Clouds_1" type="Parallax2D" parent="Parralax"]
 repeat_size = Vector2(1920, 0)
 autoscroll = Vector2(-2, 0)
@@ -200,7 +209,7 @@ texture = SubResource("AtlasTexture_iug37")
 
 [node name="Mountines" type="Parallax2D" parent="Parralax"]
 repeat_size = Vector2(2304, 0)
-autoscroll = Vector2(-20, 0)
+autoscroll = Vector2(-16, 0)
 
 [node name="TextureRect" type="TextureRect" parent="Parralax/Mountines"]
 offset_top = 226.0
@@ -493,6 +502,7 @@ stream = ExtResource("10_wvo6i")
 autoplay = true
 bus = &"Music"
 
+[connection signal="pressed" from="MenuGUI/Buttons/Play_btn" to="MenuGUI/Buttons" method="_on_play_btn_pressed"]
 [connection signal="pressed" from="MenuGUI/Buttons/Exit_btn" to="MenuGUI/Buttons" method="_on_exit_btn_pressed"]
 [connection signal="pressed" from="MenuGUI/Buttons/Telegram_btn" to="MenuGUI/Buttons" method="_on_telegram_btn_pressed"]
 [connection signal="pressed" from="MenuGUI/Buttons/YouTube_btn" to="MenuGUI/Buttons" method="_on_you_tube_btn_pressed"]
