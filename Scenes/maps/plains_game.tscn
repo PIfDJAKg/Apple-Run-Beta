@@ -1,11 +1,17 @@
-[gd_scene load_steps=6 format=3 uid="uid://bpo3620js850p"]
+[gd_scene load_steps=9 format=3 uid="uid://bpo3620js850p"]
 
 [ext_resource type="PackedScene" uid="uid://cwndlc0m4tugh" path="res://Scenes/other/parralax_bg.tscn" id="1_6srt2"]
 [ext_resource type="PackedScene" uid="uid://cxy2c7ncu4sh8" path="res://Scenes/player.tscn" id="2_x8f4u"]
+[ext_resource type="Script" uid="uid://c3h05hdafh1vc" path="res://Scripts/shadow.gd" id="3_44yao"]
 [ext_resource type="PackedScene" uid="uid://ciepvvuomy1ha" path="res://Scenes/other/parallax_fg.tscn" id="3_55fpi"]
+[ext_resource type="Texture2D" uid="uid://c3w15npbytkr0" path="res://assets/textures/Objects.png" id="4_kpgfe"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q7cug"]
+atlas = ExtResource("4_kpgfe")
+region = Rect2(0, 13, 25, 6)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6srt2"]
-size = Vector2(3061, 29)
+size = Vector2(5228, 29)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x8f4u"]
 size = Vector2(32, 282.5)
@@ -20,15 +26,26 @@ position = Vector2(960, 540)
 
 [node name="Parallax_FG" parent="." instance=ExtResource("3_55fpi")]
 
+[node name="shadow" type="Node2D" parent="."]
+position = Vector2(711, 822)
+script = ExtResource("3_44yao")
+
+[node name="Sprite2D" type="Sprite2D" parent="shadow"]
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_q7cug")
+
+[node name="player" type="Node2D" parent="."]
+position = Vector2(723, 735)
+
+[node name="Player" parent="player" instance=ExtResource("2_x8f4u")]
+
 [node name="Floor_collision" type="StaticBody2D" parent="."]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Floor_collision"]
-position = Vector2(982.5, 836.5)
+position = Vector2(2066, 836.5)
 shape = SubResource("RectangleShape2D_6srt2")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Floor_collision"]
 position = Vector2(650, 696)
 shape = SubResource("RectangleShape2D_x8f4u")
-
-[node name="Player" parent="." instance=ExtResource("2_x8f4u")]
-position = Vector2(723, 735)
