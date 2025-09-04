@@ -14,6 +14,16 @@ extends Node2D
 func _ready() -> void:
 	_change_scale()
 	
+func _process(delta: float) -> void:
+	if GlobalScript.stop_game and $"Clouds 1".autoscroll.x != 0:
+		$"Clouds 1".autoscroll.x = 0
+		$"Clouds 2".autoscroll.x = 0
+		$"Mountains".autoscroll.x = 0
+		$"Hills 1".autoscroll.x = 0
+		$"Hills 2".autoscroll.x = 0
+		$"Hills 3".autoscroll.x = 0
+		$"Hills 4".autoscroll.x = 0
+	
 func _change_scale() -> void:
 	$"Clouds 1".autoscroll.x = -base_scale * Clouds_one
 	$"Clouds 2".autoscroll.x = -base_scale * Clouds_two

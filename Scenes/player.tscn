@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://cxy2c7ncu4sh8"]
+[gd_scene load_steps=5 format=3 uid="uid://cxy2c7ncu4sh8"]
 
 [ext_resource type="Script" uid="uid://c1wemfqle8dmh" path="res://Scripts/player.gd" id="1_cvnsp"]
 [ext_resource type="SpriteFrames" uid="uid://k3qj6wv7dnkw" path="res://skins/green.tres" id="1_v0iea"]
@@ -6,6 +6,10 @@
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cvnsp"]
 radius = 60.0
 height = 122.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6t5aa"]
+radius = 65.0
+height = 130.0
 
 [node name="Player" type="CharacterBody2D"]
 script = ExtResource("1_cvnsp")
@@ -19,3 +23,12 @@ animation = &"run"
 [node name="Collision" type="CollisionShape2D" parent="."]
 position = Vector2(3, 26)
 shape = SubResource("CapsuleShape2D_cvnsp")
+
+[node name="Area_collision" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area_collision"]
+position = Vector2(3, 26)
+rotation = -1.57079
+shape = SubResource("CapsuleShape2D_6t5aa")
+
+[connection signal="body_entered" from="Area_collision" to="." method="_on_area_collision_body_entered"]

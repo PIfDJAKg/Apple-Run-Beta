@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://bux3rtw5yqws3"]
+
+[ext_resource type="Texture2D" uid="uid://c3w15npbytkr0" path="res://assets/textures/Objects.png" id="1_8nfpe"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s82ni"]
+atlas = ExtResource("1_8nfpe")
+region = Rect2(0, 38, 73, 27)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n1gwi"]
+size = Vector2(186, 31)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c5psr"]
+size = Vector2(192, 114.5)
+
+[node name="stump_node" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -81)
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_s82ni")
+
+[node name="save_zone" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="save_zone"]
+position = Vector2(-75, -104.5)
+shape = SubResource("RectangleShape2D_n1gwi")
+
+[node name="stump" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="stump"]
+position = Vector2(-75, -57.25)
+shape = SubResource("RectangleShape2D_c5psr")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="stump"]
+polygon = PackedVector2Array(27, -57, 51, -89, 81, -89, 91, -77, 95, -83, 117, -84, 139, -66, 172, -83, 200, -83, 213, -69, 218, -53, 218, -31, 218, 0, 26, -1)

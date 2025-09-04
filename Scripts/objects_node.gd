@@ -14,6 +14,14 @@ func _clear_object_list() -> void:
 		hiden_objects.append(earsed_object)
 	earse_objects_list.clear()
 
+func _spawn_new_stump() -> void:
+	randomize()
+	var stump := _get_some_hidden_object("stump")
+	stump.global_position = $objects.global_position + Vector2(210, 0)
+	
+	$Objects_Spawn_Timer.wait_time = 1.6
+	$Objects_Spawn_Timer.start()
+	
 func _spawn_new_rock() -> void:
 	randomize()
 	var rock := _get_random_hidden_object("rock")
@@ -28,7 +36,7 @@ func _spawn_new_log() -> void:
 	var sign_obj := _get_some_hidden_object("sign")
 	sign_obj.global_position = $objects.global_position
 	
-	$Objects_Spawn_Timer.wait_time = 3.0
+	$Objects_Spawn_Timer.wait_time = 2.0
 	$Objects_Spawn_Timer.start()
 	
 
@@ -69,20 +77,24 @@ func _get_some_hidden_object(Object_prefix: String) -> Node2D:
 	return current_object
 
 func _process(delta: float) -> void:
-	for current_object in objects_on_scene:
-		if current_object.global_position.x > -500:
-			current_object.global_position.x -= move_speed * delta
-		else:
-			earse_objects_list.append(current_object)
-	_clear_object_list()
+	if not GlobalScript.stop_game:
+		for current_object in objects_on_scene:
+			if current_object.global_position.x > -500:
+				current_object.global_position.x -= move_speed * delta
+			else:
+				earse_objects_list.append(current_object)
+		_clear_object_list()
 
 func _spawn_random_object() -> void:
 	randomize()
 	var random_chance: int = randf_range(0, 200)
 	if random_chance >= 0 and random_chance <= 175:
 		_spawn_new_rock()
-	elif random_chance >= 176 and random_chance <= 200:
-		_spawn_new_log()	
+	elif random_chance >= 176 and random_chance <= 184:
+		_spawn_new_log()
+	elif random_chance >= 185 and random_chance <= 200:
+		_spawn_new_stump()
 
 func _on_objects_spawn_timer_timeout() -> void:
-	_spawn_random_object()
+	if not GlobalScript.stop_game:
+		_spawn_random_object()

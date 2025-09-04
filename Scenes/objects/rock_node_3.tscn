@@ -17,4 +17,5 @@ texture = SubResource("AtlasTexture_km5in")
 position = Vector2(0, -5.5)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="rock"]
+position = Vector2(0, -0.166667)
 polygon = PackedVector2Array(-5.83333, -0.333334, 1.5, -5.16667, 5.66667, -5.16667, 8.83333, -1, 8.83333, 3.5, -5.83333, 3.5)

@@ -1,5 +1,6 @@
-[gd_scene load_steps=5 format=3 uid="uid://ciepvvuomy1ha"]
+[gd_scene load_steps=6 format=3 uid="uid://ciepvvuomy1ha"]
 
+[ext_resource type="Script" uid="uid://cj1dufurpvr5w" path="res://Scripts/parallax_fg.gd" id="1_14wbp"]
 [ext_resource type="Texture2D" uid="uid://dqeh7r7tfso4o" path="res://assets/textures/Hills_bg.png" id="1_263g3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_14wbp"]
@@ -14,6 +15,7 @@ gradient = SubResource("Gradient_e23ap")
 width = 100
 
 [node name="Parallax_FG" type="Node2D"]
+script = ExtResource("1_14wbp")
 
 [node name="FG" type="Parallax2D" parent="."]
 repeat_size = Vector2(2280, 0)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://bpo3620js850p"]
+[gd_scene load_steps=17 format=3 uid="uid://bpo3620js850p"]
 
 [ext_resource type="PackedScene" uid="uid://cwndlc0m4tugh" path="res://Scenes/other/parralax_bg.tscn" id="1_6srt2"]
 [ext_resource type="PackedScene" uid="uid://cxy2c7ncu4sh8" path="res://Scenes/player.tscn" id="2_x8f4u"]
@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://nr6xmljgk7im" path="res://Scenes/objects/rock_node_4.tscn" id="10_wskqj"]
 [ext_resource type="PackedScene" uid="uid://bi3nmbcst6poq" path="res://Scenes/objects/Log_node.tscn" id="11_3ulyl"]
 [ext_resource type="PackedScene" uid="uid://mv2ae4jqdeff" path="res://Scenes/objects/warning_sign.tscn" id="12_d1pvs"]
+[ext_resource type="PackedScene" uid="uid://bux3rtw5yqws3" path="res://Scenes/objects/stump.tscn" id="12_wskqj"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q7cug"]
 atlas = ExtResource("4_kpgfe")
@@ -54,7 +55,7 @@ shape = SubResource("RectangleShape2D_x8f4u")
 [node name="objects_node" type="Node2D" parent="." node_paths=PackedStringArray("hiden_objects")]
 position = Vector2(2605, 840)
 script = ExtResource("6_v1vxq")
-hiden_objects = [NodePath("objects/Rock_node1"), NodePath("objects/Rock_node2"), NodePath("objects/Rock_node3"), NodePath("objects/Rock_node4"), NodePath("objects/Rock_node5"), NodePath("objects/Rock_node6"), NodePath("objects/Rock_node7"), NodePath("objects/Rock_node8"), NodePath("objects/Rock_node9"), NodePath("objects/Rock_node10"), NodePath("objects/Rock_node11"), NodePath("objects/Rock_node12"), NodePath("objects/Log_node"), NodePath("objects/Warning_Sign")]
+hiden_objects = [NodePath("objects/Rock_node1"), NodePath("objects/Rock_node2"), NodePath("objects/Rock_node3"), NodePath("objects/Rock_node4"), NodePath("objects/Rock_node5"), NodePath("objects/Rock_node6"), NodePath("objects/Rock_node7"), NodePath("objects/Rock_node8"), NodePath("objects/Rock_node9"), NodePath("objects/Rock_node10"), NodePath("objects/Rock_node11"), NodePath("objects/Rock_node12"), NodePath("objects/Log_node"), NodePath("objects/Warning_Sign"), NodePath("objects/stump_node")]
 move_speed = 700
 
 [node name="objects" type="Node2D" parent="objects_node"]
@@ -100,6 +101,9 @@ position = Vector2(-1720, -2952)
 
 [node name="Log_node" parent="objects_node/objects" instance=ExtResource("11_3ulyl")]
 position = Vector2(-1543, -2776)
+
+[node name="stump_node" parent="objects_node/objects" instance=ExtResource("12_wskqj")]
+position = Vector2(-1232, -2774)
 
 [node name="Objects_Spawn_Timer" type="Timer" parent="objects_node"]
 wait_time = 1.5
