@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://bpo3620js850p"]
+[gd_scene load_steps=16 format=3 uid="uid://bpo3620js850p"]
 
 [ext_resource type="PackedScene" uid="uid://cwndlc0m4tugh" path="res://Scenes/other/parralax_bg.tscn" id="1_6srt2"]
 [ext_resource type="PackedScene" uid="uid://cxy2c7ncu4sh8" path="res://Scenes/player.tscn" id="2_x8f4u"]
@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://gq2b15la0hwb" path="res://Scenes/objects/rock_node_3.tscn" id="9_d1pvs"]
 [ext_resource type="PackedScene" uid="uid://nr6xmljgk7im" path="res://Scenes/objects/rock_node_4.tscn" id="10_wskqj"]
 [ext_resource type="PackedScene" uid="uid://bi3nmbcst6poq" path="res://Scenes/objects/Log_node.tscn" id="11_3ulyl"]
+[ext_resource type="PackedScene" uid="uid://mv2ae4jqdeff" path="res://Scenes/objects/warning_sign.tscn" id="12_d1pvs"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q7cug"]
 atlas = ExtResource("4_kpgfe")
@@ -40,11 +41,6 @@ script = ExtResource("3_44yao")
 scale = Vector2(6, 6)
 texture = SubResource("AtlasTexture_q7cug")
 
-[node name="player" type="Node2D" parent="."]
-position = Vector2(723, 735)
-
-[node name="Player" parent="player" instance=ExtResource("2_x8f4u")]
-
 [node name="Floor_collision" type="StaticBody2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Floor_collision"]
@@ -58,10 +54,13 @@ shape = SubResource("RectangleShape2D_x8f4u")
 [node name="objects_node" type="Node2D" parent="." node_paths=PackedStringArray("hiden_objects")]
 position = Vector2(2605, 840)
 script = ExtResource("6_v1vxq")
-hiden_objects = [NodePath("objects/Rock_node1"), NodePath("objects/Rock_node2"), NodePath("objects/Rock_node3"), NodePath("objects/Rock_node4"), NodePath("objects/Rock_node5"), NodePath("objects/Rock_node6"), NodePath("objects/Rock_node7"), NodePath("objects/Rock_node8"), NodePath("objects/Rock_node9"), NodePath("objects/Rock_node10"), NodePath("objects/Rock_node11"), NodePath("objects/Rock_node12"), NodePath("objects/Log_node")]
+hiden_objects = [NodePath("objects/Rock_node1"), NodePath("objects/Rock_node2"), NodePath("objects/Rock_node3"), NodePath("objects/Rock_node4"), NodePath("objects/Rock_node5"), NodePath("objects/Rock_node6"), NodePath("objects/Rock_node7"), NodePath("objects/Rock_node8"), NodePath("objects/Rock_node9"), NodePath("objects/Rock_node10"), NodePath("objects/Rock_node11"), NodePath("objects/Rock_node12"), NodePath("objects/Log_node"), NodePath("objects/Warning_Sign")]
 move_speed = 700
 
 [node name="objects" type="Node2D" parent="objects_node"]
+
+[node name="Warning_Sign" parent="objects_node/objects" instance=ExtResource("12_d1pvs")]
+position = Vector2(-1532, -2927)
 
 [node name="Rock_node1" parent="objects_node/objects" instance=ExtResource("6_kpgfe")]
 position = Vector2(-2153, -2820)
@@ -104,5 +103,10 @@ position = Vector2(-1543, -2776)
 
 [node name="Objects_Spawn_Timer" type="Timer" parent="objects_node"]
 wait_time = 1.5
+
+[node name="player" type="Node2D" parent="."]
+position = Vector2(723, 735)
+
+[node name="Player" parent="player" instance=ExtResource("2_x8f4u")]
 
 [connection signal="timeout" from="objects_node/Objects_Spawn_Timer" to="objects_node" method="_on_objects_spawn_timer_timeout"]

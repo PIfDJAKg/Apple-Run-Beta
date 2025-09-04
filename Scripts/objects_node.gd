@@ -22,17 +22,15 @@ func _spawn_new_rock() -> void:
 	$Objects_Spawn_Timer.start()
 
 func _spawn_new_log() -> void:
-	#if _get_some_hidden_object("log"):
-	#	if _get_some_hidden_object("log").global_position.x < -200:
-	randomize()
-	var log := _get_some_hidden_object("log")
-	log.global_position = $objects.global_position + Vector2(800, 0)
-	$Objects_Spawn_Timer.wait_time = 2.0
+	var log_obj := _get_some_hidden_object("log")
+	log_obj.global_position = $objects.global_position + Vector2(1300, 0)
+	
+	var sign_obj := _get_some_hidden_object("sign")
+	sign_obj.global_position = $objects.global_position
+	
+	$Objects_Spawn_Timer.wait_time = 3.0
 	$Objects_Spawn_Timer.start()
-	#	else:
-	#		$Objects_Spawn_Timer.start(2.0)
-	#else:
-	#	$Objects_Spawn_Timer.start(2.0)
+	
 
 func _get_random_hidden_object(Object_prefix: String) -> Node2D:
 	# Получиние случайного объекта из списка спрятанных объектов

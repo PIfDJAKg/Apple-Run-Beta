@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://mv2ae4jqdeff"]
+
+[ext_resource type="Texture2D" uid="uid://c3w15npbytkr0" path="res://assets/textures/Objects.png" id="1_je8j7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_emxp6"]
+atlas = ExtResource("1_je8j7")
+region = Rect2(108, 1, 22, 36)
+
+[node name="Warning_Sign" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -108)
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_emxp6")
