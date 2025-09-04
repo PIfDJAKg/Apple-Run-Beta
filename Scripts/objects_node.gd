@@ -1,0 +1,90 @@
+extends Node2D
+
+@export var objects_on_scene: Array[Node]
+@export var hiden_objects: Array[Node]
+@export var move_speed: int = 600
+var earse_objects_list: Array[Node] = []
+
+func _ready() -> void:
+	_spawn_new_rock()
+
+func _clear_object_list() -> void:
+	for earsed_object in earse_objects_list:
+		objects_on_scene.erase(earsed_object)
+		hiden_objects.append(earsed_object)
+	earse_objects_list.clear()
+
+func _spawn_new_rock() -> void:
+	randomize()
+	var rock := _get_random_hidden_object("rock")
+	rock.global_position = $objects.global_position
+	$Objects_Spawn_Timer.wait_time = randf_range(0.6, 1.3)
+	$Objects_Spawn_Timer.start()
+
+func _spawn_new_log() -> void:
+	#if _get_some_hidden_object("log"):
+	#	if _get_some_hidden_object("log").global_position.x < -200:
+	randomize()
+	var log := _get_some_hidden_object("log")
+	log.global_position = $objects.global_position + Vector2(800, 0)
+	$Objects_Spawn_Timer.wait_time = 2.0
+	$Objects_Spawn_Timer.start()
+	#	else:
+	#		$Objects_Spawn_Timer.start(2.0)
+	#else:
+	#	$Objects_Spawn_Timer.start(2.0)
+
+func _get_random_hidden_object(Object_prefix: String) -> Node2D:
+	# Получиние случайного объекта из списка спрятанных объектов
+	# Путем получения randi_range значения и поиска его в списке
+	
+	randomize() # обновление рандомизации
+	
+	# получение случайного числа от 0 до последнего в списке
+	var object_index := randi_range(0, len(hiden_objects) - 1)
+	var current_object := hiden_objects[object_index]
+	
+	# пока объект не удовлетворяет условию
+	while Object_prefix.to_lower() not in current_object.name.to_lower():
+		# получение случайного числа от 0 до последнего в списке
+		randomize()
+		object_index = randi_range(0, len(hiden_objects) - 1)
+		current_object = hiden_objects[object_index]
+	
+	# перемещение между списками объекта
+	hiden_objects.erase(current_object)
+	objects_on_scene.append(current_object)
+	return current_object
+
+func _get_some_hidden_object(Object_prefix: String) -> Node2D:
+	var object_index := 0
+	var current_object := hiden_objects[object_index]
+	while Object_prefix.to_lower() not in current_object.name.to_lower():
+		object_index += 1
+		if object_index <= len(hiden_objects) - 1:
+			current_object = hiden_objects[object_index]
+		else:
+			print("В списке не найден искомый объект с префиксом: \"" + Object_prefix + "\"")
+			break
+	hiden_objects.erase(current_object)
+	objects_on_scene.append(current_object)
+	return current_object
+
+func _process(delta: float) -> void:
+	for current_object in objects_on_scene:
+		if current_object.global_position.x > -500:
+			current_object.global_position.x -= move_speed * delta
+		else:
+			earse_objects_list.append(current_object)
+	_clear_object_list()
+
+func _spawn_random_object() -> void:
+	randomize()
+	var random_chance: int = randf_range(0, 200)
+	if random_chance >= 0 and random_chance <= 175:
+		_spawn_new_rock()
+	elif random_chance >= 176 and random_chance <= 200:
+		_spawn_new_log()	
+
+func _on_objects_spawn_timer_timeout() -> void:
+	_spawn_random_object()

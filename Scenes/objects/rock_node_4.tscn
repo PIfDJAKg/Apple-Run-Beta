@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://nr6xmljgk7im"]
+
+[ext_resource type="Texture2D" uid="uid://c3w15npbytkr0" path="res://assets/textures/Objects.png" id="1_880cq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_880cq"]
+atlas = ExtResource("1_880cq")
+region = Rect2(60, 21, 26, 16)
+
+[node name="Rock_node4" type="Node2D"]
+scale = Vector2(6, 6)
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+texture = SubResource("AtlasTexture_880cq")
+
+[node name="rock" type="StaticBody2D" parent="."]
+position = Vector2(0, -8)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="rock"]
+polygon = PackedVector2Array(-8.83333, -2, -8.83333, -5, -6, -8, -0.166667, -8, 4.66667, -3, 9.83333, -3, 13, 1.16667, 13, 6, -11, 6, -11, -0.333333)

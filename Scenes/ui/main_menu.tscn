@@ -308,6 +308,7 @@ scale = Vector2(6, 6)
 texture = ExtResource("3_sn23y")
 
 [node name="Play_btn" type="TextureButton" parent="MenuGUI/Buttons/menu"]
+layout_mode = 0
 offset_left = 66.0
 offset_top = 372.0
 offset_right = 162.0
@@ -325,6 +326,7 @@ offset_bottom = 14.0
 texture = SubResource("AtlasTexture_wvo6i")
 
 [node name="Skins_btn" type="TextureButton" parent="MenuGUI/Buttons/menu"]
+layout_mode = 0
 offset_left = 66.0
 offset_top = 522.0
 offset_right = 86.0
@@ -342,6 +344,7 @@ offset_bottom = 16.0
 texture = SubResource("AtlasTexture_ajqjj")
 
 [node name="Shop_btn" type="TextureButton" parent="MenuGUI/Buttons/menu"]
+layout_mode = 0
 offset_left = 216.0
 offset_top = 522.0
 offset_right = 287.0
@@ -359,6 +362,7 @@ offset_bottom = 14.0
 texture = SubResource("AtlasTexture_51lbl")
 
 [node name="Exit_btn" type="TextureButton" parent="MenuGUI/Buttons/menu"]
+layout_mode = 0
 offset_left = 216.0
 offset_top = 822.0
 offset_right = 287.0
@@ -376,6 +380,7 @@ offset_bottom = 14.0
 texture = SubResource("AtlasTexture_ais10")
 
 [node name="Statistic_btn" type="TextureButton" parent="MenuGUI/Buttons/menu"]
+layout_mode = 0
 offset_left = 66.0
 offset_top = 672.0
 offset_right = 162.0
@@ -393,6 +398,7 @@ offset_bottom = 14.0
 texture = SubResource("AtlasTexture_2ny0m")
 
 [node name="Settings_btn" type="TextureButton" parent="MenuGUI/Buttons/menu"]
+layout_mode = 0
 offset_left = 66.0
 offset_top = 822.0
 offset_right = 86.0
@@ -438,6 +444,7 @@ scale = Vector2(6, 6)
 texture = ExtResource("4_iug37")
 
 [node name="Telegram_btn" type="TextureButton" parent="MenuGUI/Buttons/links"]
+layout_mode = 0
 offset_left = -834.0
 offset_top = 882.0
 offset_right = -814.0
@@ -455,6 +462,7 @@ offset_bottom = 16.0
 texture = SubResource("AtlasTexture_xqy38")
 
 [node name="YouTube_btn" type="TextureButton" parent="MenuGUI/Buttons/links"]
+layout_mode = 0
 offset_left = -984.0
 offset_top = 882.0
 offset_right = -964.0
@@ -472,6 +480,7 @@ offset_bottom = 15.0
 texture = SubResource("AtlasTexture_s5man")
 
 [node name="Donate_btn" type="TextureButton" parent="MenuGUI/Buttons/links"]
+layout_mode = 0
 offset_left = -1134.0
 offset_top = 882.0
 offset_right = -1114.0
