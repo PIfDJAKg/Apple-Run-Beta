@@ -4,7 +4,7 @@ extends Node2D
 
 func _process(delta: float) -> void:
 	if not GlobalScript.stop_game:
-		if global_position.x >= -300:
+		if global_position.x >= -900:
 			global_position.x -= SPEED * delta
 	elif $Sprite.is_playing():
 		$Sprite.stop()

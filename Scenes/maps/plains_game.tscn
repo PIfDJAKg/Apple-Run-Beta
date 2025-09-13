@@ -1,6 +1,7 @@
-[gd_scene load_steps=17 format=3 uid="uid://bpo3620js850p"]
+[gd_scene load_steps=21 format=3 uid="uid://bpo3620js850p"]
 
 [ext_resource type="PackedScene" uid="uid://cwndlc0m4tugh" path="res://Scenes/other/parralax_bg.tscn" id="1_6srt2"]
+[ext_resource type="Script" uid="uid://brfnebv6y51f5" path="res://Scripts/camera_zoom_fix.gd" id="2_v6yl0"]
 [ext_resource type="PackedScene" uid="uid://cxy2c7ncu4sh8" path="res://Scenes/player.tscn" id="2_x8f4u"]
 [ext_resource type="Script" uid="uid://c3h05hdafh1vc" path="res://Scripts/shadow.gd" id="3_44yao"]
 [ext_resource type="PackedScene" uid="uid://ciepvvuomy1ha" path="res://Scenes/other/parallax_fg.tscn" id="3_55fpi"]
@@ -13,16 +14,17 @@
 [ext_resource type="PackedScene" uid="uid://bi3nmbcst6poq" path="res://Scenes/objects/Log_node.tscn" id="11_3ulyl"]
 [ext_resource type="PackedScene" uid="uid://mv2ae4jqdeff" path="res://Scenes/objects/warning_sign.tscn" id="12_d1pvs"]
 [ext_resource type="PackedScene" uid="uid://bux3rtw5yqws3" path="res://Scenes/objects/stump.tscn" id="12_wskqj"]
+[ext_resource type="PackedScene" uid="uid://bb6exnxc6e2le" path="res://Scenes/objects/shifrator.tscn" id="14_fmw65"]
+[ext_resource type="PackedScene" uid="uid://b1qsq6de2cjnc" path="res://Scenes/ui/dead_menu.tscn" id="14_yc8or"]
+[ext_resource type="Script" uid="uid://tyu0vkqovexw" path="res://Scripts/phone_btn.gd" id="15_i7d1k"]
+[ext_resource type="PackedScene" uid="uid://nxw1xwkehulg" path="res://Scenes/objects/run_npc.tscn" id="18_35k87"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q7cug"]
 atlas = ExtResource("4_kpgfe")
 region = Rect2(0, 13, 25, 6)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6srt2"]
-size = Vector2(5228, 29)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_x8f4u"]
-size = Vector2(32, 282.5)
+size = Vector2(6486, 29)
 
 [node name="Plains_Game" type="Node2D"]
 
@@ -31,6 +33,7 @@ base_scale = 400
 
 [node name="Camera" type="Camera2D" parent="."]
 position = Vector2(960, 540)
+script = ExtResource("2_v6yl0")
 
 [node name="Parallax_FG" parent="." instance=ExtResource("3_55fpi")]
 
@@ -43,19 +46,21 @@ scale = Vector2(6, 6)
 texture = SubResource("AtlasTexture_q7cug")
 
 [node name="Floor_collision" type="StaticBody2D" parent="."]
+collision_layer = 15
+collision_mask = 15
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Floor_collision"]
-position = Vector2(2066, 836.5)
+position = Vector2(1437, 836.5)
 shape = SubResource("RectangleShape2D_6srt2")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Floor_collision"]
-position = Vector2(650, 696)
-shape = SubResource("RectangleShape2D_x8f4u")
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Floor_collision"]
+position = Vector2(1614, -1802)
+shape = SubResource("RectangleShape2D_6srt2")
 
 [node name="objects_node" type="Node2D" parent="." node_paths=PackedStringArray("hiden_objects")]
-position = Vector2(2605, 840)
+position = Vector2(3109, 840)
 script = ExtResource("6_v1vxq")
-hiden_objects = [NodePath("objects/Rock_node1"), NodePath("objects/Rock_node2"), NodePath("objects/Rock_node3"), NodePath("objects/Rock_node4"), NodePath("objects/Rock_node5"), NodePath("objects/Rock_node6"), NodePath("objects/Rock_node7"), NodePath("objects/Rock_node8"), NodePath("objects/Rock_node9"), NodePath("objects/Rock_node10"), NodePath("objects/Rock_node11"), NodePath("objects/Rock_node12"), NodePath("objects/Log_node"), NodePath("objects/Warning_Sign"), NodePath("objects/stump_node")]
+hiden_objects = [NodePath("objects/Rock_node1"), NodePath("objects/Rock_node2"), NodePath("objects/Rock_node3"), NodePath("objects/Rock_node4"), NodePath("objects/Rock_node5"), NodePath("objects/Rock_node6"), NodePath("objects/Rock_node7"), NodePath("objects/Rock_node8"), NodePath("objects/Rock_node9"), NodePath("objects/Rock_node10"), NodePath("objects/Rock_node11"), NodePath("objects/Rock_node12"), NodePath("objects/Log_node"), NodePath("objects/Warning_Sign"), NodePath("objects/stump_node"), NodePath("objects/Warning_Sign2"), NodePath("objects/Log_node2"), NodePath("objects/stump_node2"), NodePath("objects/shifrator"), NodePath("objects/shifrator2"), NodePath("objects/Run_NPC")]
 move_speed = 700
 
 [node name="objects" type="Node2D" parent="objects_node"]
@@ -102,8 +107,26 @@ position = Vector2(-1720, -2952)
 [node name="Log_node" parent="objects_node/objects" instance=ExtResource("11_3ulyl")]
 position = Vector2(-1543, -2776)
 
+[node name="Warning_Sign2" parent="objects_node/objects" instance=ExtResource("12_d1pvs")]
+position = Vector2(-1372, -2927)
+
+[node name="Log_node2" parent="objects_node/objects" instance=ExtResource("11_3ulyl")]
+position = Vector2(-1383, -2776)
+
 [node name="stump_node" parent="objects_node/objects" instance=ExtResource("12_wskqj")]
-position = Vector2(-1232, -2774)
+position = Vector2(-1072, -2774)
+
+[node name="stump_node2" parent="objects_node/objects" instance=ExtResource("12_wskqj")]
+position = Vector2(-1072, -2966)
+
+[node name="shifrator" parent="objects_node/objects" instance=ExtResource("14_fmw65")]
+position = Vector2(-763, -2768)
+
+[node name="shifrator2" parent="objects_node/objects" instance=ExtResource("14_fmw65")]
+position = Vector2(-627, -2768)
+
+[node name="Run_NPC" parent="objects_node/objects" instance=ExtResource("18_35k87")]
+position = Vector2(-775, -3018)
 
 [node name="Objects_Spawn_Timer" type="Timer" parent="objects_node"]
 wait_time = 1.5
@@ -113,4 +136,21 @@ position = Vector2(723, 735)
 
 [node name="Player" parent="player" instance=ExtResource("2_x8f4u")]
 
+[node name="UI" type="Node2D" parent="."]
+
+[node name="Phone_btn" type="Node2D" parent="UI"]
+visible = false
+script = ExtResource("15_i7d1k")
+
+[node name="TextureButton" type="TextureButton" parent="UI/Phone_btn"]
+offset_left = -1985.0
+offset_top = -1051.0
+offset_right = 4352.0
+offset_bottom = 1969.0
+
+[node name="Dead_menu" parent="UI" instance=ExtResource("14_yc8or")]
+visible = false
+position = Vector2(960, 546)
+
 [connection signal="timeout" from="objects_node/Objects_Spawn_Timer" to="objects_node" method="_on_objects_spawn_timer_timeout"]
+[connection signal="pressed" from="UI/Phone_btn/TextureButton" to="UI/Phone_btn" method="_on_texture_button_pressed"]

@@ -38,7 +38,20 @@ func _spawn_new_log() -> void:
 	
 	$Objects_Spawn_Timer.wait_time = 2.0
 	$Objects_Spawn_Timer.start()
+
+func _spawn_new_shifrator() -> void:
+	var shifrator_obj := _get_some_hidden_object("shifrator")
+	shifrator_obj.global_position = $objects.global_position
 	
+	$Objects_Spawn_Timer.wait_time = randf_range(0.6, 1.3)
+	$Objects_Spawn_Timer.start()
+	
+func _spawn_new_npc() -> void:
+	var npc_obj := _get_some_hidden_object("npc")
+	npc_obj.global_position = $objects.global_position + Vector2(1600, 0)
+	
+	$Objects_Spawn_Timer.wait_time = randf_range(1.8, 2.2)
+	$Objects_Spawn_Timer.start()
 
 func _get_random_hidden_object(Object_prefix: String) -> Node2D:
 	# Получиние случайного объекта из списка спрятанных объектов
@@ -79,7 +92,7 @@ func _get_some_hidden_object(Object_prefix: String) -> Node2D:
 func _process(delta: float) -> void:
 	if not GlobalScript.stop_game:
 		for current_object in objects_on_scene:
-			if current_object.global_position.x > -500:
+			if current_object.global_position.x > -900:
 				current_object.global_position.x -= move_speed * delta
 			else:
 				earse_objects_list.append(current_object)
@@ -87,13 +100,17 @@ func _process(delta: float) -> void:
 
 func _spawn_random_object() -> void:
 	randomize()
-	var random_chance: int = randf_range(0, 200)
+	var random_chance: int = randf_range(0, 210)
 	if random_chance >= 0 and random_chance <= 175:
 		_spawn_new_rock()
 	elif random_chance >= 176 and random_chance <= 184:
 		_spawn_new_log()
 	elif random_chance >= 185 and random_chance <= 200:
 		_spawn_new_stump()
+	elif random_chance >= 201 and random_chance <= 202:
+		_spawn_new_shifrator()
+	elif random_chance >= 203 and random_chance <= 210:
+		_spawn_new_npc()
 
 func _on_objects_spawn_timer_timeout() -> void:
 	if not GlobalScript.stop_game:

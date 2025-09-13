@@ -1,0 +1,53 @@
+[gd_scene load_steps=2 format=3 uid="uid://b1qsq6de2cjnc"]
+
+[ext_resource type="Script" uid="uid://bgplgrljvq5vm" path="res://Scripts/dead_menu.gd" id="1_u88bi"]
+
+[node name="Dead_menu" type="Node2D"]
+script = ExtResource("1_u88bi")
+
+[node name="buttons" type="Node2D" parent="."]
+
+[node name="menu" type="Button" parent="buttons"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -167.0
+offset_top = 68.0
+offset_right = 166.0
+offset_bottom = 124.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "в меню"
+
+[node name="retry" type="Button" parent="buttons"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -56.0
+offset_top = -3.0
+offset_right = 166.0
+offset_bottom = 53.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "занаво"
+
+[node name="settings" type="Button" parent="buttons"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -167.0
+offset_top = -3.0
+offset_right = -73.0
+offset_bottom = 53.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "хуй"
+
+[connection signal="pressed" from="buttons/menu" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="buttons/retry" to="." method="_on_retry_pressed"]

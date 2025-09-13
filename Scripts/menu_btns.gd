@@ -1,5 +1,8 @@
 extends Control
 
+func _ready() -> void:
+	_set_to_positions()
+
 #Закрытие игры
 func _on_exit_btn_pressed() -> void:
 	get_tree().quit()
@@ -11,7 +14,14 @@ func _on_telegram_btn_pressed() -> void:
 #Открытие ссылки ютуб
 func _on_you_tube_btn_pressed() -> void:
 	OS.shell_open("https://www.youtube.com/@ndeshka")
-
+ 
 #Запуск игры
 func _on_play_btn_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/maps/plains_game.tscn")
+
+func _set_to_positions():
+	var screen_size := DisplayServer.window_get_size()
+	var visible_weight = screen_size.x / $"../../Camera2D".zoom.y
+
+	$menu.global_position.x = (1920 + ((visible_weight - 1920) / 2)) - 20
+	$links.global_position.x = (0 - (visible_weight - 1920) / 2) + 20

@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 @export var skin_name := "yellow"
 @export var JUMP_VELOCITY := -1200
-var hindrances: Array[String] = ["rock", "log", "npc", "stump"]
+var hindrances: Array[String] = ["rock", "log", "run_npc", "stump"]
 var jumps_count := 0
 
 func _input(event: InputEvent) -> void:
@@ -27,8 +27,7 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 
 func _on_area_collision_body_entered(body: Node2D) -> void:
-	if body.name in hindrances:
+	if body.name.to_lower() in hindrances:
 		GlobalScript.stop_game = true
 		$Sprite.play("damage")
-		#await get_tree().create_timer(0.5).timeout
-		#get_tree().paused = true
+		$"../../UI/Dead_menu".visible = true

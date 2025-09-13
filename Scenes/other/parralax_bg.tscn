@@ -60,6 +60,7 @@ texture = ExtResource("2_ngdvl")
 
 [node name="Clouds 1" type="Parallax2D" parent="."]
 repeat_size = Vector2(1920, 0)
+repeat_times = 6
 
 [node name="TextureRect" type="TextureRect" parent="Clouds 1"]
 offset_top = -90.0
@@ -70,6 +71,7 @@ texture = SubResource("AtlasTexture_sox5b")
 
 [node name="Clouds 2" type="Parallax2D" parent="."]
 repeat_size = Vector2(1920, 0)
+repeat_times = 6
 
 [node name="TextureRect" type="TextureRect" parent="Clouds 2"]
 offset_top = 36.0
@@ -80,6 +82,7 @@ texture = SubResource("AtlasTexture_sg122")
 
 [node name="Mountains" type="Parallax2D" parent="."]
 repeat_size = Vector2(2304, 0)
+repeat_times = 6
 
 [node name="TextureRect" type="TextureRect" parent="Mountains"]
 offset_top = 324.0
@@ -90,6 +93,7 @@ texture = SubResource("AtlasTexture_l2pqu")
 
 [node name="Hills 1" type="Parallax2D" parent="."]
 repeat_size = Vector2(2304, 0)
+repeat_times = 6
 
 [node name="TextureRect" type="TextureRect" parent="Hills 1"]
 offset_top = 582.0
@@ -100,6 +104,7 @@ texture = SubResource("AtlasTexture_wo5qq")
 
 [node name="Hills 2" type="Parallax2D" parent="."]
 repeat_size = Vector2(2304, 0)
+repeat_times = 6
 
 [node name="TextureRect" type="TextureRect" parent="Hills 2"]
 offset_top = 606.0
@@ -110,6 +115,7 @@ texture = SubResource("AtlasTexture_ngdvl")
 
 [node name="Hills 3" type="Parallax2D" parent="."]
 repeat_size = Vector2(2304, 0)
+repeat_times = 6
 
 [node name="TextureRect" type="TextureRect" parent="Hills 3"]
 offset_top = 630.0
@@ -120,6 +126,7 @@ texture = SubResource("AtlasTexture_cmjql")
 
 [node name="Hills 4" type="Parallax2D" parent="."]
 repeat_size = Vector2(2304, 0)
+repeat_times = 6
 
 [node name="TextureRect" type="TextureRect" parent="Hills 4"]
 offset_top = 666.0
