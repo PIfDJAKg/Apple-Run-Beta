@@ -7,7 +7,7 @@ atlas = ExtResource("1_8nfpe")
 region = Rect2(0, 38, 73, 27)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n1gwi"]
-size = Vector2(186, 31)
+size = Vector2(186, 49)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c5psr"]
 size = Vector2(192, 114.5)
@@ -22,7 +22,7 @@ texture = SubResource("AtlasTexture_s82ni")
 [node name="save_zone" type="StaticBody2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="save_zone"]
-position = Vector2(-75, -104.5)
+position = Vector2(-75, -113.5)
 shape = SubResource("RectangleShape2D_n1gwi")
 
 [node name="stump" type="StaticBody2D" parent="."]

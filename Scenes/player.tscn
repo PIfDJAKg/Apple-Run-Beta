@@ -4,11 +4,11 @@
 [ext_resource type="SpriteFrames" uid="uid://k3qj6wv7dnkw" path="res://skins/green.tres" id="1_v0iea"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cvnsp"]
-radius = 60.0
-height = 122.0
+radius = 51.0
+height = 120.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6t5aa"]
-radius = 65.0
+radius = 57.0
 height = 130.0
 
 [node name="Player" type="CharacterBody2D"]
@@ -18,15 +18,18 @@ script = ExtResource("1_cvnsp")
 scale = Vector2(6, 6)
 sprite_frames = ExtResource("1_v0iea")
 animation = &"run"
+frame = 6
+frame_progress = 0.439467
 
 [node name="Collision" type="CollisionShape2D" parent="."]
-position = Vector2(3, 26)
+position = Vector2(3, 18)
+rotation = -1.5708
 shape = SubResource("CapsuleShape2D_cvnsp")
 
 [node name="Area_collision" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area_collision"]
-position = Vector2(3, 26)
+position = Vector2(3, 18)
 rotation = -1.57079
 shape = SubResource("CapsuleShape2D_6t5aa")
 
