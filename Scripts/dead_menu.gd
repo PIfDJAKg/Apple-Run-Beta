@@ -2,6 +2,7 @@ extends Node2D
 
 func _ready() -> void:
 	_set_to_positions()
+	$AnimationPlayer.play("disable_blure")
 
 func _on_retry_pressed() -> void:
 	GlobalScript.stop_game = false

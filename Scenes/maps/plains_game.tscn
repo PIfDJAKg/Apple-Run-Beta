@@ -205,6 +205,9 @@ position = Vector2(-747, -3031)
 [node name="Objects_Spawn_Timer" type="Timer" parent="objects_node"]
 wait_time = 1.5
 
+[node name="cooldown_timer" type="Timer" parent="objects_node"]
+wait_time = 0.6
+
 [node name="player" type="Node2D" parent="."]
 position = Vector2(723, 735)
 
@@ -255,4 +258,5 @@ libraries = {
 }
 
 [connection signal="timeout" from="objects_node/Objects_Spawn_Timer" to="objects_node" method="_on_objects_spawn_timer_timeout"]
+[connection signal="timeout" from="objects_node/cooldown_timer" to="objects_node" method="_on_cooldown_timer_timeout"]
 [connection signal="pressed" from="UI/Phone_btn/TextureButton" to="UI/Phone_btn" method="_on_texture_button_pressed"]

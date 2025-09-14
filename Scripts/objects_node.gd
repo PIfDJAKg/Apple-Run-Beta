@@ -1,5 +1,7 @@
 extends Node2D
 
+var cooldown := false
+
 @export var objects_on_scene: Array[Node]
 @export var hiden_objects: Array[Node]
 @export var move_speed: int = 600
@@ -103,19 +105,29 @@ func _process(delta: float) -> void:
 		_clear_object_list()
 
 func _spawn_random_object() -> void:
-	randomize()
-	var random_chance: int = randf_range(0, 220)
-	if random_chance >= 0 and random_chance <= 175:
-		_spawn_new_rock()
-	elif random_chance >= 176 and random_chance <= 184:
-		_spawn_new_log()
-	elif random_chance >= 185 and random_chance <= 200:
-		_spawn_new_stump()
-	elif random_chance >= 201 and random_chance <= 202:
-		_spawn_new_shifrator()
-	elif random_chance >= 203 and random_chance <= 220: #215
-		_spawn_new_npc()
+	if !cooldown:
+		randomize()
+		var random_chance: int = randf_range(0, 220)
+		if random_chance >= 0 and random_chance <= 175:
+			_spawn_new_rock()
+		elif random_chance >= 176 and random_chance <= 184:
+			_spawn_new_log()
+		elif random_chance >= 185 and random_chance <= 200:
+			_spawn_new_stump()
+		elif random_chance >= 201 and random_chance <= 202:
+			_spawn_new_shifrator()
+		elif random_chance >= 203 and random_chance <= 220: #215
+			_spawn_new_npc()
+		
+		cooldown = true
+		$cooldown_timer.start(0.6)
+	else:
+		$Objects_Spawn_Timer.wait_time = 0.7
+		$Objects_Spawn_Timer.start()
 
 func _on_objects_spawn_timer_timeout() -> void:
 	if not GlobalScript.stop_game:
 		_spawn_random_object()
+
+func _on_cooldown_timer_timeout() -> void:
+	cooldown = false
