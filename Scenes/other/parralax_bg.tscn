@@ -42,6 +42,7 @@ Mountains = 0.1
 Hills_one = 0.4
 Hills_two = 0.7
 Hills_four = 1.3
+metadata/_edit_vertical_guides_ = [1932.0]
 
 [node name="ColorRect" type="ColorRect" parent="."]
 offset_left = -3332.0
@@ -81,7 +82,7 @@ scale = Vector2(6, 6)
 texture = SubResource("AtlasTexture_sg122")
 
 [node name="Mountains" type="Parallax2D" parent="."]
-repeat_size = Vector2(2304, 0)
+repeat_size = Vector2(2297.96, 0)
 repeat_times = 6
 
 [node name="TextureRect" type="TextureRect" parent="Mountains"]

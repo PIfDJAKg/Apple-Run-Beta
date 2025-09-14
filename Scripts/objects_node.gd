@@ -31,6 +31,9 @@ func _spawn_new_rock() -> void:
 
 func _spawn_new_log() -> void:
 	var log_obj := _get_some_hidden_object("log")
+	
+	if !log_obj: _spawn_new_rock()
+	
 	log_obj.global_position = $objects.global_position + Vector2(1300, 0)
 	
 	var sign_obj := _get_some_hidden_object("sign")
@@ -48,6 +51,9 @@ func _spawn_new_shifrator() -> void:
 	
 func _spawn_new_npc() -> void:
 	var npc_obj := _get_some_hidden_object("npc")
+	
+	if !npc_obj: _spawn_new_rock()
+	
 	npc_obj.global_position = $objects.global_position + Vector2(1600, 0)
 	
 	$Objects_Spawn_Timer.wait_time = randf_range(1.8, 2.2)
@@ -100,7 +106,7 @@ func _process(delta: float) -> void:
 
 func _spawn_random_object() -> void:
 	randomize()
-	var random_chance: int = randf_range(0, 210)
+	var random_chance: int = randf_range(0, 220)
 	if random_chance >= 0 and random_chance <= 175:
 		_spawn_new_rock()
 	elif random_chance >= 176 and random_chance <= 184:
@@ -109,7 +115,7 @@ func _spawn_random_object() -> void:
 		_spawn_new_stump()
 	elif random_chance >= 201 and random_chance <= 202:
 		_spawn_new_shifrator()
-	elif random_chance >= 203 and random_chance <= 210:
+	elif random_chance >= 203 and random_chance <= 220: #215
 		_spawn_new_npc()
 
 func _on_objects_spawn_timer_timeout() -> void:

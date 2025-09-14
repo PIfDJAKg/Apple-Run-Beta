@@ -18,11 +18,9 @@ script = ExtResource("1_cvnsp")
 scale = Vector2(6, 6)
 sprite_frames = ExtResource("1_v0iea")
 animation = &"run"
-frame = 6
-frame_progress = 0.439467
 
 [node name="Collision" type="CollisionShape2D" parent="."]
-position = Vector2(3, 18)
+position = Vector2(3, 17.745)
 rotation = -1.5708
 shape = SubResource("CapsuleShape2D_cvnsp")
 

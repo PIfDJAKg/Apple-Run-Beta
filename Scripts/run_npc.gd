@@ -3,10 +3,14 @@ extends CharacterBody2D
 @export var SPEED: int = 350
 var died: = false
 #var skin_array: Array = ["red", "green", "yellow"]
-@export var JUMP_VELOCITY := -1380
+@export var JUMP_VELOCITY := -1200
 
 func _ready() -> void:
 	$Sprite.play("run")
+
+func _process(delta: float) -> void:
+	$Shadow.position.x = position.y
+	$Shadow.position.y = - position.y
 
 func _physics_process(delta: float) -> void:
 	if !GlobalScript.stop_game:
@@ -20,8 +24,8 @@ func _physics_process(delta: float) -> void:
 				if collider.name.to_lower() == "player" and is_on_floor():
 					velocity.y = JUMP_VELOCITY
 					$Sprite.play("jump")
-			
-			if is_on_floor():
+					
+			if is_on_floor() and velocity.y == 0:
 				$Sprite.play("run")
 					
 			if velocity.y > 0:

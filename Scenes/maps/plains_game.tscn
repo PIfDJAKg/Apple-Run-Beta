@@ -45,18 +45,6 @@ script = ExtResource("3_44yao")
 scale = Vector2(6, 6)
 texture = SubResource("AtlasTexture_q7cug")
 
-[node name="Floor_collision" type="StaticBody2D" parent="."]
-collision_layer = 15
-collision_mask = 15
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor_collision"]
-position = Vector2(1437, 827.5)
-shape = SubResource("RectangleShape2D_6srt2")
-
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="Floor_collision"]
-position = Vector2(1614, -1802)
-shape = SubResource("RectangleShape2D_6srt2")
-
 [node name="objects_node" type="Node2D" parent="." node_paths=PackedStringArray("hiden_objects")]
 position = Vector2(3109, 840)
 script = ExtResource("6_v1vxq")
@@ -126,7 +114,7 @@ position = Vector2(-763, -2768)
 position = Vector2(-627, -2768)
 
 [node name="Run_NPC" parent="objects_node/objects" instance=ExtResource("18_35k87")]
-position = Vector2(-775, -3018)
+position = Vector2(-747, -3031)
 
 [node name="Objects_Spawn_Timer" type="Timer" parent="objects_node"]
 wait_time = 1.5
@@ -135,6 +123,23 @@ wait_time = 1.5
 position = Vector2(723, 735)
 
 [node name="Player" parent="player" instance=ExtResource("2_x8f4u")]
+
+[node name="Floor_collision" type="StaticBody2D" parent="."]
+collision_layer = 15
+collision_mask = 15
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor_collision"]
+position = Vector2(1437, 827.5)
+shape = SubResource("RectangleShape2D_6srt2")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Floor_collision"]
+position = Vector2(1614, -1802)
+shape = SubResource("RectangleShape2D_6srt2")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Floor_collision"]
+position = Vector2(-36, -5006)
+rotation = 1.57079
+shape = SubResource("RectangleShape2D_6srt2")
 
 [node name="UI" type="Node2D" parent="."]
 

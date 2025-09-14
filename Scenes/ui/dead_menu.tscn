@@ -33,7 +33,7 @@ offset_right = 166.0
 offset_bottom = 53.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "занаво"
+text = "текст по умолчанию"
 
 [node name="settings" type="Button" parent="buttons"]
 anchors_preset = 8
@@ -47,7 +47,7 @@ offset_right = -73.0
 offset_bottom = 53.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "хуй"
+text = "текст"
 
 [connection signal="pressed" from="buttons/menu" to="." method="_on_menu_pressed"]
 [connection signal="pressed" from="buttons/retry" to="." method="_on_retry_pressed"]
