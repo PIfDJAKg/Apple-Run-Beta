@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://bpo3620js850p"]
+[gd_scene load_steps=25 format=3 uid="uid://bpo3620js850p"]
 
 [ext_resource type="PackedScene" uid="uid://cwndlc0m4tugh" path="res://Scenes/other/parralax_bg.tscn" id="1_6srt2"]
 [ext_resource type="Script" uid="uid://brfnebv6y51f5" path="res://Scripts/camera_zoom_fix.gd" id="2_v6yl0"]
@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://b1qsq6de2cjnc" path="res://Scenes/ui/dead_menu.tscn" id="14_yc8or"]
 [ext_resource type="Script" uid="uid://tyu0vkqovexw" path="res://Scripts/phone_btn.gd" id="15_i7d1k"]
 [ext_resource type="PackedScene" uid="uid://nxw1xwkehulg" path="res://Scenes/objects/run_npc.tscn" id="18_35k87"]
+[ext_resource type="AudioStream" uid="uid://ddngofk8um65b" path="res://assets/music/1275533_Apple-Run---Plains-Theme-O(1).mp3" id="19_w78ak"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q7cug"]
 atlas = ExtResource("4_kpgfe")
@@ -25,6 +26,91 @@ region = Rect2(0, 13, 25, 6)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6srt2"]
 size = Vector2(6486, 47)
+
+[sub_resource type="Animation" id="Animation_1idxa"]
+resource_name = "music_off"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:volume_db")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-13.117, -44.442]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:pitch_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.01]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(4),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_avk3d"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:volume_db")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-13.117]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:pitch_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h88vp"]
+_data = {
+&"RESET": SubResource("Animation_avk3d"),
+&"music_off": SubResource("Animation_1idxa")
+}
 
 [node name="Plains_Game" type="Node2D"]
 
@@ -156,6 +242,17 @@ offset_bottom = 1969.0
 [node name="Dead_menu" parent="UI" instance=ExtResource("14_yc8or")]
 visible = false
 position = Vector2(960, 540)
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("19_w78ak")
+volume_db = -13.117
+autoplay = true
+bus = &"Music"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Music"]
+libraries = {
+&"": SubResource("AnimationLibrary_h88vp")
+}
 
 [connection signal="timeout" from="objects_node/Objects_Spawn_Timer" to="objects_node" method="_on_objects_spawn_timer_timeout"]
 [connection signal="pressed" from="UI/Phone_btn/TextureButton" to="UI/Phone_btn" method="_on_texture_button_pressed"]

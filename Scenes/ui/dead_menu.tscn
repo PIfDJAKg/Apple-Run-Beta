@@ -1,9 +1,16 @@
-[gd_scene load_steps=17 format=3 uid="uid://b1qsq6de2cjnc"]
+[gd_scene load_steps=22 format=3 uid="uid://b1qsq6de2cjnc"]
 
 [ext_resource type="Script" uid="uid://bgplgrljvq5vm" path="res://Scripts/dead_menu.gd" id="1_u88bi"]
 [ext_resource type="Texture2D" uid="uid://danj2w8ud1pkw" path="res://assets/textures/UI/menu_black1.png" id="2_n0137"]
 [ext_resource type="Texture2D" uid="uid://bxm0fidynsgaj" path="res://assets/textures/UI/Buttons.png" id="3_gvyor"]
 [ext_resource type="Texture2D" uid="uid://7xdyvdngvr5s" path="res://assets/textures/UI/Texts_rus.png" id="4_fpvit"]
+[ext_resource type="Shader" uid="uid://bpnqokv2astkd" path="res://Scripts/blur.gdshader" id="5_5vivy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yo0lp"]
+shader = ExtResource("5_5vivy")
+shader_parameter/blur_amount = 0.0
+shader_parameter/mix_amount = 0.0
+shader_parameter/color_over = Color(0, 0, 0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fpvit"]
 atlas = ExtResource("3_gvyor")
@@ -53,14 +60,107 @@ region = Rect2(0, 166, 20, 10)
 atlas = ExtResource("4_fpvit")
 region = Rect2(0, 123, 18, 9)
 
+[sub_resource type="Animation" id="Animation_fpvit"]
+resource_name = "open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Buttons:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(400, 0), Vector2(-352, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:material:shader_parameter/blur_amount")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ColorRect:material:shader_parameter/mix_amount")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.2]
+}
+
+[sub_resource type="Animation" id="Animation_5vivy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Buttons:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(856, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:material:shader_parameter/blur_amount")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ColorRect:material:shader_parameter/mix_amount")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yo0lp"]
+_data = {
+&"RESET": SubResource("Animation_5vivy"),
+&"open": SubResource("Animation_fpvit")
+}
+
 [node name="Dead_menu" type="Node2D"]
 script = ExtResource("1_u88bi")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_yo0lp")
+offset_left = -4364.0
+offset_top = -1976.0
+offset_right = 4631.0
+offset_bottom = 2311.0
 
 [node name="Buttons" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
+offset_left = 400.0
+offset_right = 440.0
 offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Buttons"]
 modulate = Color(1, 1, 1, 0.784314)
@@ -76,6 +176,7 @@ offset_bottom = 14.0
 scale = Vector2(6, 6)
 texture_normal = SubResource("AtlasTexture_fpvit")
 texture_pressed = SubResource("AtlasTexture_5vivy")
+metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect" type="TextureRect" parent="Buttons/Retry"]
 layout_mode = 0
@@ -84,6 +185,7 @@ offset_top = 5.0
 offset_right = 50.6667
 offset_bottom = 14.0
 texture = SubResource("AtlasTexture_yo0lp")
+metadata/_edit_use_anchors_ = true
 
 [node name="Settings" type="TextureButton" parent="Buttons"]
 layout_mode = 0
@@ -94,6 +196,7 @@ offset_bottom = 14.0
 scale = Vector2(6, 6)
 texture_normal = SubResource("AtlasTexture_sdy3c")
 texture_pressed = SubResource("AtlasTexture_y77nt")
+metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect" type="TextureRect" parent="Buttons/Settings"]
 layout_mode = 0
@@ -102,6 +205,7 @@ offset_top = 2.0
 offset_right = 17.0
 offset_bottom = 16.0
 texture = SubResource("AtlasTexture_pgohy")
+metadata/_edit_use_anchors_ = true
 
 [node name="Back" type="TextureButton" parent="Buttons"]
 layout_mode = 0
@@ -112,6 +216,7 @@ offset_bottom = 164.0
 scale = Vector2(6, 6)
 texture_normal = SubResource("AtlasTexture_r8y06")
 texture_pressed = SubResource("AtlasTexture_mb03m")
+metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect" type="TextureRect" parent="Buttons/Back"]
 layout_mode = 0
@@ -120,6 +225,7 @@ offset_top = 4.66667
 offset_right = 63.6667
 offset_bottom = 13.6667
 texture = SubResource("AtlasTexture_3kk8e")
+metadata/_edit_use_anchors_ = true
 
 [node name="Record" type="TextureRect" parent="Buttons"]
 layout_mode = 0
@@ -129,14 +235,17 @@ offset_right = -256.0
 offset_bottom = -76.0
 scale = Vector2(6, 6)
 texture = SubResource("AtlasTexture_pijsb")
+metadata/_edit_use_anchors_ = true
 
 [node name="Score" type="TextureRect" parent="Buttons"]
+layout_mode = 0
 offset_left = -288.0
 offset_top = -174.0
 offset_right = -268.0
 offset_bottom = -164.0
 scale = Vector2(6, 6)
 texture = SubResource("AtlasTexture_r8cyy")
+metadata/_edit_use_anchors_ = true
 
 [node name="Ups" type="TextureRect" parent="Buttons"]
 layout_mode = 1
@@ -153,6 +262,12 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(6, 6)
 texture = SubResource("AtlasTexture_jigpt")
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_yo0lp")
+}
 
 [connection signal="pressed" from="Buttons/Retry" to="." method="_on_retry_pressed"]
 [connection signal="pressed" from="Buttons/Back" to="." method="_on_back_pressed"]

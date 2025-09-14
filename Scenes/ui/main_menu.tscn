@@ -1,10 +1,11 @@
-[gd_scene load_steps=51 format=3 uid="uid://sxhax6lahymf"]
+[gd_scene load_steps=53 format=3 uid="uid://sxhax6lahymf"]
 
 [ext_resource type="Texture2D" uid="uid://bx0d0ldy3h06d" path="res://assets/textures/Clouds.png" id="1_e23ap"]
 [ext_resource type="Texture2D" uid="uid://brs3chxthq6j" path="res://assets/textures/Sun.png" id="1_iiquc"]
 [ext_resource type="Texture2D" uid="uid://dqeh7r7tfso4o" path="res://assets/textures/Hills_bg.png" id="2_sn23y"]
 [ext_resource type="Texture2D" uid="uid://danj2w8ud1pkw" path="res://assets/textures/UI/menu_black1.png" id="3_sn23y"]
 [ext_resource type="Texture2D" uid="uid://bxm0fidynsgaj" path="res://assets/textures/UI/Buttons.png" id="4_1u1h3"]
+[ext_resource type="Shader" uid="uid://bpnqokv2astkd" path="res://Scripts/blur.gdshader" id="4_7b74l"]
 [ext_resource type="Texture2D" uid="uid://dvn80i4hsoudn" path="res://assets/textures/UI/menu_black3.png" id="4_iug37"]
 [ext_resource type="Script" uid="uid://brfnebv6y51f5" path="res://Scripts/camera_zoom_fix.gd" id="4_ll7s5"]
 [ext_resource type="Texture2D" uid="uid://7xdyvdngvr5s" path="res://assets/textures/UI/Texts_rus.png" id="5_0js1b"]
@@ -51,6 +52,12 @@ colors = PackedColorArray(0, 0, 0, 0.784314, 0, 0, 0, 0)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_sn23y"]
 gradient = SubResource("Gradient_e23ap")
 width = 100
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ajqjj"]
+shader = ExtResource("4_7b74l")
+shader_parameter/blur_amount = 0.0
+shader_parameter/mix_amount = 0.0
+shader_parameter/color_over = Color(0, 0, 0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_itnin"]
 atlas = ExtResource("4_1u1h3")
@@ -288,6 +295,13 @@ offset_right = 186.0
 offset_bottom = 3232.0
 rotation = -1.5708
 texture = SubResource("GradientTexture1D_sn23y")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_ajqjj")
+offset_left = -4364.0
+offset_top = -1976.0
+offset_right = 4631.0
+offset_bottom = 2311.0
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(960, 540)

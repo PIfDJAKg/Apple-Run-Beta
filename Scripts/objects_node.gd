@@ -52,8 +52,6 @@ func _spawn_new_shifrator() -> void:
 func _spawn_new_npc() -> void:
 	var npc_obj := _get_some_hidden_object("npc")
 	
-	if !npc_obj: _spawn_new_rock()
-	
 	npc_obj.global_position = $objects.global_position + Vector2(1600, 0)
 	
 	$Objects_Spawn_Timer.wait_time = randf_range(1.8, 2.2)

@@ -30,4 +30,6 @@ func _on_area_collision_body_entered(body: Node2D) -> void:
 	if body.name.to_lower() in hindrances:
 		GlobalScript.stop_game = true
 		$Sprite.play("damage")
-		$"../../UI/Dead_menu".visible = true
+		$"../../Music/AnimationPlayer".play("music_off")
+		await get_tree().create_timer(2).timeout
+		$"../../UI/Dead_menu"._open()
