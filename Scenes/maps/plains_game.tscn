@@ -155,7 +155,7 @@ offset_bottom = 1969.0
 
 [node name="Dead_menu" parent="UI" instance=ExtResource("14_yc8or")]
 visible = false
-position = Vector2(960, 546)
+position = Vector2(960, 540)
 
 [connection signal="timeout" from="objects_node/Objects_Spawn_Timer" to="objects_node" method="_on_objects_spawn_timer_timeout"]
 [connection signal="pressed" from="UI/Phone_btn/TextureButton" to="UI/Phone_btn" method="_on_texture_button_pressed"]
