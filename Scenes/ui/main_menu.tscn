@@ -298,6 +298,7 @@ texture = SubResource("GradientTexture1D_sn23y")
 
 [node name="ColorRect" type="ColorRect" parent="."]
 material = SubResource("ShaderMaterial_ajqjj")
+layout_mode = 0
 offset_left = -4364.0
 offset_top = -1976.0
 offset_right = 4631.0

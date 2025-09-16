@@ -17,32 +17,46 @@ func _clear_object_list() -> void:
 	earse_objects_list.clear()
 
 func _spawn_new_stump() -> void:
-	randomize()
-	var stump := _get_some_hidden_object("stump")
-	stump.global_position = $objects.global_position + Vector2(210, 0)
-	
-	$Objects_Spawn_Timer.wait_time = 1.6
-	$Objects_Spawn_Timer.start()
+	if !cooldown:
+		cooldown = true
+		$cooldown_timer.start(0.6)
+		
+		randomize()
+		var stump := _get_some_hidden_object("stump")
+		stump.global_position = $objects.global_position + Vector2(210, 0)
+		
+		$Objects_Spawn_Timer.wait_time = 1.6
+		$Objects_Spawn_Timer.start()
 	
 func _spawn_new_rock() -> void:
-	randomize()
-	var rock := _get_random_hidden_object("rock")
-	rock.global_position = $objects.global_position
-	$Objects_Spawn_Timer.wait_time = randf_range(0.6, 1.3)
-	$Objects_Spawn_Timer.start()
+	if cooldown == false:
+		cooldown = true
+		$cooldown_timer.start(0.6)
+		
+		randomize()
+		var rock := _get_random_hidden_object("rock")
+		rock.global_position = $objects.global_position
+		$Objects_Spawn_Timer.wait_time = randf_range(0.6, 1.3)
+		$Objects_Spawn_Timer.start()
 
 func _spawn_new_log() -> void:
-	var log_obj := _get_some_hidden_object("log")
-	
-	if !log_obj: _spawn_new_rock()
-	
-	log_obj.global_position = $objects.global_position + Vector2(1300, 0)
-	
-	var sign_obj := _get_some_hidden_object("sign")
-	sign_obj.global_position = $objects.global_position
-	
-	$Objects_Spawn_Timer.wait_time = 2.0
-	$Objects_Spawn_Timer.start()
+	if !cooldown:
+		cooldown = true
+		$cooldown_timer.start(0.6)
+		
+		var log_obj := _get_some_hidden_object("log")
+		
+		if log_obj:
+			log_obj.global_position = $objects.global_position + Vector2(1300, 0)
+			
+			var sign_obj := _get_some_hidden_object("sign")
+			sign_obj.global_position = $objects.global_position
+			
+			$Objects_Spawn_Timer.wait_time = 2.0
+			$Objects_Spawn_Timer.start()
+		else:
+			$Objects_Spawn_Timer.wait_time = 0.2
+			$Objects_Spawn_Timer.start()
 
 func _spawn_new_shifrator() -> void:
 	var shifrator_obj := _get_some_hidden_object("shifrator")
@@ -52,12 +66,16 @@ func _spawn_new_shifrator() -> void:
 	$Objects_Spawn_Timer.start()
 	
 func _spawn_new_npc() -> void:
-	var npc_obj := _get_some_hidden_object("npc")
-	
-	npc_obj.global_position = $objects.global_position + Vector2(1600, 0)
-	
-	$Objects_Spawn_Timer.wait_time = randf_range(1.8, 2.2)
-	$Objects_Spawn_Timer.start()
+	if !cooldown:
+		cooldown = true
+		$cooldown_timer.start(0.6)
+		
+		var npc_obj := _get_some_hidden_object("npc")
+		
+		npc_obj.global_position = $objects.global_position + Vector2(1600, 0)
+		
+		$Objects_Spawn_Timer.wait_time = randf_range(1.8, 2.2)
+		$Objects_Spawn_Timer.start()
 
 func _get_random_hidden_object(Object_prefix: String) -> Node2D:
 	# Получиние случайного объекта из списка спрятанных объектов
@@ -107,6 +125,7 @@ func _process(delta: float) -> void:
 func _spawn_random_object() -> void:
 	if !cooldown:
 		randomize()
+		
 		var random_chance: int = randf_range(0, 220)
 		if random_chance >= 0 and random_chance <= 175:
 			_spawn_new_rock()
@@ -118,9 +137,6 @@ func _spawn_random_object() -> void:
 			_spawn_new_shifrator()
 		elif random_chance >= 203 and random_chance <= 220: #215
 			_spawn_new_npc()
-		
-		cooldown = true
-		$cooldown_timer.start(0.6)
 	else:
 		$Objects_Spawn_Timer.wait_time = 0.7
 		$Objects_Spawn_Timer.start()
