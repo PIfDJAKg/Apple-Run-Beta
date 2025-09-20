@@ -23,7 +23,9 @@ func _process(delta: float) -> void:
 		$"Hills 2".autoscroll.x = 0
 		$"Hills 3".autoscroll.x = 0
 		$"Hills 4".autoscroll.x = 0
-	
+	elif $"Clouds 1".autoscroll.x == 0:
+		_change_scale()
+		
 func _change_scale() -> void:
 	$"Clouds 1".autoscroll.x = -base_scale * Clouds_one
 	$"Clouds 2".autoscroll.x = -base_scale * Clouds_two

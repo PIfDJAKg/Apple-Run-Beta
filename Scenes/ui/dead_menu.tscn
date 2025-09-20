@@ -1,10 +1,11 @@
-[gd_scene load_steps=23 format=3 uid="uid://b1qsq6de2cjnc"]
+[gd_scene load_steps=27 format=3 uid="uid://b1qsq6de2cjnc"]
 
 [ext_resource type="Script" uid="uid://bgplgrljvq5vm" path="res://Scripts/dead_menu.gd" id="1_u88bi"]
 [ext_resource type="Texture2D" uid="uid://danj2w8ud1pkw" path="res://assets/textures/UI/menu_black1.png" id="2_n0137"]
 [ext_resource type="Texture2D" uid="uid://bxm0fidynsgaj" path="res://assets/textures/UI/Buttons.png" id="3_gvyor"]
 [ext_resource type="Texture2D" uid="uid://7xdyvdngvr5s" path="res://assets/textures/UI/Texts_rus.png" id="4_fpvit"]
 [ext_resource type="Shader" uid="uid://bpnqokv2astkd" path="res://Scripts/blur.gdshader" id="5_5vivy"]
+[ext_resource type="FontFile" uid="uid://trma30i14vnv" path="res://assets/AppleRUNClassic-Regular(1)-SVG.ttf" id="6_yo0lp"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yo0lp"]
 shader = ExtResource("5_5vivy")
@@ -59,6 +60,18 @@ region = Rect2(0, 166, 20, 10)
 [sub_resource type="AtlasTexture" id="AtlasTexture_jigpt"]
 atlas = ExtResource("4_fpvit")
 region = Rect2(0, 123, 18, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yklup"]
+atlas = ExtResource("4_fpvit")
+region = Rect2(0, 112, 64, 11)
+
+[sub_resource type="FontVariation" id="FontVariation_570l1"]
+base_font = ExtResource("6_yo0lp")
+spacing_glyph = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_0xfvk"]
+font = SubResource("FontVariation_570l1")
+font_size = 54
 
 [sub_resource type="Animation" id="Animation_5vivy"]
 length = 0.001
@@ -174,6 +187,7 @@ _data = {
 
 [node name="Dead_menu" type="Node2D"]
 script = ExtResource("1_u88bi")
+metadata/_edit_vertical_guides_ = [850.0]
 
 [node name="ColorRect" type="ColorRect" parent="."]
 material = SubResource("ShaderMaterial_yo0lp")
@@ -185,8 +199,8 @@ offset_bottom = 2311.0
 [node name="Buttons" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 400.0
-offset_right = 440.0
+offset_left = 856.0
+offset_right = 896.0
 offset_bottom = 40.0
 metadata/_edit_use_anchors_ = true
 
@@ -291,6 +305,47 @@ grow_vertical = 2
 scale = Vector2(6, 6)
 texture = SubResource("AtlasTexture_jigpt")
 metadata/_edit_use_anchors_ = true
+
+[node name="New_record!" type="TextureRect" parent="Buttons"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -3.1
+anchor_top = 0.2
+anchor_right = -1.95
+anchor_bottom = 0.25
+offset_left = -74.0
+offset_top = -278.0
+offset_right = -56.0
+offset_bottom = -269.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_yklup")
+metadata/_edit_use_anchors_ = true
+
+[node name="texts" type="Control" parent="Buttons"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="count" type="Label" parent="Buttons/texts"]
+layout_mode = 0
+offset_left = -5.0
+offset_top = -154.0
+offset_right = 291.0
+offset_bottom = -97.0
+text = "000000000"
+label_settings = SubResource("LabelSettings_0xfvk")
+
+[node name="record" type="Label" parent="Buttons/texts"]
+layout_mode = 0
+offset_left = -5.0
+offset_top = -76.0
+offset_right = 291.0
+offset_bottom = -19.0
+text = "000000000"
+label_settings = SubResource("LabelSettings_0xfvk")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

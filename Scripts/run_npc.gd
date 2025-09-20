@@ -14,7 +14,6 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	if !GlobalScript.stop_game:
-		#if !$"../../../Ground".stop and global_position.x >= -500:\
 		if global_position.x >= -500:
 			if !is_on_floor():
 				velocity += get_gravity() * delta * 4
@@ -32,12 +31,6 @@ func _physics_process(delta: float) -> void:
 				$Sprite.play("fall")
 			
 			global_position.x -= SPEED * delta
-		
-		#if $"../../../player/Player".die:
-			#velocity = Vector2(0, 0)
-			#if !died:
-				#died = true
-				#$Sprite.play("damage")
 		
 		move_and_slide()
 	elif GlobalScript.stop_game and $Sprite.is_playing():

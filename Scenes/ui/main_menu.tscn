@@ -1,4 +1,4 @@
-[gd_scene load_steps=53 format=3 uid="uid://sxhax6lahymf"]
+[gd_scene load_steps=69 format=3 uid="uid://sxhax6lahymf"]
 
 [ext_resource type="Texture2D" uid="uid://bx0d0ldy3h06d" path="res://assets/textures/Clouds.png" id="1_e23ap"]
 [ext_resource type="Texture2D" uid="uid://brs3chxthq6j" path="res://assets/textures/Sun.png" id="1_iiquc"]
@@ -13,6 +13,8 @@
 [ext_resource type="Script" uid="uid://bukt07fq8ixs2" path="res://Scripts/menu_btns.gd" id="7_itnin"]
 [ext_resource type="Texture2D" uid="uid://c34cdf2pd80k0" path="res://assets/textures/UI/menu_black2.png" id="9_itnin"]
 [ext_resource type="AudioStream" uid="uid://c3hmbn2x28dm" path="res://assets/music/1272765_Apple-Run---Menu-OST(1).mp3" id="10_wvo6i"]
+[ext_resource type="FontFile" uid="uid://trma30i14vnv" path="res://assets/AppleRUNClassic-Regular(1)-SVG.ttf" id="13_ajqjj"]
+[ext_resource type="Script" uid="uid://bjoulm1c5esm7" path="res://Scripts/statistic_gui.gd" id="13_ye11y"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6gvf8"]
 atlas = ExtResource("1_e23ap")
@@ -171,9 +173,67 @@ region = Rect2(0, 80, 20, 20)
 atlas = ExtResource("4_1u1h3")
 region = Rect2(128, 49, 14, 15)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_r4168"]
+atlas = ExtResource("5_0js1b")
+region = Rect2(0, 18, 48, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wktv4"]
+atlas = ExtResource("5_0js1b")
+region = Rect2(0, 150, 58, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4wpr"]
+atlas = ExtResource("5_0js1b")
+region = Rect2(0, 158, 32, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m36rs"]
+atlas = ExtResource("5_0js1b")
+region = Rect2(0, 176, 69, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0wnjb"]
+atlas = ExtResource("5_0js1b")
+region = Rect2(0, 184, 72, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kal3i"]
+atlas = ExtResource("5_0js1b")
+region = Rect2(0, 192, 92, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fmbtt"]
+atlas = ExtResource("5_0js1b")
+region = Rect2(0, 200, 99, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lfvlb"]
+atlas = ExtResource("5_0js1b")
+region = Rect2(0, 208, 97, 8)
+
+[sub_resource type="FontVariation" id="FontVariation_j4hft"]
+base_font = ExtResource("13_ajqjj")
+spacing_glyph = 2
+baseline_offset = 0.02
+
+[sub_resource type="LabelSettings" id="LabelSettings_xcf24"]
+font = SubResource("FontVariation_j4hft")
+font_size = 9
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3pcyq"]
+atlas = ExtResource("4_1u1h3")
+region = Rect2(0, 40, 72, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jx1ql"]
+atlas = ExtResource("4_1u1h3")
+region = Rect2(20, 80, 71, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eco2t"]
+atlas = ExtResource("5_0js1b")
+region = Rect2(0, 38, 28, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7siv8"]
+atlas = ExtResource("5_0js1b")
+region = Rect2(0, 47, 26, 9)
+
 [node name="MainMenu" type="Control"]
 layout_mode = 3
 anchors_preset = 0
+metadata/_edit_vertical_guides_ = [263.0]
 
 [node name="Parralax" type="Node2D" parent="."]
 position = Vector2(0, 128)
@@ -310,6 +370,7 @@ zoom = Vector2(0.6, 0.6)
 script = ExtResource("4_ll7s5")
 
 [node name="MenuGUI" type="Control" parent="."]
+visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -533,6 +594,214 @@ offset_bottom = 40.0
 position = Vector2(960, 540)
 scale = Vector2(6, 6)
 texture = ExtResource("9_itnin")
+
+[node name="StatisticGUI" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 1654.0
+offset_bottom = 1051.0
+script = ExtResource("13_ye11y")
+
+[node name="Buttons" type="Control" parent="StatisticGUI"]
+anchors_preset = 0
+offset_left = 832.0
+offset_top = 16.0
+offset_right = 2224.0
+offset_bottom = 1048.0
+
+[node name="BackGround" type="Sprite2D" parent="StatisticGUI/Buttons"]
+modulate = Color(1, 1, 1, 0.929412)
+position = Vector2(696, 516)
+scale = Vector2(6, 6)
+texture = ExtResource("9_itnin")
+
+[node name="TextureRect2" type="TextureRect" parent="StatisticGUI/Buttons/BackGround"]
+offset_left = -25.1667
+offset_top = -77.6667
+offset_right = 22.8333
+offset_bottom = -68.6667
+texture = SubResource("AtlasTexture_r4168")
+
+[node name="Lables" type="Control" parent="StatisticGUI/Buttons"]
+anchors_preset = 0
+offset_right = 232.0
+offset_bottom = 172.0
+scale = Vector2(6, 6)
+
+[node name="TextureRect" type="TextureRect" parent="StatisticGUI/Buttons/Lables"]
+layout_mode = 0
+offset_left = 17.8333
+offset_top = 27.1667
+offset_right = 75.8333
+offset_bottom = 35.1667
+texture = SubResource("AtlasTexture_wktv4")
+
+[node name="TextureRect2" type="TextureRect" parent="StatisticGUI/Buttons/Lables"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 40.0
+offset_right = 50.0
+offset_bottom = 48.0
+texture = SubResource("AtlasTexture_y4wpr")
+
+[node name="TextureRect3" type="TextureRect" parent="StatisticGUI/Buttons/Lables"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 53.0
+offset_right = 87.0
+offset_bottom = 61.0
+texture = SubResource("AtlasTexture_m36rs")
+
+[node name="TextureRect4" type="TextureRect" parent="StatisticGUI/Buttons/Lables"]
+layout_mode = 0
+offset_left = 18.3333
+offset_top = 66.0
+offset_right = 76.3333
+offset_bottom = 74.0
+texture = SubResource("AtlasTexture_0wnjb")
+
+[node name="TextureRect5" type="TextureRect" parent="StatisticGUI/Buttons/Lables"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 78.6667
+offset_right = 76.0
+offset_bottom = 86.6667
+texture = SubResource("AtlasTexture_kal3i")
+
+[node name="TextureRect6" type="TextureRect" parent="StatisticGUI/Buttons/Lables"]
+layout_mode = 0
+offset_left = 17.6667
+offset_top = 91.5
+offset_right = 75.6667
+offset_bottom = 99.5
+texture = SubResource("AtlasTexture_fmbtt")
+
+[node name="TextureRect7" type="TextureRect" parent="StatisticGUI/Buttons/Lables"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 105.167
+offset_right = 76.0
+offset_bottom = 113.167
+texture = SubResource("AtlasTexture_lfvlb")
+
+[node name="Stats_texts" type="Control" parent="StatisticGUI/Buttons"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(6, 6)
+
+[node name="Time_on_game" type="Label" parent="StatisticGUI/Buttons/Stats_texts"]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 28.0
+offset_right = 212.0
+offset_bottom = 37.1
+text = "000 00 00"
+label_settings = SubResource("LabelSettings_xcf24")
+horizontal_alignment = 2
+
+[node name="Record" type="Label" parent="StatisticGUI/Buttons/Stats_texts"]
+layout_mode = 0
+offset_left = 124.167
+offset_top = 41.3333
+offset_right = 212.167
+offset_bottom = 50.4333
+text = "000000000"
+label_settings = SubResource("LabelSettings_xcf24")
+horizontal_alignment = 2
+
+[node name="Runs_count" type="Label" parent="StatisticGUI/Buttons/Stats_texts"]
+layout_mode = 0
+offset_left = 124.167
+offset_top = 53.5
+offset_right = 212.167
+offset_bottom = 62.6
+text = "0"
+label_settings = SubResource("LabelSettings_xcf24")
+horizontal_alignment = 2
+
+[node name="Jumps_count" type="Label" parent="StatisticGUI/Buttons/Stats_texts"]
+layout_mode = 0
+offset_left = 124.167
+offset_top = 66.8333
+offset_right = 212.167
+offset_bottom = 75.9333
+text = "0"
+label_settings = SubResource("LabelSettings_xcf24")
+horizontal_alignment = 2
+
+[node name="Money_collected" type="Label" parent="StatisticGUI/Buttons/Stats_texts"]
+layout_mode = 0
+offset_left = 124.167
+offset_top = 80.1666
+offset_right = 212.167
+offset_bottom = 89.2666
+text = "0"
+label_settings = SubResource("LabelSettings_xcf24")
+horizontal_alignment = 2
+
+[node name="Shifrators_found" type="Label" parent="StatisticGUI/Buttons/Stats_texts"]
+layout_mode = 0
+offset_left = 124.167
+offset_top = 93.5
+offset_right = 212.167
+offset_bottom = 102.6
+text = "0"
+label_settings = SubResource("LabelSettings_xcf24")
+horizontal_alignment = 2
+
+[node name="Skins_count" type="Label" parent="StatisticGUI/Buttons/Stats_texts"]
+layout_mode = 0
+offset_left = 124.167
+offset_top = 106.333
+offset_right = 212.167
+offset_bottom = 115.433
+text = "0"
+label_settings = SubResource("LabelSettings_xcf24")
+horizontal_alignment = 2
+
+[node name="back_btn" type="TextureButton" parent="StatisticGUI/Buttons"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -150.0
+offset_right = 102.0
+offset_bottom = -130.0
+grow_vertical = 0
+scale = Vector2(6, 6)
+texture_normal = SubResource("AtlasTexture_3pcyq")
+texture_pressed = SubResource("AtlasTexture_jx1ql")
+
+[node name="TextureRect" type="TextureRect" parent="StatisticGUI/Buttons/back_btn"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 5.16666
+offset_right = 50.0
+offset_bottom = 14.1667
+texture = SubResource("AtlasTexture_eco2t")
+
+[node name="reset_btn" type="TextureButton" parent="StatisticGUI/Buttons"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 930.0
+offset_top = -150.0
+offset_right = 1002.0
+offset_bottom = -130.0
+grow_vertical = 0
+scale = Vector2(6, 6)
+texture_normal = SubResource("AtlasTexture_3pcyq")
+texture_pressed = SubResource("AtlasTexture_jx1ql")
+
+[node name="TextureRect" type="TextureRect" parent="StatisticGUI/Buttons/reset_btn"]
+layout_mode = 0
+offset_left = 23.3333
+offset_top = 5.16666
+offset_right = 49.3333
+offset_bottom = 14.1667
+texture = SubResource("AtlasTexture_7siv8")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("10_wvo6i")

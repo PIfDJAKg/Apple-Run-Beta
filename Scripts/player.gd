@@ -4,6 +4,8 @@ extends CharacterBody2D
 @export var JUMP_VELOCITY := -1200
 var hindrances: Array[String] = ["rock", "log", "run_npc", "stump"]
 var jumps_count := 0
+var dead: bool = false
+var paused: bool = false
 
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("restart"):
@@ -29,6 +31,7 @@ func _physics_process(delta: float) -> void:
 func _on_area_collision_body_entered(body: Node2D) -> void:
 	if body.name.to_lower() in hindrances:
 		GlobalScript.stop_game = true
+		dead = true
 		$Sprite.play("damage")
 		$"../../Music/AnimationPlayer".play("music_off")
 		await get_tree().create_timer(2).timeout
