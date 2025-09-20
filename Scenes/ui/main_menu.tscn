@@ -1,4 +1,4 @@
-[gd_scene load_steps=69 format=3 uid="uid://sxhax6lahymf"]
+[gd_scene load_steps=86 format=3 uid="uid://sxhax6lahymf"]
 
 [ext_resource type="Texture2D" uid="uid://bx0d0ldy3h06d" path="res://assets/textures/Clouds.png" id="1_e23ap"]
 [ext_resource type="Texture2D" uid="uid://brs3chxthq6j" path="res://assets/textures/Sun.png" id="1_iiquc"]
@@ -173,6 +173,70 @@ region = Rect2(0, 80, 20, 20)
 atlas = ExtResource("4_1u1h3")
 region = Rect2(128, 49, 14, 15)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_xcf24"]
+atlas = ExtResource("5_0js1b")
+region = Rect2(0, 27, 45, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ob64"]
+atlas = ExtResource("5_0js1b")
+region = Rect2(0, 240, 21, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xf2tb"]
+atlas = ExtResource("5_0js1b")
+region = Rect2(0, 232, 34, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0r2wv"]
+atlas = ExtResource("5_0js1b")
+region = Rect2(0, 264, 33, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3nwh3"]
+atlas = ExtResource("5_0js1b")
+region = Rect2(0, 256, 42, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pq6o1"]
+atlas = ExtResource("5_0js1b")
+region = Rect2(0, 248, 30, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yyc66"]
+atlas = ExtResource("5_0js1b")
+region = Rect2(0, 292, 70, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j23be"]
+atlas = ExtResource("4_1u1h3")
+region = Rect2(0, 40, 72, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rfawr"]
+atlas = ExtResource("4_1u1h3")
+region = Rect2(0, 100, 72, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lmqiu"]
+atlas = ExtResource("5_0js1b")
+region = Rect2(0, 38, 28, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mjx4g"]
+atlas = ExtResource("4_1u1h3")
+region = Rect2(0, 40, 72, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_whdoi"]
+atlas = ExtResource("4_1u1h3")
+region = Rect2(0, 100, 72, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_moygc"]
+atlas = ExtResource("5_0js1b")
+region = Rect2(0, 47, 26, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cwrnc"]
+atlas = ExtResource("4_1u1h3")
+region = Rect2(0, 40, 72, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w6yoy"]
+atlas = ExtResource("4_1u1h3")
+region = Rect2(0, 100, 72, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l3usl"]
+atlas = ExtResource("5_0js1b")
+region = Rect2(0, 56, 46, 9)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_r4168"]
 atlas = ExtResource("5_0js1b")
 region = Rect2(0, 18, 48, 9)
@@ -220,11 +284,15 @@ region = Rect2(0, 40, 72, 20)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jx1ql"]
 atlas = ExtResource("4_1u1h3")
-region = Rect2(20, 80, 71, 20)
+region = Rect2(0, 100, 72, 20)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_eco2t"]
 atlas = ExtResource("5_0js1b")
 region = Rect2(0, 38, 28, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j4hft"]
+atlas = ExtResource("4_1u1h3")
+region = Rect2(0, 100, 72, 20)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7siv8"]
 atlas = ExtResource("5_0js1b")
@@ -585,17 +653,143 @@ offset_bottom = 18.1667
 texture = SubResource("AtlasTexture_jisd2")
 
 [node name="SettingsGUI" type="Control" parent="."]
-visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="MenuBlack2" type="Sprite2D" parent="SettingsGUI"]
+[node name="Buttons" type="Control" parent="SettingsGUI"]
+anchors_preset = 0
+offset_right = 8.0
+offset_bottom = 11.0
+
+[node name="MenuBlack2" type="Sprite2D" parent="SettingsGUI/Buttons"]
+self_modulate = Color(1, 1, 1, 0.784314)
 position = Vector2(960, 540)
 scale = Vector2(6, 6)
 texture = ExtResource("9_itnin")
 
+[node name="TextureRect" type="TextureRect" parent="SettingsGUI/Buttons/MenuBlack2"]
+offset_left = -21.9999
+offset_top = -80.0
+offset_right = 23.0001
+offset_bottom = -69.0
+texture = SubResource("AtlasTexture_xcf24")
+
+[node name="Lables" type="Control" parent="SettingsGUI/Buttons"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="SettingsGUI/Buttons/Lables"]
+layout_mode = 0
+offset_left = 384.0
+offset_top = 180.0
+offset_right = 405.0
+offset_bottom = 188.0
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_1ob64")
+
+[node name="TextureRect2" type="TextureRect" parent="SettingsGUI/Buttons/Lables"]
+layout_mode = 0
+offset_left = 384.0
+offset_top = 258.0
+offset_right = 418.0
+offset_bottom = 266.0
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_xf2tb")
+
+[node name="TextureRect3" type="TextureRect" parent="SettingsGUI/Buttons/Lables"]
+layout_mode = 0
+offset_left = 384.0
+offset_top = 336.0
+offset_right = 417.0
+offset_bottom = 344.0
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_0r2wv")
+
+[node name="TextureRect4" type="TextureRect" parent="SettingsGUI/Buttons/Lables"]
+layout_mode = 0
+offset_left = 384.0
+offset_top = 414.0
+offset_right = 426.0
+offset_bottom = 422.0
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_3nwh3")
+
+[node name="TextureRect5" type="TextureRect" parent="SettingsGUI/Buttons/Lables"]
+layout_mode = 0
+offset_left = 384.0
+offset_top = 492.0
+offset_right = 414.0
+offset_bottom = 500.0
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_pq6o1")
+
+[node name="TextureRect6" type="TextureRect" parent="SettingsGUI/Buttons/Lables"]
+layout_mode = 0
+offset_left = 384.0
+offset_top = 570.0
+offset_right = 454.0
+offset_bottom = 578.0
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_yyc66")
+
+[node name="Back" type="TextureButton" parent="SettingsGUI/Buttons"]
+layout_mode = 0
+offset_left = 294.0
+offset_top = 906.0
+offset_right = 366.0
+offset_bottom = 926.0
+scale = Vector2(6, 6)
+texture_normal = SubResource("AtlasTexture_j23be")
+texture_pressed = SubResource("AtlasTexture_rfawr")
+
+[node name="TextureRect" type="TextureRect" parent="SettingsGUI/Buttons/Back"]
+layout_mode = 0
+offset_left = 22.3333
+offset_top = 4.66667
+offset_right = 50.3333
+offset_bottom = 13.6667
+texture = SubResource("AtlasTexture_lmqiu")
+
+[node name="Reset" type="TextureButton" parent="SettingsGUI/Buttons"]
+layout_mode = 0
+offset_left = 744.0
+offset_top = 906.0
+offset_right = 816.0
+offset_bottom = 926.0
+scale = Vector2(6, 6)
+texture_normal = SubResource("AtlasTexture_mjx4g")
+texture_pressed = SubResource("AtlasTexture_whdoi")
+
+[node name="TextureRect" type="TextureRect" parent="SettingsGUI/Buttons/Reset"]
+layout_mode = 0
+offset_left = 23.3333
+offset_top = 4.66666
+offset_right = 49.3333
+offset_bottom = 13.6667
+texture = SubResource("AtlasTexture_moygc")
+
+[node name="Select" type="TextureButton" parent="SettingsGUI/Buttons"]
+layout_mode = 0
+offset_left = 1194.0
+offset_top = 906.0
+offset_right = 1266.0
+offset_bottom = 926.0
+scale = Vector2(6, 6)
+texture_normal = SubResource("AtlasTexture_cwrnc")
+texture_pressed = SubResource("AtlasTexture_w6yoy")
+
+[node name="TextureRect" type="TextureRect" parent="SettingsGUI/Buttons/Select"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 5.16666
+offset_right = 59.0
+offset_bottom = 14.1667
+texture = SubResource("AtlasTexture_l3usl")
+
 [node name="StatisticGUI" type="Control" parent="."]
+visible = false
 anchors_preset = 0
 offset_right = 1654.0
 offset_bottom = 1051.0
@@ -610,21 +804,23 @@ offset_bottom = 1048.0
 
 [node name="BackGround" type="Sprite2D" parent="StatisticGUI/Buttons"]
 modulate = Color(1, 1, 1, 0.929412)
-position = Vector2(696, 516)
+position = Vector2(698, 524)
 scale = Vector2(6, 6)
 texture = ExtResource("9_itnin")
 
 [node name="TextureRect2" type="TextureRect" parent="StatisticGUI/Buttons/BackGround"]
-offset_left = -25.1667
-offset_top = -77.6667
-offset_right = 22.8333
-offset_bottom = -68.6667
+offset_left = -25.0
+offset_top = -78.0
+offset_right = 23.0
+offset_bottom = -69.0
 texture = SubResource("AtlasTexture_r4168")
 
 [node name="Lables" type="Control" parent="StatisticGUI/Buttons"]
 anchors_preset = 0
-offset_right = 232.0
-offset_bottom = 172.0
+offset_left = 14.0
+offset_top = 8.0
+offset_right = 246.0
+offset_bottom = 180.0
 scale = Vector2(6, 6)
 
 [node name="TextureRect" type="TextureRect" parent="StatisticGUI/Buttons/Lables"]
@@ -685,8 +881,10 @@ texture = SubResource("AtlasTexture_lfvlb")
 
 [node name="Stats_texts" type="Control" parent="StatisticGUI/Buttons"]
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = -19.0
+offset_top = 8.0
+offset_right = 21.0
+offset_bottom = 48.0
 scale = Vector2(6, 6)
 
 [node name="Time_on_game" type="Label" parent="StatisticGUI/Buttons/Stats_texts"]
@@ -764,10 +962,10 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 30.0
-offset_top = -150.0
-offset_right = 102.0
-offset_bottom = -130.0
+offset_left = 32.0
+offset_top = -142.0
+offset_right = 104.0
+offset_bottom = -122.0
 grow_vertical = 0
 scale = Vector2(6, 6)
 texture_normal = SubResource("AtlasTexture_3pcyq")
@@ -786,14 +984,14 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 930.0
-offset_top = -150.0
-offset_right = 1002.0
-offset_bottom = -130.0
+offset_left = 932.0
+offset_top = -142.0
+offset_right = 1004.0
+offset_bottom = -122.0
 grow_vertical = 0
 scale = Vector2(6, 6)
 texture_normal = SubResource("AtlasTexture_3pcyq")
-texture_pressed = SubResource("AtlasTexture_jx1ql")
+texture_pressed = SubResource("AtlasTexture_j4hft")
 
 [node name="TextureRect" type="TextureRect" parent="StatisticGUI/Buttons/reset_btn"]
 layout_mode = 0
