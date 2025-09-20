@@ -52,3 +52,9 @@ func _update_position() -> void:
 	
 	# Вычисление позиции
 	$Buttons.global_position.x = (960 + ((visible_weight - 1920) / 2)) - 696
+
+
+func _on_back_btn_pressed() -> void:
+	$"../MenuGUI".visible = true
+	$".".visible = false
+	$"../SettingsGUI".visible = false

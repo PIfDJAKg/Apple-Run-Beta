@@ -1,4 +1,4 @@
-[gd_scene load_steps=86 format=3 uid="uid://sxhax6lahymf"]
+[gd_scene load_steps=87 format=3 uid="uid://sxhax6lahymf"]
 
 [ext_resource type="Texture2D" uid="uid://bx0d0ldy3h06d" path="res://assets/textures/Clouds.png" id="1_e23ap"]
 [ext_resource type="Texture2D" uid="uid://brs3chxthq6j" path="res://assets/textures/Sun.png" id="1_iiquc"]
@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://bukt07fq8ixs2" path="res://Scripts/menu_btns.gd" id="7_itnin"]
 [ext_resource type="Texture2D" uid="uid://c34cdf2pd80k0" path="res://assets/textures/UI/menu_black2.png" id="9_itnin"]
 [ext_resource type="AudioStream" uid="uid://c3hmbn2x28dm" path="res://assets/music/1272765_Apple-Run---Menu-OST(1).mp3" id="10_wvo6i"]
+[ext_resource type="Script" uid="uid://cfom1qe5hfiyv" path="res://Scripts/settings_gui.gd" id="12_01r1w"]
 [ext_resource type="FontFile" uid="uid://trma30i14vnv" path="res://assets/AppleRUNClassic-Regular(1)-SVG.ttf" id="13_ajqjj"]
 [ext_resource type="Script" uid="uid://bjoulm1c5esm7" path="res://Scripts/statistic_gui.gd" id="13_ye11y"]
 
@@ -656,6 +657,7 @@ texture = SubResource("AtlasTexture_jisd2")
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("12_01r1w")
 
 [node name="Buttons" type="Control" parent="SettingsGUI"]
 anchors_preset = 0
@@ -1009,5 +1011,9 @@ bus = &"Music"
 
 [connection signal="pressed" from="MenuGUI/Buttons/menu/Play_btn" to="MenuGUI/Buttons" method="_on_play_btn_pressed"]
 [connection signal="pressed" from="MenuGUI/Buttons/menu/Exit_btn" to="MenuGUI/Buttons" method="_on_exit_btn_pressed"]
+[connection signal="pressed" from="MenuGUI/Buttons/menu/Statistic_btn" to="MenuGUI/Buttons" method="_on_statistic_btn_pressed"]
+[connection signal="pressed" from="MenuGUI/Buttons/menu/Settings_btn" to="MenuGUI/Buttons" method="_on_settings_btn_pressed"]
 [connection signal="pressed" from="MenuGUI/Buttons/links/Telegram_btn" to="MenuGUI/Buttons" method="_on_telegram_btn_pressed"]
 [connection signal="pressed" from="MenuGUI/Buttons/links/YouTube_btn" to="MenuGUI/Buttons" method="_on_you_tube_btn_pressed"]
+[connection signal="pressed" from="SettingsGUI/Buttons/Back" to="SettingsGUI" method="_on_back_pressed"]
+[connection signal="pressed" from="StatisticGUI/Buttons/back_btn" to="StatisticGUI" method="_on_back_btn_pressed"]

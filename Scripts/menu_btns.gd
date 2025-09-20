@@ -25,3 +25,14 @@ func _set_to_positions():
 
 	$menu.global_position.x = (1920 + ((visible_weight - 1920) / 2)) - 20
 	$links.global_position.x = (0 - (visible_weight - 1920) / 2) + 20
+
+
+func _on_statistic_btn_pressed() -> void:
+	$"..".visible = false
+	$"../../SettingsGUI".visible = false
+	$"../../StatisticGUI".visible = true
+
+func _on_settings_btn_pressed() -> void:
+	$"..".visible = false
+	$"../../SettingsGUI".visible = true
+	$"../../StatisticGUI".visible = false
