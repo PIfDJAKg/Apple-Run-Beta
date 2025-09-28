@@ -7,6 +7,12 @@ func _ready() -> void:
 
 # Перезагрузка игры
 func _on_retry_pressed() -> void:
+	var runs_count = Stats_Profiler._get_value("runs_count")
+	Stats_Profiler._set_value("runs_count", 1 + runs_count)
+	Stats_Profiler._save_statistic()
+	
+	GlobalScript.reset_all_properties()
+	
 	GlobalScript.stop_game = false
 	get_tree().reload_current_scene()
 
@@ -31,7 +37,7 @@ func _update_texts() -> void:
 		count = "0" + count
 	while len(record) < 9:
 		record = "0" + record
-		
+	print("count: " + count)
 	$Buttons/texts/count.text = count
 	$Buttons/texts/record.text = record
 	
@@ -49,3 +55,8 @@ func _set_to_positions():
 	var visible_weight = screen_size.x / $"../../Camera".zoom.y
 	
 	global_position.x = (1920 + ((visible_weight - 1920) / 2)) - 23
+
+
+func _on_settings_pressed() -> void:
+	$AnimationPlayer.play("close_ui")
+	$"../SettingsGUI"._open()

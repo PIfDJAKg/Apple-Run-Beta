@@ -3,9 +3,17 @@ extends CharacterBody2D
 @export var skin_name := "yellow"
 @export var JUMP_VELOCITY := -1200
 var hindrances: Array[String] = ["rock", "log", "run_npc", "stump"]
-var jumps_count := 0
 var dead: bool = false
 var paused: bool = false
+var jumps: int = 0
+
+func _ready() -> void:
+	if SaveConfigurations._get_value("hitboxes"):
+		var tree: SceneTree = get_tree()
+		tree.debug_collisions_hint = true
+	else:
+		var tree: SceneTree = get_tree()
+		tree.debug_collisions_hint = false
 
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("restart"):
@@ -13,6 +21,9 @@ func _input(event: InputEvent) -> void:
 		get_tree().reload_current_scene()
 
 func _physics_process(delta: float) -> void:
+	if position.x != 0:
+		position.x = 0
+
 	if not GlobalScript.stop_game:
 		if not is_on_floor():
 			velocity += get_gravity() * delta * 4
@@ -20,7 +31,7 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_pressed("ui_accept") and is_on_floor():
 			velocity.y = JUMP_VELOCITY
 			$Sprite.play("jump")
-			jumps_count += 1
+			jumps += 1
 		elif is_on_floor():
 			$Sprite.play("run")
 		
@@ -33,6 +44,17 @@ func _on_area_collision_body_entered(body: Node2D) -> void:
 		GlobalScript.stop_game = true
 		dead = true
 		$Sprite.play("damage")
+		_save_statistic(jumps)
 		$"../../Music/AnimationPlayer".play("music_off")
 		await get_tree().create_timer(2).timeout
 		$"../../UI/Dead_menu"._open()
+
+func _save_statistic(value) -> void:
+	Stats_Profiler._increase_key_value("jump_count", value)
+	Stats_Profiler._save_statistic()
+
+
+func _on_time_in_game_timeout() -> void:
+	if !GlobalScript.stop_game:
+		Stats_Profiler._increase_key_value("time_on_game", 1)
+	

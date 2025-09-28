@@ -17,6 +17,10 @@ func _on_you_tube_btn_pressed() -> void:
  
 #Запуск игры
 func _on_play_btn_pressed() -> void:
+	var runs_count = Stats_Profiler._get_value("runs_count")
+	Stats_Profiler._set_value("runs_count", 1 + runs_count)
+	Stats_Profiler._save_statistic()
+	
 	get_tree().change_scene_to_file("res://Scenes/maps/plains_game.tscn")
 
 func _set_to_positions():
@@ -26,13 +30,17 @@ func _set_to_positions():
 	$menu.global_position.x = (1920 + ((visible_weight - 1920) / 2)) - 20
 	$links.global_position.x = (0 - (visible_weight - 1920) / 2) + 20
 
+func _open() -> void:
+	visible = true
+	$"../AnimationPlayer".play_backwards("hide")
+
+func _close() -> void:
+	$"../AnimationPlayer".play("hide")
 
 func _on_statistic_btn_pressed() -> void:
-	$"..".visible = false
-	$"../../SettingsGUI".visible = false
-	$"../../StatisticGUI".visible = true
+	_close()
+	$"../../StatisticGUI"._open()
 
 func _on_settings_btn_pressed() -> void:
-	$"..".visible = false
-	$"../../SettingsGUI".visible = true
-	$"../../StatisticGUI".visible = false
+	_close()
+	$"../../SettingsGUI"._open()

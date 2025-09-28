@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://bpo3620js850p"]
+[gd_scene load_steps=27 format=3 uid="uid://bpo3620js850p"]
 
 [ext_resource type="PackedScene" uid="uid://cwndlc0m4tugh" path="res://Scenes/other/parralax_bg.tscn" id="1_6srt2"]
 [ext_resource type="Script" uid="uid://brfnebv6y51f5" path="res://Scripts/camera_zoom_fix.gd" id="2_v6yl0"]
@@ -20,13 +20,14 @@
 [ext_resource type="PackedScene" uid="uid://nxw1xwkehulg" path="res://Scenes/objects/run_npc.tscn" id="18_35k87"]
 [ext_resource type="AudioStream" uid="uid://ddngofk8um65b" path="res://assets/music/1275533_Apple-Run---Plains-Theme-O(1).mp3" id="19_w78ak"]
 [ext_resource type="PackedScene" uid="uid://c18k2nw6nls5k" path="res://Scenes/ui/gui_main.tscn" id="20_1idxa"]
+[ext_resource type="PackedScene" uid="uid://tg1uspbe541d" path="res://Scenes/ui/settings_gui.tscn" id="20_avk3d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6srt2"]
+size = Vector2(6486, 47)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q7cug"]
 atlas = ExtResource("4_kpgfe")
 region = Rect2(0, 13, 25, 6)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6srt2"]
-size = Vector2(6486, 47)
 
 [sub_resource type="Animation" id="Animation_avk3d"]
 length = 0.001
@@ -124,6 +125,23 @@ script = ExtResource("2_v6yl0")
 
 [node name="Parallax_FG" parent="." instance=ExtResource("3_55fpi")]
 
+[node name="Floor_collision" type="StaticBody2D" parent="."]
+collision_layer = 15
+collision_mask = 15
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor_collision"]
+position = Vector2(1437, 827.5)
+shape = SubResource("RectangleShape2D_6srt2")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Floor_collision"]
+position = Vector2(1614, -1802)
+shape = SubResource("RectangleShape2D_6srt2")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Floor_collision"]
+position = Vector2(-36, -5006)
+rotation = 1.57079
+shape = SubResource("RectangleShape2D_6srt2")
+
 [node name="shadow" type="Node2D" parent="."]
 position = Vector2(711, 822)
 script = ExtResource("3_44yao")
@@ -218,23 +236,6 @@ position = Vector2(723, 735)
 
 [node name="Player" parent="player" instance=ExtResource("2_x8f4u")]
 
-[node name="Floor_collision" type="StaticBody2D" parent="."]
-collision_layer = 15
-collision_mask = 15
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor_collision"]
-position = Vector2(1437, 827.5)
-shape = SubResource("RectangleShape2D_6srt2")
-
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="Floor_collision"]
-position = Vector2(1614, -1802)
-shape = SubResource("RectangleShape2D_6srt2")
-
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="Floor_collision"]
-position = Vector2(-36, -5006)
-rotation = 1.57079
-shape = SubResource("RectangleShape2D_6srt2")
-
 [node name="UI" type="Node2D" parent="."]
 
 [node name="Phone_btn" type="Node2D" parent="UI"]
@@ -252,6 +253,9 @@ offset_bottom = 1969.0
 [node name="Dead_menu" parent="UI" instance=ExtResource("14_yc8or")]
 visible = false
 position = Vector2(960, 540)
+
+[node name="SettingsGUI" parent="UI" instance=ExtResource("20_avk3d")]
+visible = false
 
 [node name="Music" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("19_w78ak")

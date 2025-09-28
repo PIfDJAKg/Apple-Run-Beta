@@ -1,7 +1,6 @@
 extends Control
 
 func _ready() -> void:
-	_update_position()
 	_update_stats()
 
 # Обновление значений
@@ -23,7 +22,7 @@ func _update_stats() -> void:
 	
 	$Buttons/Stats_texts/Record.text = record_text
 	$Buttons/Stats_texts/Runs_count.text = str(Stats_Profiler._get_value("runs_count"))
-	$Buttons/Stats_texts/Jumps_count.text = str(Stats_Profiler._get_value("jumps_count"))
+	$Buttons/Stats_texts/Jumps_count.text = str(Stats_Profiler._get_value("jump_count"))
 	$Buttons/Stats_texts/Money_collected.text = str(Stats_Profiler._get_value("money_collected"))
 	$Buttons/Stats_texts/Shifrators_found.text = str(Stats_Profiler._get_value("shifrators_found"))
 	$Buttons/Stats_texts/Skins_count.text = str(Stats_Profiler._get_value("skins_count"))
@@ -45,16 +44,17 @@ func _get_time_in_game_dict() -> Dictionary:
 		}
 	return time_dict
 
-# Позиционирование на экране
-func _update_position() -> void:
-	var screen_size := DisplayServer.window_get_size()
-	var visible_weight = screen_size.x / $"../Camera2D".zoom.y
-	
-	# Вычисление позиции
-	$Buttons.global_position.x = (960 + ((visible_weight - 1920) / 2)) - 696
+func _close() -> void:
+	$AnimationPlayer.play("hide")
 
+func _open() -> void:
+	visible = true
+	$AnimationPlayer.play_backwards("hide")
 
 func _on_back_btn_pressed() -> void:
-	$"../MenuGUI".visible = true
-	$".".visible = false
-	$"../SettingsGUI".visible = false
+	$"../MenuGUI/Buttons"._open()
+	_close()
+
+func _on_reset_btn_pressed() -> void:
+	Stats_Profiler._reset_all()
+	_update_stats()

@@ -1,7 +1,7 @@
 extends Node
 
 var config_file := ConfigFile.new()
-var config_file_path := "user://config/config.cfg"
+var config_file_path := "user://config.cfg"
 
 func _ready() -> void:
 	print(OS.get_user_data_dir())
@@ -11,17 +11,30 @@ func _ready() -> void:
 		config_file.load(config_file_path)
 
 func _create_config_file() -> void:
-	config_file.set_value("Config", "fullscreen", true)
+	config_file.set_value("Config", "sound", 0)
+	config_file.set_value("Config", "music", -6)
+	config_file.set_value("Config", "detail", true)
+	config_file.set_value("Config", "hitboxes", false)
+	config_file.set_value("Config", "v-sync", true)
+	config_file.set_value("Config", "view-fps", false)
+
+func _reset_config() -> void:
+	config_file.set_value("Config", "sound", 0)
+	config_file.set_value("Config", "music", -6)
+	config_file.set_value("Config", "detail", true)
+	config_file.set_value("Config", "hitboxes", false)
+	config_file.set_value("Config", "v-sync", true)
+	config_file.set_value("Config", "view-fps", false)
 	config_file.save(config_file_path)
 
 func _save_config_file() -> void:
 	config_file.save(config_file_path)
 
 func _set_value(key:String, value) -> void:
-	config_file.set_value("Game", key, value)
+	config_file.set_value("Config", key, value)
 
 func _get_value(key:String):
-	var value = config_file.get_value("Game", key)
+	var value = config_file.get_value("Config", key)
 	return value
 	
 func _load_config():

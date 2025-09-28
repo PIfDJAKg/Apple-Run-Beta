@@ -2,6 +2,7 @@ extends Control
 
 var count: int = 0
 var actual_record: int = 0
+var new_record: bool = false
 
 func _ready() -> void:
 	_update_counter_position()
@@ -19,10 +20,16 @@ func _update_counter_position() -> void:
 		var visible_weight = screen_size.x / camera.zoom.y
 
 		$Image.global_position.x = (0 - (visible_weight - 1920) / 2) + 24
-
+		
 # Обновление текстуры
 func _update_texture() -> void:
-	$Image.texture.region = Rect2(0, 16, 72, 16)
+	if !new_record:
+		new_record = true
+		$Image/AnimationPlayer.play("new_record")
+		$Image/AnimatedSprite2D.play("gold")
+		$"../new_record_text/AnimationPlayer".play("new_record")
+		$Image/DeadParticles.emitting = true
+		$Image/AudioStreamPlayer.play()
 
 # Функция для изменения счета
 func _update_count(much:int) -> void:
@@ -35,10 +42,10 @@ func _update_count(much:int) -> void:
 		while len(string_count) < 9:
 			string_count = "0" + string_count
 		
+		GlobalScript.new_record_count = count
 		# Обновление текстуры по надобности
 		if count > actual_record:
 			actual_record = count
-			GlobalScript.new_record_count = count
 			Stats_Profiler._set_value("record", actual_record)
 			Stats_Profiler._save_statistic()
 			_update_texture()
