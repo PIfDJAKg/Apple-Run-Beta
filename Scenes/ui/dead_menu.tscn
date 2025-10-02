@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3 uid="uid://b1qsq6de2cjnc"]
+[gd_scene load_steps=40 format=3 uid="uid://b1qsq6de2cjnc"]
 
 [ext_resource type="Script" uid="uid://bgplgrljvq5vm" path="res://Scripts/dead_menu.gd" id="1_u88bi"]
 [ext_resource type="Texture2D" uid="uid://danj2w8ud1pkw" path="res://assets/textures/UI/menu_black1.png" id="2_n0137"]
@@ -11,8 +11,8 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yo0lp"]
 shader = ExtResource("5_5vivy")
-shader_parameter/blur_amount = 0.0
-shader_parameter/mix_amount = 0.0
+shader_parameter/blur_amount = 1.0
+shader_parameter/mix_amount = 0.2
 shader_parameter/color_over = Color(0, 0, 0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fpvit"]
@@ -113,18 +113,6 @@ tracks/2/keys = {
 "update": 0,
 "values": [0.0]
 }
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Eye:position")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(-150.42, 0)]
-}
 
 [sub_resource type="Animation" id="Animation_yo0lp"]
 resource_name = "close_ui"
@@ -179,24 +167,108 @@ tracks/2/keys = {
 "update": 0,
 "values": [0.0, 0.2]
 }
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Eye:position")
-tracks/3/interp = 2
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(-150.42, 0), Vector2(76.245, 0)]
-}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_yo0lp"]
 _data = {
 &"RESET": SubResource("Animation_5vivy"),
 &"close_ui": SubResource("Animation_yo0lp"),
 &"open": SubResource("Animation_fpvit")
+}
+
+[sub_resource type="Animation" id="Animation_y77nt"]
+resource_name = "eye_open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Eye:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-150.42, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_pgohy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Eye:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-150.42, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r8y06"]
+_data = {
+&"RESET": SubResource("Animation_pgohy"),
+&"eye_open": SubResource("Animation_y77nt")
+}
+
+[sub_resource type="Animation" id="Animation_mb03m"]
+resource_name = "close"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/blur_amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 9.5e-08]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:material:shader_parameter/mix_amount")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.2, 9.5e-08]
+}
+
+[sub_resource type="Animation" id="Animation_3kk8e"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/blur_amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:material:shader_parameter/mix_amount")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.2]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r8cyy"]
+_data = {
+&"RESET": SubResource("Animation_3kk8e"),
+&"close": SubResource("Animation_mb03m")
 }
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_570l1"]
@@ -232,7 +304,7 @@ animations = [{
 }],
 "loop": false,
 "name": &"close",
-"speed": 10.0
+"speed": 13.0
 }]
 
 [node name="Dead_menu" type="Node2D"]
@@ -400,6 +472,16 @@ label_settings = SubResource("LabelSettings_0xfvk")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
 &"": SubResource("AnimationLibrary_yo0lp")
+}
+
+[node name="Eye_view" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_r8y06")
+}
+
+[node name="blur_close" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_r8cyy")
 }
 
 [node name="Eye" type="Node2D" parent="."]

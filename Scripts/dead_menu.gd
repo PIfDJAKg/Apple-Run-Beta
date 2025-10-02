@@ -1,9 +1,12 @@
 extends Node2D
 
+var settings_opened: bool = false
+
 func _ready() -> void:
 	_set_to_positions()
 	# Сброс позиций и значений
 	$AnimationPlayer.play("RESET")
+	$Eye_view.play("RESET")
 
 # Перезагрузка игры
 func _on_retry_pressed() -> void:
@@ -25,6 +28,7 @@ func _on_back_pressed() -> void:
 func _open() -> void:
 	visible = true
 	$AnimationPlayer.play("open")
+	$Eye_view.play("eye_open")
 	_update_texts()
 
 # Обновления текста статистик
@@ -55,8 +59,9 @@ func _set_to_positions():
 	var visible_weight = screen_size.x / $"../../Camera".zoom.y
 	
 	global_position.x = (1920 + ((visible_weight - 1920) / 2)) - 23
-	$Eye/AnimatedSprite2D.global_position.x = (0 - (visible_weight - 1920) / 2) - 147
+	$Eye/AnimatedSprite2D.global_position.x = (0 - (visible_weight - 1920) / 2) - 60
 
 func _on_settings_pressed() -> void:
 	$AnimationPlayer.play("close_ui")
+	settings_opened = true
 	$"../SettingsGUI"._open()

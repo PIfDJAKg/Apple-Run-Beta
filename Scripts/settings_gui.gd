@@ -31,6 +31,7 @@ func _on_back_pressed() -> void:
 		_close()
 	elif parent_node.name == "Plains_Game":
 		_close()
+		$"../Dead_menu".settings_opened = false
 		$"../Dead_menu/AnimationPlayer".play_backwards("close_ui")
  
 func _on_sound_value_changed(value: float) -> void:
