@@ -55,7 +55,7 @@ func _set_to_positions():
 	var visible_weight = screen_size.x / $"../../Camera".zoom.y
 	
 	global_position.x = (1920 + ((visible_weight - 1920) / 2)) - 23
-
+	$Eye/AnimatedSprite2D.global_position.x = (0 - (visible_weight - 1920) / 2) - 147
 
 func _on_settings_pressed() -> void:
 	$AnimationPlayer.play("close_ui")

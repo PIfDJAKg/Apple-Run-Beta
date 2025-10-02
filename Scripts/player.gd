@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 @export var skin_name := "yellow"
 @export var JUMP_VELOCITY := -1200
-var hindrances: Array[String] = ["rock", "log", "run_npc", "stump"]
+var hindrances: Array[String] = ["rock", "log", "run_npc", "run_npc_2", "stump"]
 var dead: bool = false
 var paused: bool = false
 var jumps: int = 0

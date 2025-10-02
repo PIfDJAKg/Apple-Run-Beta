@@ -164,6 +164,33 @@ font_size = 9
 atlas = ExtResource("2_kt34w")
 region = Rect2(72, 80, 72, 16)
 
+[sub_resource type="Animation" id="Animation_80hdw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
 [sub_resource type="Animation" id="Animation_sn35c"]
 resource_name = "new_record"
 length = 1.8
@@ -192,7 +219,21 @@ tracks/1/keys = {
 "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 
-[sub_resource type="Animation" id="Animation_80hdw"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h4kvg"]
+_data = {
+&"RESET": SubResource("Animation_80hdw"),
+&"new_record": SubResource("Animation_sn35c")
+}
+
+[sub_resource type="FontVariation" id="FontVariation_kocaq"]
+base_font = ExtResource("3_kocaq")
+spacing_glyph = 2
+
+[sub_resource type="LabelSettings" id="LabelSettings_nrbc5"]
+font = SubResource("FontVariation_kocaq")
+font_size = 12
+
+[sub_resource type="Animation" id="Animation_efqkv"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -218,20 +259,18 @@ tracks/1/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
 }
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_h4kvg"]
-_data = {
-&"RESET": SubResource("Animation_80hdw"),
-&"new_record": SubResource("Animation_sn35c")
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 440)]
 }
-
-[sub_resource type="FontVariation" id="FontVariation_kocaq"]
-base_font = ExtResource("3_kocaq")
-spacing_glyph = 2
-
-[sub_resource type="LabelSettings" id="LabelSettings_nrbc5"]
-font = SubResource("FontVariation_kocaq")
-font_size = 12
 
 [sub_resource type="Animation" id="Animation_nrbc5"]
 resource_name = "new_record"
@@ -271,45 +310,6 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(0, 440), Vector2(0, 184)]
-}
-
-[sub_resource type="Animation" id="Animation_efqkv"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:visible")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:modulate")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 1)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Sprite2D:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 440)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_6jny5"]
@@ -374,9 +374,10 @@ position = Vector2(36.5, 7.83333)
 sprite_frames = SubResource("SpriteFrames_ga03q")
 animation = &"gold"
 autoplay = "default"
-frame_progress = 0.220963
+frame_progress = 0.55955
 
 [node name="Label" type="Label" parent="Counter/Image"]
+layout_mode = 0
 offset_left = 15.1667
 offset_top = 5.33333
 offset_right = 98.1667
@@ -403,6 +404,7 @@ speed_scale = 0.12
 stream = ExtResource("5_efqkv")
 volume_db = -11.244
 pitch_scale = 1.18
+bus = &"Sounds"
 
 [node name="Timer" type="Timer" parent="Counter"]
 wait_time = 0.1

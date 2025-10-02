@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://bpo3620js850p"]
+[gd_scene load_steps=29 format=3 uid="uid://bpo3620js850p"]
 
 [ext_resource type="PackedScene" uid="uid://cwndlc0m4tugh" path="res://Scenes/other/parralax_bg.tscn" id="1_6srt2"]
 [ext_resource type="Script" uid="uid://brfnebv6y51f5" path="res://Scripts/camera_zoom_fix.gd" id="2_v6yl0"]
@@ -17,6 +17,8 @@
 [ext_resource type="PackedScene" uid="uid://bb6exnxc6e2le" path="res://Scenes/objects/shifrator.tscn" id="14_fmw65"]
 [ext_resource type="PackedScene" uid="uid://b1qsq6de2cjnc" path="res://Scenes/ui/dead_menu.tscn" id="14_yc8or"]
 [ext_resource type="Script" uid="uid://tyu0vkqovexw" path="res://Scripts/phone_btn.gd" id="15_i7d1k"]
+[ext_resource type="Texture2D" uid="uid://cmtavyrbhkdsv" path="res://assets/textures/Grass2.png" id="16_h88vp"]
+[ext_resource type="Script" uid="uid://cs8y5ojdyl0gv" path="res://Scripts/grass_fg_parallax.gd" id="16_xpa2t"]
 [ext_resource type="PackedScene" uid="uid://nxw1xwkehulg" path="res://Scenes/objects/run_npc.tscn" id="18_35k87"]
 [ext_resource type="AudioStream" uid="uid://ddngofk8um65b" path="res://assets/music/1275533_Apple-Run---Plains-Theme-O(1).mp3" id="19_w78ak"]
 [ext_resource type="PackedScene" uid="uid://c18k2nw6nls5k" path="res://Scenes/ui/gui_main.tscn" id="20_1idxa"]
@@ -153,7 +155,7 @@ texture = SubResource("AtlasTexture_q7cug")
 [node name="objects_node" type="Node2D" parent="." node_paths=PackedStringArray("hiden_objects")]
 position = Vector2(3109, 840)
 script = ExtResource("6_v1vxq")
-hiden_objects = [NodePath("objects/Rock_node1"), NodePath("objects/Rock_node2"), NodePath("objects/Rock_node3"), NodePath("objects/Rock_node4"), NodePath("objects/Rock_node5"), NodePath("objects/Rock_node6"), NodePath("objects/Rock_node7"), NodePath("objects/Rock_node8"), NodePath("objects/Rock_node9"), NodePath("objects/Rock_node10"), NodePath("objects/Rock_node11"), NodePath("objects/Rock_node12"), NodePath("objects/Log_node"), NodePath("objects/Warning_Sign"), NodePath("objects/stump_node"), NodePath("objects/Warning_Sign2"), NodePath("objects/Log_node2"), NodePath("objects/stump_node2"), NodePath("objects/shifrator"), NodePath("objects/shifrator2"), NodePath("objects/Run_NPC"), NodePath("objects/Run_NPC2")]
+hiden_objects = [NodePath("objects/Rock_node1"), NodePath("objects/Rock_node2"), NodePath("objects/Rock_node3"), NodePath("objects/Rock_node4"), NodePath("objects/Rock_node5"), NodePath("objects/Rock_node6"), NodePath("objects/Rock_node7"), NodePath("objects/Rock_node8"), NodePath("objects/Rock_node9"), NodePath("objects/Rock_node10"), NodePath("objects/Rock_node11"), NodePath("objects/Rock_node12"), NodePath("objects/Log_node"), NodePath("objects/Warning_Sign"), NodePath("objects/stump_node"), NodePath("objects/Warning_Sign2"), NodePath("objects/Log_node2"), NodePath("objects/stump_node2"), NodePath("objects/shifrator"), NodePath("objects/shifrator2"), NodePath("objects/Run_NPC"), NodePath("objects/Run_NPC_2")]
 move_speed = 700
 
 [node name="objects" type="Node2D" parent="objects_node"]
@@ -221,7 +223,7 @@ position = Vector2(-627, -2768)
 [node name="Run_NPC" parent="objects_node/objects" instance=ExtResource("18_35k87")]
 position = Vector2(-747, -3031)
 
-[node name="Run_NPC2" parent="objects_node/objects" instance=ExtResource("18_35k87")]
+[node name="Run_NPC_2" parent="objects_node/objects" instance=ExtResource("18_35k87")]
 position = Vector2(-590, -3031)
 
 [node name="Objects_Spawn_Timer" type="Timer" parent="objects_node"]
@@ -230,6 +232,19 @@ wait_time = 1.5
 [node name="cooldown_timer" type="Timer" parent="objects_node"]
 wait_time = 0.6
 autostart = true
+
+[node name="GrassFgParallax" type="Node2D" parent="."]
+script = ExtResource("16_xpa2t")
+
+[node name="Parallax2D" type="Parallax2D" parent="GrassFgParallax"]
+repeat_size = Vector2(2280, 0)
+autoscroll = Vector2(-700, 0)
+repeat_times = 2
+
+[node name="Grass2" type="Sprite2D" parent="GrassFgParallax/Parallax2D"]
+position = Vector2(1200, 825)
+scale = Vector2(6, 6)
+texture = ExtResource("16_h88vp")
 
 [node name="player" type="Node2D" parent="."]
 position = Vector2(723, 735)

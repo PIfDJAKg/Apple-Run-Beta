@@ -10,7 +10,7 @@ func update_values() -> void:
 	$Buttons/toggles/Hitbox.button_pressed = SaveConfigurations._get_value("hitboxes")
 	$"Buttons/toggles/V-sync".button_pressed = SaveConfigurations._get_value("v-sync")
 	$"Buttons/toggles/show-fps".button_pressed = SaveConfigurations._get_value("view-fps")
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Master"), $Buttons/toggles/Sound.value)
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Sounds"), $Buttons/toggles/Sound.value)
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), $Buttons/toggles/Music.value)
 
 
@@ -34,7 +34,7 @@ func _on_back_pressed() -> void:
 		$"../Dead_menu/AnimationPlayer".play_backwards("close_ui")
  
 func _on_sound_value_changed(value: float) -> void:
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Master"), value)
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Sounds"), value)
 
 func _on_music_value_changed(value: float) -> void:
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), value)

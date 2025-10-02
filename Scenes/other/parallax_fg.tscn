@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://ciepvvuomy1ha"]
+[gd_scene load_steps=7 format=3 uid="uid://ciepvvuomy1ha"]
 
 [ext_resource type="Script" uid="uid://cj1dufurpvr5w" path="res://Scripts/parallax_fg.gd" id="1_14wbp"]
 [ext_resource type="Texture2D" uid="uid://dqeh7r7tfso4o" path="res://assets/textures/Hills_bg.png" id="1_263g3"]
+[ext_resource type="Texture2D" uid="uid://3c5eo5kf3mcr" path="res://assets/textures/grass.png" id="3_a5bka"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_14wbp"]
 atlas = ExtResource("1_263g3")
@@ -16,11 +17,12 @@ width = 100
 
 [node name="Parallax_FG" type="Node2D"]
 script = ExtResource("1_14wbp")
+metadata/_edit_vertical_guides_ = [2400.0]
 
 [node name="FG" type="Parallax2D" parent="."]
 repeat_size = Vector2(2280, 0)
 autoscroll = Vector2(-700, 0)
-repeat_times = 6
+repeat_times = 3
 
 [node name="TextureRect" type="TextureRect" parent="FG"]
 offset_top = 792.0
@@ -29,9 +31,14 @@ offset_bottom = 840.0
 scale = Vector2(6, 6)
 texture = SubResource("AtlasTexture_14wbp")
 
-[node name="TextureRect3" type="TextureRect" parent="FG"]
+[node name="TextureRect2" type="TextureRect" parent="FG"]
 offset_top = 1080.0
 offset_right = 186.0
 offset_bottom = 3360.0
 rotation = -1.5708
 texture = SubResource("GradientTexture1D_a5bka")
+
+[node name="Grass" type="Sprite2D" parent="FG"]
+position = Vector2(1200, 777)
+scale = Vector2(6, 6)
+texture = ExtResource("3_a5bka")

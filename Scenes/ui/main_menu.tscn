@@ -356,7 +356,7 @@ texture = ExtResource("1_iiquc")
 [node name="Clouds_1" type="Parallax2D" parent="Parralax"]
 repeat_size = Vector2(1920, 0)
 autoscroll = Vector2(-2, 0)
-repeat_times = 6
+repeat_times = 4
 
 [node name="TextureRect" type="TextureRect" parent="Parralax/Clouds_1"]
 offset_top = -218.0
@@ -368,7 +368,7 @@ texture = SubResource("AtlasTexture_6gvf8")
 [node name="Clouds_2" type="Parallax2D" parent="Parralax"]
 repeat_size = Vector2(1920, 0)
 autoscroll = Vector2(-4, 0)
-repeat_times = 6
+repeat_times = 4
 
 [node name="TextureRect" type="TextureRect" parent="Parralax/Clouds_2"]
 offset_top = -92.0
@@ -380,7 +380,7 @@ texture = SubResource("AtlasTexture_iug37")
 [node name="Mountines" type="Parallax2D" parent="Parralax"]
 repeat_size = Vector2(2304, 0)
 autoscroll = Vector2(-16, 0)
-repeat_times = 6
+repeat_times = 4
 
 [node name="TextureRect" type="TextureRect" parent="Parralax/Mountines"]
 offset_top = 226.0
@@ -392,7 +392,7 @@ texture = SubResource("AtlasTexture_0js1b")
 [node name="Hill_1" type="Parallax2D" parent="Parralax"]
 repeat_size = Vector2(2304, 0)
 autoscroll = Vector2(-40, 0)
-repeat_times = 6
+repeat_times = 4
 
 [node name="TextureRect" type="TextureRect" parent="Parralax/Hill_1"]
 offset_top = 454.0
@@ -404,7 +404,7 @@ texture = SubResource("AtlasTexture_sn23y")
 [node name="Hill_2" type="Parallax2D" parent="Parralax"]
 repeat_size = Vector2(2304, 0)
 autoscroll = Vector2(-80, 0)
-repeat_times = 6
+repeat_times = 4
 
 [node name="TextureRect" type="TextureRect" parent="Parralax/Hill_2"]
 offset_top = 478.0
@@ -416,7 +416,7 @@ texture = SubResource("AtlasTexture_baxwh")
 [node name="Hill_3" type="Parallax2D" parent="Parralax"]
 repeat_size = Vector2(2304, 0)
 autoscroll = Vector2(-120, 0)
-repeat_times = 6
+repeat_times = 4
 
 [node name="TextureRect" type="TextureRect" parent="Parralax/Hill_3"]
 offset_top = 502.0
@@ -428,7 +428,7 @@ texture = SubResource("AtlasTexture_1u1h3")
 [node name="Hill_4" type="Parallax2D" parent="Parralax"]
 repeat_size = Vector2(2304, 0)
 autoscroll = Vector2(-160, 0)
-repeat_times = 6
+repeat_times = 4
 
 [node name="TextureRect" type="TextureRect" parent="Parralax/Hill_4"]
 offset_top = 538.0
@@ -440,7 +440,7 @@ texture = SubResource("AtlasTexture_c2fhx")
 [node name="Ground" type="Parallax2D" parent="Parralax"]
 repeat_size = Vector2(2280, 0)
 autoscroll = Vector2(-200, 0)
-repeat_times = 6
+repeat_times = 4
 
 [node name="TextureRect" type="TextureRect" parent="Parralax/Ground"]
 offset_top = 664.0
