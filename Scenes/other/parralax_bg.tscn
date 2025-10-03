@@ -1,9 +1,11 @@
-[gd_scene load_steps=12 format=3 uid="uid://cwndlc0m4tugh"]
+[gd_scene load_steps=17 format=3 uid="uid://cwndlc0m4tugh"]
 
 [ext_resource type="Texture2D" uid="uid://dqeh7r7tfso4o" path="res://assets/textures/Hills_bg.png" id="1_l2pqu"]
 [ext_resource type="Texture2D" uid="uid://bx0d0ldy3h06d" path="res://assets/textures/Clouds.png" id="1_uclm5"]
 [ext_resource type="Script" uid="uid://bu3xakmjpvfpt" path="res://Scripts/scrolling_parallax.gd" id="1_wo5qq"]
 [ext_resource type="Texture2D" uid="uid://brs3chxthq6j" path="res://assets/textures/Sun.png" id="2_ngdvl"]
+[ext_resource type="Texture2D" uid="uid://clydbdo4m3q1t" path="res://assets/textures/Back_Stones.png" id="5_cmjql"]
+[ext_resource type="Texture2D" uid="uid://chuvjyof3okm4" path="res://assets/textures/Trees_Sprites.png" id="5_sg122"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sox5b"]
 atlas = ExtResource("1_uclm5")
@@ -20,6 +22,18 @@ region = Rect2(0, 0, 384, 126)
 [sub_resource type="AtlasTexture" id="AtlasTexture_wo5qq"]
 atlas = ExtResource("1_l2pqu")
 region = Rect2(0, 126, 384, 83)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ncbk8"]
+atlas = ExtResource("5_sg122")
+region = Rect2(0, 0, 63, 78)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iv2ls"]
+atlas = ExtResource("5_sg122")
+region = Rect2(65, 0, 82, 78)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d3qao"]
+atlas = ExtResource("5_sg122")
+region = Rect2(146, 0, 67, 78)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ngdvl"]
 atlas = ExtResource("1_l2pqu")
@@ -40,6 +54,7 @@ Clouds_one = 0.01
 Clouds_two = 0.02
 Mountains = 0.1
 Hills_one = 0.4
+Trees_one = 0.7
 Hills_two = 0.7
 Hills_four = 1.3
 metadata/_edit_vertical_guides_ = [1932.0]
@@ -64,6 +79,7 @@ repeat_size = Vector2(1920, 0)
 repeat_times = 2
 
 [node name="TextureRect" type="TextureRect" parent="Clouds 1"]
+modulate = Color(1, 1, 1, 0.941176)
 offset_top = -90.0
 offset_right = 320.0
 offset_bottom = -2.00002
@@ -75,6 +91,7 @@ repeat_size = Vector2(1920, 0)
 repeat_times = 2
 
 [node name="TextureRect" type="TextureRect" parent="Clouds 2"]
+modulate = Color(1, 1, 1, 0.941176)
 offset_top = 36.0
 offset_right = 320.0
 offset_bottom = 124.0
@@ -103,6 +120,24 @@ offset_bottom = 665.0
 scale = Vector2(6, 6)
 texture = SubResource("AtlasTexture_wo5qq")
 
+[node name="Trees" type="Parallax2D" parent="."]
+repeat_size = Vector2(13504, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Trees"]
+position = Vector2(3504, 416)
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_ncbk8")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Trees"]
+position = Vector2(7504, 416)
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_iv2ls")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Trees"]
+position = Vector2(11504, 416)
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_d3qao")
+
 [node name="Hills 2" type="Parallax2D" parent="."]
 repeat_size = Vector2(2304, 0)
 repeat_times = 2
@@ -117,6 +152,11 @@ texture = SubResource("AtlasTexture_ngdvl")
 [node name="Hills 3" type="Parallax2D" parent="."]
 repeat_size = Vector2(2304, 0)
 repeat_times = 2
+
+[node name="BackStones" type="Sprite2D" parent="Hills 3"]
+position = Vector2(1152, 639)
+scale = Vector2(6, 6)
+texture = ExtResource("5_cmjql")
 
 [node name="TextureRect" type="TextureRect" parent="Hills 3"]
 offset_top = 630.0

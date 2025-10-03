@@ -1,5 +1,6 @@
-[gd_scene load_steps=77 format=3 uid="uid://sxhax6lahymf"]
+[gd_scene load_steps=104 format=3 uid="uid://sxhax6lahymf"]
 
+[ext_resource type="Script" uid="uid://cwadfx8t5ucl8" path="res://Scripts/bg_parralax.gd" id="1_cdfg5"]
 [ext_resource type="Texture2D" uid="uid://bx0d0ldy3h06d" path="res://assets/textures/Clouds.png" id="1_e23ap"]
 [ext_resource type="Texture2D" uid="uid://brs3chxthq6j" path="res://assets/textures/Sun.png" id="1_iiquc"]
 [ext_resource type="Texture2D" uid="uid://dqeh7r7tfso4o" path="res://assets/textures/Hills_bg.png" id="2_sn23y"]
@@ -9,9 +10,15 @@
 [ext_resource type="Texture2D" uid="uid://dvn80i4hsoudn" path="res://assets/textures/UI/menu_black3.png" id="4_iug37"]
 [ext_resource type="Script" uid="uid://brfnebv6y51f5" path="res://Scripts/camera_zoom_fix.gd" id="4_ll7s5"]
 [ext_resource type="Texture2D" uid="uid://7xdyvdngvr5s" path="res://assets/textures/UI/Texts_rus.png" id="5_0js1b"]
+[ext_resource type="Texture2D" uid="uid://clydbdo4m3q1t" path="res://assets/textures/Back_Stones.png" id="5_4me35"]
+[ext_resource type="Texture2D" uid="uid://chuvjyof3okm4" path="res://assets/textures/Trees_Sprites.png" id="5_51lbl"]
+[ext_resource type="Texture2D" uid="uid://cmtavyrbhkdsv" path="res://assets/textures/Grass2.png" id="6_of2oy"]
+[ext_resource type="Texture2D" uid="uid://bc3xt4fh8rp72" path="res://assets/textures/Cute_Birds_Sprites.png" id="7_4me35"]
 [ext_resource type="Texture2D" uid="uid://c565mvbikk3es" path="res://assets/textures/UI/Logo.png" id="7_6gvf8"]
+[ext_resource type="Texture2D" uid="uid://3c5eo5kf3mcr" path="res://assets/textures/grass.png" id="7_51lbl"]
 [ext_resource type="Script" uid="uid://bukt07fq8ixs2" path="res://Scripts/menu_btns.gd" id="7_itnin"]
 [ext_resource type="Texture2D" uid="uid://c34cdf2pd80k0" path="res://assets/textures/UI/menu_black2.png" id="9_itnin"]
+[ext_resource type="Script" uid="uid://bv3iuioc4p2xj" path="res://Scripts/parrots.gd" id="9_of2oy"]
 [ext_resource type="AudioStream" uid="uid://c3hmbn2x28dm" path="res://assets/music/1272765_Apple-Run---Menu-OST(1).mp3" id="10_wvo6i"]
 [ext_resource type="PackedScene" uid="uid://tg1uspbe541d" path="res://Scenes/ui/settings_gui.tscn" id="12_01r1w"]
 [ext_resource type="FontFile" uid="uid://trma30i14vnv" path="res://assets/AppleRUNClassic-Regular(1)-SVG.ttf" id="13_ajqjj"]
@@ -32,6 +39,18 @@ region = Rect2(0, 5, 384, 121)
 [sub_resource type="AtlasTexture" id="AtlasTexture_sn23y"]
 atlas = ExtResource("2_sn23y")
 region = Rect2(0, 126, 384, 83)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m3dcy"]
+atlas = ExtResource("5_51lbl")
+region = Rect2(0, 0, 63, 78)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nsqsh"]
+atlas = ExtResource("5_51lbl")
+region = Rect2(65, 0, 82, 78)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dw7gv"]
+atlas = ExtResource("5_51lbl")
+region = Rect2(146, 0, 67, 78)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_baxwh"]
 atlas = ExtResource("2_sn23y")
@@ -55,6 +74,232 @@ colors = PackedColorArray(0, 0, 0, 0.784314, 0, 0, 0, 0)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_sn23y"]
 gradient = SubResource("Gradient_e23ap")
 width = 100
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xcf24"]
+atlas = ExtResource("7_4me35")
+region = Rect2(0, 0, 42, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ob64"]
+atlas = ExtResource("7_4me35")
+region = Rect2(0, 26, 42, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xf2tb"]
+atlas = ExtResource("7_4me35")
+region = Rect2(0, 52, 42, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0r2wv"]
+atlas = ExtResource("7_4me35")
+region = Rect2(0, 78, 42, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3nwh3"]
+atlas = ExtResource("7_4me35")
+region = Rect2(0, 104, 42, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pq6o1"]
+atlas = ExtResource("7_4me35")
+region = Rect2(0, 130, 42, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yyc66"]
+atlas = ExtResource("7_4me35")
+region = Rect2(0, 156, 42, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j23be"]
+atlas = ExtResource("7_4me35")
+region = Rect2(0, 182, 42, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rfawr"]
+atlas = ExtResource("7_4me35")
+region = Rect2(0, 208, 42, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lmqiu"]
+atlas = ExtResource("7_4me35")
+region = Rect2(0, 234, 42, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mjx4g"]
+atlas = ExtResource("7_4me35")
+region = Rect2(0, 260, 42, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_whdoi"]
+atlas = ExtResource("7_4me35")
+region = Rect2(0, 286, 42, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_moygc"]
+atlas = ExtResource("7_4me35")
+region = Rect2(0, 312, 42, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cwrnc"]
+atlas = ExtResource("7_4me35")
+region = Rect2(0, 338, 42, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w6yoy"]
+atlas = ExtResource("7_4me35")
+region = Rect2(0, 364, 42, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l3usl"]
+atlas = ExtResource("7_4me35")
+region = Rect2(0, 390, 42, 26)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_m3dcy"]
+animations = [{
+"frames": [{
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_xcf24")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ob64")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xf2tb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0r2wv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3nwh3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pq6o1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yyc66")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j23be")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rfawr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lmqiu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mjx4g")
+}, {
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_whdoi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_moygc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cwrnc")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_w6yoy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l3usl")
+}],
+"loop": true,
+"name": &"Kesha",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_xcf24")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ob64")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xf2tb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0r2wv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3nwh3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pq6o1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yyc66")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j23be")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rfawr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lmqiu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mjx4g")
+}, {
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_whdoi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_moygc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cwrnc")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_w6yoy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l3usl")
+}],
+"loop": true,
+"name": &"Layma",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_xcf24")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ob64")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xf2tb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0r2wv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3nwh3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pq6o1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yyc66")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j23be")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rfawr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lmqiu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mjx4g")
+}, {
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_whdoi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_moygc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cwrnc")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_w6yoy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l3usl")
+}],
+"loop": true,
+"name": &"Snejiki",
+"speed": 10.0
+}]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ajqjj"]
 shader = ExtResource("4_7b74l")
@@ -337,6 +582,7 @@ anchors_preset = 0
 
 [node name="Parralax" type="Node2D" parent="."]
 position = Vector2(0, 128)
+script = ExtResource("1_cdfg5")
 
 [node name="ColorRect" type="ColorRect" parent="Parralax"]
 offset_left = -2915.0
@@ -401,6 +647,25 @@ offset_bottom = 537.0
 scale = Vector2(6, 6)
 texture = SubResource("AtlasTexture_sn23y")
 
+[node name="Trees" type="Parallax2D" parent="Parralax"]
+repeat_size = Vector2(13504, 0)
+autoscroll = Vector2(-80, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parralax/Trees"]
+position = Vector2(3501, 280)
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_m3dcy")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Parralax/Trees"]
+position = Vector2(7501, 280)
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_nsqsh")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Parralax/Trees"]
+position = Vector2(11501, 280)
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_dw7gv")
+
 [node name="Hill_2" type="Parallax2D" parent="Parralax"]
 repeat_size = Vector2(2304, 0)
 autoscroll = Vector2(-80, 0)
@@ -417,6 +682,11 @@ texture = SubResource("AtlasTexture_baxwh")
 repeat_size = Vector2(2304, 0)
 autoscroll = Vector2(-120, 0)
 repeat_times = 4
+
+[node name="BackStones" type="Sprite2D" parent="Parralax/Hill_3"]
+position = Vector2(1152, 511)
+scale = Vector2(6, 6)
+texture = ExtResource("5_4me35")
 
 [node name="TextureRect" type="TextureRect" parent="Parralax/Hill_3"]
 offset_top = 502.0
@@ -456,6 +726,29 @@ offset_bottom = 3232.0
 rotation = -1.5708
 texture = SubResource("GradientTexture1D_sn23y")
 
+[node name="Grass" type="Sprite2D" parent="Parralax/Ground"]
+position = Vector2(1200, 649)
+scale = Vector2(6, 6)
+texture = ExtResource("7_51lbl")
+
+[node name="Grass2" type="Sprite2D" parent="Parralax/Ground"]
+z_index = 1
+position = Vector2(1200, 697)
+scale = Vector2(6, 6)
+texture = ExtResource("6_of2oy")
+
+[node name="Parrots" type="AnimatedSprite2D" parent="."]
+position = Vector2(1393, 756)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_m3dcy")
+animation = &"Kesha"
+frame_progress = 0.310726
+script = ExtResource("9_of2oy")
+
+[node name="Timer" type="Timer" parent="Parrots"]
+wait_time = 0.01
+autostart = true
+
 [node name="ColorRect" type="ColorRect" parent="."]
 material = SubResource("ShaderMaterial_ajqjj")
 layout_mode = 0
@@ -470,6 +763,7 @@ zoom = Vector2(0.6, 0.6)
 script = ExtResource("4_ll7s5")
 
 [node name="MenuGUI" type="Control" parent="."]
+z_index = 2
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -702,9 +996,11 @@ libraries = {
 
 [node name="SettingsGUI" parent="." instance=ExtResource("12_01r1w")]
 visible = false
+z_index = 2
 
 [node name="StatisticGUI" type="Control" parent="."]
 visible = false
+z_index = 2
 anchors_preset = 0
 offset_right = 1654.0
 offset_bottom = 1051.0
@@ -927,6 +1223,7 @@ volume_db = -6.7
 autoplay = true
 bus = &"Music"
 
+[connection signal="timeout" from="Parrots/Timer" to="Parrots" method="_on_timer_timeout"]
 [connection signal="pressed" from="MenuGUI/Buttons/menu/Control/Play_btn" to="MenuGUI/Buttons" method="_on_play_btn_pressed"]
 [connection signal="pressed" from="MenuGUI/Buttons/menu/Control/Exit_btn" to="MenuGUI/Buttons" method="_on_exit_btn_pressed"]
 [connection signal="pressed" from="MenuGUI/Buttons/menu/Control/Statistic_btn" to="MenuGUI/Buttons" method="_on_statistic_btn_pressed"]
