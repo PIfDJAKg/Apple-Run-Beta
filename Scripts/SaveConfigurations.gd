@@ -18,6 +18,11 @@ func _create_config_file() -> void:
 	config_file.set_value("Config", "v-sync", true)
 	config_file.set_value("Config", "view-fps", false)
 
+func _get_keys() -> Array:
+	_load_config()
+	var keys_dict = config_file.get_section_keys("Config")
+	return keys_dict
+
 func _reset_config() -> void:
 	config_file.set_value("Config", "sound", 0)
 	config_file.set_value("Config", "music", -6)
@@ -34,6 +39,7 @@ func _set_value(key:String, value) -> void:
 	config_file.set_value("Config", key, value)
 
 func _get_value(key:String):
+	_load_config()
 	var value = config_file.get_value("Config", key)
 	return value
 	
