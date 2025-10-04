@@ -19,10 +19,6 @@ region = Rect2(0, 0, 320, 88)
 atlas = ExtResource("1_l2pqu")
 region = Rect2(0, 0, 384, 126)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_wo5qq"]
-atlas = ExtResource("1_l2pqu")
-region = Rect2(0, 126, 384, 83)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_ncbk8"]
 atlas = ExtResource("5_sg122")
 region = Rect2(0, 0, 63, 78)
@@ -34,6 +30,10 @@ region = Rect2(65, 0, 82, 78)
 [sub_resource type="AtlasTexture" id="AtlasTexture_d3qao"]
 atlas = ExtResource("5_sg122")
 region = Rect2(146, 0, 67, 78)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wo5qq"]
+atlas = ExtResource("1_l2pqu")
+region = Rect2(0, 126, 384, 83)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ngdvl"]
 atlas = ExtResource("1_l2pqu")
@@ -54,10 +54,11 @@ Clouds_one = 0.01
 Clouds_two = 0.02
 Mountains = 0.1
 Hills_one = 0.4
-Trees_one = 0.7
+Trees_one = 0.4
 Hills_two = 0.7
 Hills_four = 1.3
 metadata/_edit_vertical_guides_ = [1932.0]
+metadata/_edit_horizontal_guides_ = [582.0]
 
 [node name="ColorRect" type="ColorRect" parent="."]
 offset_left = -3332.0
@@ -109,6 +110,24 @@ offset_bottom = 450.0
 scale = Vector2(6, 6)
 texture = SubResource("AtlasTexture_l2pqu")
 
+[node name="Trees" type="Parallax2D" parent="."]
+repeat_size = Vector2(13504, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Trees"]
+position = Vector2(3504, 378)
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_ncbk8")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Trees"]
+position = Vector2(7504, 378)
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_iv2ls")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Trees"]
+position = Vector2(11504, 378)
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_d3qao")
+
 [node name="Hills 1" type="Parallax2D" parent="."]
 repeat_size = Vector2(2304, 0)
 repeat_times = 2
@@ -119,24 +138,6 @@ offset_right = 384.0
 offset_bottom = 665.0
 scale = Vector2(6, 6)
 texture = SubResource("AtlasTexture_wo5qq")
-
-[node name="Trees" type="Parallax2D" parent="."]
-repeat_size = Vector2(13504, 0)
-
-[node name="Sprite2D" type="Sprite2D" parent="Trees"]
-position = Vector2(3504, 416)
-scale = Vector2(6, 6)
-texture = SubResource("AtlasTexture_ncbk8")
-
-[node name="Sprite2D2" type="Sprite2D" parent="Trees"]
-position = Vector2(7504, 416)
-scale = Vector2(6, 6)
-texture = SubResource("AtlasTexture_iv2ls")
-
-[node name="Sprite2D3" type="Sprite2D" parent="Trees"]
-position = Vector2(11504, 416)
-scale = Vector2(6, 6)
-texture = SubResource("AtlasTexture_d3qao")
 
 [node name="Hills 2" type="Parallax2D" parent="."]
 repeat_size = Vector2(2304, 0)
