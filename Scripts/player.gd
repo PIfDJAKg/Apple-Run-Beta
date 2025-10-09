@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var skin_name := "yellow"
+@export var skin_name := "green"
 @export var JUMP_VELOCITY := -1200
 var hindrances: Array[String] = ["rock", "log", "run_npc", "run_npc_2", "stump"]
 var dead: bool = false
@@ -14,6 +14,13 @@ func _ready() -> void:
 	else:
 		var tree: SceneTree = get_tree()
 		tree.debug_collisions_hint = false
+	
+	var selected_skin = load("res://skins/" + skin_name + ".tres")
+	
+	if selected_skin != null:
+		$Sprite.sprite_frames = selected_skin
+	
+	
 
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("restart"):

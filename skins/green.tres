@@ -1,117 +1,79 @@
-[gd_resource type="SpriteFrames" load_steps=19 format=3 uid="uid://k3qj6wv7dnkw"]
+[gd_resource type="SpriteFrames" script_class="skin" load_steps=20 format=3 uid="uid://dh4hxoenmlytf"]
 
 [ext_resource type="Texture2D" uid="uid://bcvo2eti5ij6k" path="res://assets/textures/skins/Apple_Sprites.png" id="1_can1o"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_b0cnm"]
-atlas = ExtResource("1_can1o")
-region = Rect2(175, 29, 35, 29)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6gduc"]
-atlas = ExtResource("1_can1o")
-region = Rect2(210, 29, 35, 29)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_litbt"]
-atlas = ExtResource("1_can1o")
-region = Rect2(245, 29, 35, 29)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_514mp"]
-atlas = ExtResource("1_can1o")
-region = Rect2(280, 29, 35, 29)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6f0jn"]
-atlas = ExtResource("1_can1o")
-region = Rect2(35, 29, 35, 29)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_a50ch"]
-atlas = ExtResource("1_can1o")
-region = Rect2(70, 29, 35, 29)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_htgnc"]
-atlas = ExtResource("1_can1o")
-region = Rect2(0, 29, 35, 29)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_can1o"]
-atlas = ExtResource("1_can1o")
-region = Rect2(0, 0, 35, 29)
+[ext_resource type="Script" uid="uid://mq03lhpffx0m" path="res://Scripts/Skin_resource.gd" id="2_51vk4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ihp2e"]
 atlas = ExtResource("1_can1o")
-region = Rect2(35, 0, 35, 29)
+region = Rect2(175, 29, 35, 29)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_51vk4"]
 atlas = ExtResource("1_can1o")
-region = Rect2(70, 0, 35, 29)
+region = Rect2(210, 29, 35, 29)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6bwxu"]
 atlas = ExtResource("1_can1o")
-region = Rect2(105, 0, 35, 29)
+region = Rect2(245, 29, 35, 29)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1wxhc"]
 atlas = ExtResource("1_can1o")
-region = Rect2(140, 0, 35, 29)
+region = Rect2(280, 29, 35, 29)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_awnor"]
 atlas = ExtResource("1_can1o")
-region = Rect2(175, 0, 35, 29)
+region = Rect2(35, 29, 35, 29)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_p2tmp"]
 atlas = ExtResource("1_can1o")
-region = Rect2(210, 0, 35, 29)
+region = Rect2(70, 29, 35, 29)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7y8ef"]
 atlas = ExtResource("1_can1o")
-region = Rect2(245, 0, 35, 29)
+region = Rect2(0, 29, 35, 29)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j1vve"]
 atlas = ExtResource("1_can1o")
-region = Rect2(280, 0, 35, 29)
+region = Rect2(0, 0, 35, 29)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8a3dv"]
+atlas = ExtResource("1_can1o")
+region = Rect2(35, 0, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b0cnm"]
+atlas = ExtResource("1_can1o")
+region = Rect2(70, 0, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6gduc"]
+atlas = ExtResource("1_can1o")
+region = Rect2(105, 0, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_litbt"]
+atlas = ExtResource("1_can1o")
+region = Rect2(140, 0, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_514mp"]
+atlas = ExtResource("1_can1o")
+region = Rect2(175, 0, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6f0jn"]
+atlas = ExtResource("1_can1o")
+region = Rect2(210, 0, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a50ch"]
+atlas = ExtResource("1_can1o")
+region = Rect2(245, 0, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_htgnc"]
+atlas = ExtResource("1_can1o")
+region = Rect2(280, 0, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_exelp"]
 atlas = ExtResource("1_can1o")
 region = Rect2(315, 0, 35, 29)
 
 [resource]
 animations = [{
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_b0cnm")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6gduc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_litbt")
-}, {
-"duration": 10000.0,
-"texture": SubResource("AtlasTexture_514mp")
-}],
-"loop": true,
-"name": &"damage",
-"speed": 12.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6f0jn")
-}, {
-"duration": 1000.0,
-"texture": SubResource("AtlasTexture_a50ch")
-}],
-"loop": true,
-"name": &"fall",
-"speed": 15.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_htgnc")
-}],
-"loop": true,
-"name": &"jump",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_can1o")
-}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ihp2e")
 }, {
@@ -121,25 +83,69 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6bwxu")
 }, {
-"duration": 1.0,
+"duration": 1000.0,
 "texture": SubResource("AtlasTexture_1wxhc")
+}],
+"loop": true,
+"name": &"damage",
+"speed": 12.0
 }, {
+"frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_awnor")
 }, {
-"duration": 1.0,
+"duration": 1000.0,
 "texture": SubResource("AtlasTexture_p2tmp")
+}],
+"loop": true,
+"name": &"fall",
+"speed": 15.0
 }, {
+"frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7y8ef")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
 }, {
+"frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_j1vve")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8a3dv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b0cnm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6gduc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_litbt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_514mp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6f0jn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a50ch")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_htgnc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_exelp")
 }],
 "loop": true,
 "name": &"run",
 "speed": 30.0
 }]
+script = ExtResource("2_51vk4")
+name = "green"
+index = 0
+preorety = false
+metadata/_custom_type_script = "uid://mq03lhpffx0m"

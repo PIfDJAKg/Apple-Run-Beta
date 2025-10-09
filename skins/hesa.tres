@@ -1,0 +1,151 @@
+[gd_resource type="SpriteFrames" script_class="skin" load_steps=20 format=3 uid="uid://cihrjrxx7bmb1"]
+
+[ext_resource type="Texture2D" uid="uid://dhtkcs0prvrl6" path="res://assets/textures/skins/Apple_Sprites_Hesa.png" id="1_puskq"]
+[ext_resource type="Script" uid="uid://mq03lhpffx0m" path="res://Scripts/Skin_resource.gd" id="2_q7n8j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q7n8j"]
+atlas = ExtResource("1_puskq")
+region = Rect2(175, 29, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ebkpq"]
+atlas = ExtResource("1_puskq")
+region = Rect2(210, 29, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gaddg"]
+atlas = ExtResource("1_puskq")
+region = Rect2(245, 29, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2v30h"]
+atlas = ExtResource("1_puskq")
+region = Rect2(280, 29, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ru153"]
+atlas = ExtResource("1_puskq")
+region = Rect2(35, 29, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_opi6b"]
+atlas = ExtResource("1_puskq")
+region = Rect2(70, 29, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_46n4x"]
+atlas = ExtResource("1_puskq")
+region = Rect2(0, 29, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c4gcn"]
+atlas = ExtResource("1_puskq")
+region = Rect2(0, 0, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gbmph"]
+atlas = ExtResource("1_puskq")
+region = Rect2(35, 0, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0br8y"]
+atlas = ExtResource("1_puskq")
+region = Rect2(70, 0, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hle31"]
+atlas = ExtResource("1_puskq")
+region = Rect2(105, 0, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p5cyj"]
+atlas = ExtResource("1_puskq")
+region = Rect2(140, 0, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_37ju3"]
+atlas = ExtResource("1_puskq")
+region = Rect2(175, 0, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6fbax"]
+atlas = ExtResource("1_puskq")
+region = Rect2(210, 0, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lkv3w"]
+atlas = ExtResource("1_puskq")
+region = Rect2(245, 0, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n2aan"]
+atlas = ExtResource("1_puskq")
+region = Rect2(280, 0, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m61po"]
+atlas = ExtResource("1_puskq")
+region = Rect2(315, 0, 35, 29)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q7n8j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ebkpq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gaddg")
+}, {
+"duration": 1000.0,
+"texture": SubResource("AtlasTexture_2v30h")
+}],
+"loop": true,
+"name": &"damage",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ru153")
+}, {
+"duration": 1000.0,
+"texture": SubResource("AtlasTexture_opi6b")
+}],
+"loop": true,
+"name": &"fall",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_46n4x")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c4gcn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gbmph")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0br8y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hle31")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p5cyj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_37ju3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6fbax")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lkv3w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n2aan")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m61po")
+}],
+"loop": true,
+"name": &"run",
+"speed": 30.0
+}]
+script = ExtResource("2_q7n8j")
+name = "hesa"
+index = 5
+preorety = false
+metadata/_custom_type_script = "uid://mq03lhpffx0m"

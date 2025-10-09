@@ -878,8 +878,7 @@ texture = ExtResource("6_of2oy")
 position = Vector2(13920, 756)
 scale = Vector2(6, 6)
 sprite_frames = SubResource("SpriteFrames_m3dcy")
-animation = &"Layma"
-frame_progress = 0.857482
+animation = &"Kesha"
 script = ExtResource("9_of2oy")
 
 [node name="Timer" type="Timer" parent="Parrots"]

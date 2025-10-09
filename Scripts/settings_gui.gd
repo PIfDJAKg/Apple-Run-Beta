@@ -15,15 +15,11 @@ func write_new_values_to_dict() -> void:
 			new_values.get_or_add(toggle.name, toggle.button_pressed)
 		elif toggle is HSlider:
 			new_values.get_or_add(toggle.name, toggle.value)
-	
-	print(new_values)
 
 func write_values_to_dict() -> void:
 	parameter_values.clear()
 	for key in SaveConfigurations._get_keys():
 		parameter_values.get_or_add(key, SaveConfigurations._get_value(key))
-	
-	print(parameter_values)
 
 func update_values() -> void:
 	$Buttons/toggles/sound.value = SaveConfigurations._get_value("sound")

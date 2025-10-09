@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://cxy2c7ncu4sh8"]
 
 [ext_resource type="Script" uid="uid://c1wemfqle8dmh" path="res://Scripts/player.gd" id="1_cvnsp"]
-[ext_resource type="SpriteFrames" uid="uid://k3qj6wv7dnkw" path="res://skins/green.tres" id="1_v0iea"]
+[ext_resource type="SpriteFrames" uid="uid://dh4hxoenmlytf" path="res://skins/green.tres" id="1_v0iea"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cvnsp"]
 radius = 51.0
@@ -13,6 +13,7 @@ height = 130.0
 
 [node name="Player" type="CharacterBody2D"]
 script = ExtResource("1_cvnsp")
+skin_name = "adad"
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
 scale = Vector2(6, 6)
