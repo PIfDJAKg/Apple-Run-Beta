@@ -67,17 +67,18 @@ func _spawn_new_shifrator() -> void:
 	
 func _spawn_new_npc() -> void:
 	if !cooldown:
+		print("spawn npc")
 		cooldown = true
 		$cooldown_timer.start(0.6)
 		
 		var npc_obj := _get_some_hidden_object("npc")
 
-		if npc_obj:
-			npc_obj.global_position = $objects.global_position + Vector2(1900, 0)
-		else:
-			_spawn_new_rock()
+		#if npc_obj:
+		npc_obj.global_position = $objects.global_position + Vector2(1600, 0)
+		#else:
+			#_spawn_new_rock()
 
-		$Objects_Spawn_Timer.wait_time = randf_range(2.2, 2.5)
+		$Objects_Spawn_Timer.wait_time = randf_range(1.8, 2.2)
 		$Objects_Spawn_Timer.start()
 
 func _get_random_hidden_object(Object_prefix: String) -> Node2D:
@@ -111,7 +112,7 @@ func _get_some_hidden_object(Object_prefix: String) -> Node2D:
 			current_object = hiden_objects[object_index]
 		else:
 			print("В списке не найден искомый объект с префиксом: \"" + Object_prefix + "\"")
-			break
+			return null
 	hiden_objects.erase(current_object)
 	objects_on_scene.append(current_object)
 	return current_object
