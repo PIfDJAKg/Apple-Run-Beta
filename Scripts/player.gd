@@ -2,12 +2,20 @@ extends CharacterBody2D
 
 @export var skin_name := "green"
 @export var JUMP_VELOCITY := -1200
+@export var sprite_speed: float = 1
 var hindrances: Array[String] = ["rock", "log", "run_npc", "run_npc_2", "stump"]
 var dead: bool = false
-var paused: bool = false
 var jumps: int = 0
 
+
 func _ready() -> void:
+	$Sprite.speed_scale = sprite_speed
+	
+	if SaveConfigurations._get_value("v-sync") == true:
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
+	else:
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	
 	if SaveConfigurations._get_value("hitboxes"):
 		var tree: SceneTree = get_tree()
 		tree.debug_collisions_hint = true
@@ -15,13 +23,16 @@ func _ready() -> void:
 		var tree: SceneTree = get_tree()
 		tree.debug_collisions_hint = false
 	
+	skin_name = SaveConfigurations._get_value("skin")
+	_update_skin()
+		
+
+func _update_skin() -> void:
 	var selected_skin = load("res://skins/" + skin_name + ".tres")
 	
 	if selected_skin != null:
 		$Sprite.sprite_frames = selected_skin
-	
-	
-
+		
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("restart"):
 		GlobalScript.stop_game = false
@@ -35,7 +46,8 @@ func _physics_process(delta: float) -> void:
 		if not is_on_floor():
 			velocity += get_gravity() * delta * 4
 
-		if Input.is_action_pressed("ui_accept") and is_on_floor():
+		if Input.is_action_pressed("jump") and is_on_floor():
+			get_viewport().gui_release_focus()
 			velocity.y = JUMP_VELOCITY
 			$Sprite.play("jump")
 			jumps += 1

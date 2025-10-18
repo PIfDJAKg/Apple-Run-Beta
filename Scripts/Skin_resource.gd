@@ -1,6 +1,8 @@
 extends SpriteFrames
-class_name skin
+class_name skinfile
 
-@export var name: String
+@export var purchased: bool
 @export var index: int
 @export var preorety: bool
+@export var logo_texture: AtlasTexture
+@export var text_texture: AtlasTexture

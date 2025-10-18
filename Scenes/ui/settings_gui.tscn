@@ -81,7 +81,7 @@ region = Rect2(0, 56, 46, 9)
 atlas = ExtResource("4_medjw")
 region = Rect2(108, 107, 1, 5)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8veqq"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p16h1"]
 texture = SubResource("AtlasTexture_dppgd")
 texture_margin_top = 5.0
 draw_center = false
@@ -90,7 +90,7 @@ draw_center = false
 atlas = ExtResource("4_medjw")
 region = Rect2(108, 114, 1, 5)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_juex2"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2q3pu"]
 texture = SubResource("AtlasTexture_gw2ad")
 texture_margin_top = 5.0
 draw_center = false
@@ -99,9 +99,9 @@ draw_center = false
 HSlider/icons/grabber = SubResource("AtlasTexture_8veqq")
 HSlider/icons/grabber_disabled = SubResource("AtlasTexture_6uald")
 HSlider/icons/grabber_highlight = SubResource("AtlasTexture_juex2")
-HSlider/styles/grabber_area = SubResource("StyleBoxTexture_8veqq")
-HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_8veqq")
-HSlider/styles/slider = SubResource("StyleBoxTexture_juex2")
+HSlider/styles/grabber_area = SubResource("StyleBoxTexture_p16h1")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_p16h1")
+HSlider/styles/slider = SubResource("StyleBoxTexture_2q3pu")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2q3pu"]
 atlas = ExtResource("4_medjw")

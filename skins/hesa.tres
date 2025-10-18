@@ -1,7 +1,9 @@
-[gd_resource type="SpriteFrames" script_class="skin" load_steps=20 format=3 uid="uid://cihrjrxx7bmb1"]
+[gd_resource type="SpriteFrames" script_class="skin" load_steps=24 format=3]
 
-[ext_resource type="Texture2D" uid="uid://dhtkcs0prvrl6" path="res://assets/textures/skins/Apple_Sprites_Hesa.png" id="1_puskq"]
-[ext_resource type="Script" uid="uid://mq03lhpffx0m" path="res://Scripts/Skin_resource.gd" id="2_q7n8j"]
+[ext_resource type="Texture2D" path="res://assets/textures/skins/Apple_Sprites_Hesa.png" id="1_puskq"]
+[ext_resource type="Texture2D" path="res://assets/textures/UI/Icons.png" id="2_ebkpq"]
+[ext_resource type="Script" path="res://Scripts/Skin_resource.gd" id="2_q7n8j"]
+[ext_resource type="Texture2D" path="res://assets/textures/UI/Texts_rus.png" id="4_ebkpq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q7n8j"]
 atlas = ExtResource("1_puskq")
@@ -70,6 +72,14 @@ region = Rect2(280, 0, 35, 29)
 [sub_resource type="AtlasTexture" id="AtlasTexture_m61po"]
 atlas = ExtResource("1_puskq")
 region = Rect2(315, 0, 35, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vwune"]
+atlas = ExtResource("2_ebkpq")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fo20r"]
+atlas = ExtResource("4_ebkpq")
+region = Rect2(139, 110, 21, 9)
 
 [resource]
 animations = [{
@@ -145,7 +155,9 @@ animations = [{
 "speed": 30.0
 }]
 script = ExtResource("2_q7n8j")
-name = "hesa"
+purchased = true
 index = 5
 preorety = false
+logo_texture = SubResource("AtlasTexture_vwune")
+text_texture = SubResource("AtlasTexture_fo20r")
 metadata/_custom_type_script = "uid://mq03lhpffx0m"

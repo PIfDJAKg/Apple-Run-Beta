@@ -6,4 +6,3 @@ func _process(delta: float) -> void:
 	$Ground/Grass2.visible = details
 	$Ground/Grass.visible = details
 	
-	

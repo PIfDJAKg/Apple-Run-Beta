@@ -1,0 +1,68 @@
+[gd_resource type="Theme" load_steps=18 format=3 uid="uid://ypilgbspxcie"]
+
+[ext_resource type="Texture2D" uid="uid://bxm0fidynsgaj" path="res://assets/textures/UI/Buttons.png" id="1_qcqu0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8veqq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6uald"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_juex2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1mhg5"]
+atlas = ExtResource("1_qcqu0")
+region = Rect2(108, 107, 1, 5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8veqq"]
+texture = SubResource("AtlasTexture_1mhg5")
+texture_margin_top = 5.0
+draw_center = false
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7cbj2"]
+atlas = ExtResource("1_qcqu0")
+region = Rect2(108, 114, 1, 5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_juex2"]
+texture = SubResource("AtlasTexture_7cbj2")
+texture_margin_top = 5.0
+draw_center = false
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qcqu0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u88ro"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_s523i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_277qh"]
+atlas = ExtResource("1_qcqu0")
+region = Rect2(197, 161, 6, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_filu0"]
+texture = SubResource("AtlasTexture_277qh")
+texture_margin_left = 6.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4qwew"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u88ro"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s523i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_brgj2"]
+
+[resource]
+HSlider/icons/grabber = SubResource("AtlasTexture_8veqq")
+HSlider/icons/grabber_disabled = SubResource("AtlasTexture_6uald")
+HSlider/icons/grabber_highlight = SubResource("AtlasTexture_juex2")
+HSlider/styles/grabber_area = SubResource("StyleBoxTexture_8veqq")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_8veqq")
+HSlider/styles/slider = SubResource("StyleBoxTexture_juex2")
+VScrollBar/styles/grabber = SubResource("StyleBoxEmpty_qcqu0")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxEmpty_u88ro")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxEmpty_s523i")
+VScrollBar/styles/scroll = SubResource("StyleBoxTexture_filu0")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxEmpty_4qwew")
+VSlider/icons/grabber = SubResource("AtlasTexture_u88ro")
+VSlider/icons/grabber_disabled = SubResource("AtlasTexture_s523i")
+VSlider/icons/grabber_highlight = SubResource("AtlasTexture_brgj2")
+VSlider/styles/grabber_area = SubResource("StyleBoxTexture_8veqq")
+VSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_8veqq")
+VSlider/styles/slider = SubResource("StyleBoxTexture_juex2")

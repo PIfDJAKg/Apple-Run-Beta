@@ -11,4 +11,4 @@ func _ready() -> void:
 	queue_free()
 
 func _on_timer_timeout() -> void:
-	global_position.x -= 3.3333333
+	global_position.x -= 3.3333333 * 5

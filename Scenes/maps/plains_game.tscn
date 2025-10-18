@@ -123,6 +123,7 @@ base_scale = 400
 
 [node name="Camera" type="Camera2D" parent="."]
 position = Vector2(960, 540)
+ignore_rotation = false
 script = ExtResource("2_v6yl0")
 
 [node name="Parallax_FG" parent="." instance=ExtResource("3_55fpi")]
