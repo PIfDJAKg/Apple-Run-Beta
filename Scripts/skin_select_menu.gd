@@ -21,6 +21,6 @@ func _on_equip_pressed() -> void:
 	_reload()
 	
 func _reload() -> void:
-	await get_tree().create_timer(0.05).timeout
+	await get_tree().create_timer(0.025).timeout
 	$buttons/Zone/ScrollContainer/Container.custom_minimum_size.y = 0
 	$buttons/Zone.getting_skins()

@@ -7,7 +7,6 @@ var hindrances: Array[String] = ["rock", "log", "run_npc", "run_npc_2", "stump"]
 var dead: bool = false
 var jumps: int = 0
 
-
 func _ready() -> void:
 	$Sprite.speed_scale = sprite_speed
 	
@@ -25,7 +24,8 @@ func _ready() -> void:
 	
 	skin_name = SaveConfigurations._get_value("skin")
 	_update_skin()
-		
+	
+	
 
 func _update_skin() -> void:
 	var selected_skin = load("res://skins/" + skin_name + ".tres")
@@ -51,6 +51,10 @@ func _physics_process(delta: float) -> void:
 			velocity.y = JUMP_VELOCITY
 			$Sprite.play("jump")
 			jumps += 1
+		elif Input.is_action_pressed("mouse_jump") and is_on_floor() and get_tree().current_scene.name == "Plains_Game":
+			velocity.y = JUMP_VELOCITY
+			$Sprite.play("jump")
+			jumps += 1
 		elif is_on_floor():
 			$Sprite.play("run")
 		
@@ -67,6 +71,8 @@ func _on_area_collision_body_entered(body: Node2D) -> void:
 		$"../../Music/AnimationPlayer".play("music_off")
 		await get_tree().create_timer(2).timeout
 		$"../../UI/Dead_menu"._open()
+		
+		
 
 func _save_statistic(value) -> void:
 	Stats_Profiler._increase_key_value("jump_count", value)

@@ -156,7 +156,7 @@ animations = [{
 }]
 script = ExtResource("3_mbwao")
 purchased = true
-index = 14
+index = 15
 preorety = false
 logo_texture = SubResource("AtlasTexture_poiea")
 text_texture = SubResource("AtlasTexture_pd01q")

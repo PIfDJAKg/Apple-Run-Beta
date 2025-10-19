@@ -9,24 +9,30 @@ func _ready() -> void:
 
 func getting_skins(): #поиск файлов карт в файлах игрыэ
 	# с приоритетом скины
-	skins_directory.list_dir_begin() #пролистывание директории
-	var skin_name = skins_directory.get_next() #выбор следующего файла и запись в переменную
-	skin_name = skin_name.replace(".remap", "")
-	while skin_name != "": #начало цикла
+	for i in range(DirAccess.get_files_at("res://skins").size()):
+		skins_directory.list_dir_begin() #пролистывание директории
+		var skin_name = skins_directory.get_next() #выбор следующего файла и запись в переменную
 		skin_name = skin_name.replace(".remap", "")
-		create_new_skin_button_preorety(skin_name)
-		skin_name = skins_directory.get_next() #выбор следующего файла и запись в переменную
-	skins_directory.list_dir_end() #окончание пролистывания
+		while skin_name != "": #начало цикла
+			if load("res://skins/" + skin_name).index == i: 
+				skin_name = skin_name.replace(".remap", "")
+				create_new_skin_button_preorety(skin_name)
+				break
+			skin_name = skins_directory.get_next() #выбор следующего файла и запись в переменную
+		skins_directory.list_dir_end() #окончание пролистывания
 	
 	# Без преоритета скины
-	skins_directory.list_dir_begin() #пролистывание директории
-	skin_name = skins_directory.get_next()
-	skin_name = skin_name.replace(".remap", "")
-	while skin_name != "": #начало цикла
+	for i in range(DirAccess.get_files_at("res://skins").size()):
+		skins_directory.list_dir_begin() #пролистывание директории
+		var skin_name = skins_directory.get_next()
 		skin_name = skin_name.replace(".remap", "")
-		create_new_skin_button(skin_name)
-		skin_name = skins_directory.get_next() #выбор следующего файла и запись в переменную
-	skins_directory.list_dir_end()
+		while skin_name != "": #начало цикла
+			if load("res://skins/" + skin_name).index == i:
+				skin_name = skin_name.replace(".remap", "")
+				create_new_skin_button(skin_name)
+				break
+			skin_name = skins_directory.get_next() #выбор следующего файла и запись в переменную
+		skins_directory.list_dir_end()
 	
 	$ScrollContainer/Container.custom_minimum_size.y += 28
 	

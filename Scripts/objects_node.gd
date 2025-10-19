@@ -23,7 +23,8 @@ func _spawn_new_stump() -> void:
 		
 		randomize()
 		var stump := _get_some_hidden_object("stump")
-		stump.global_position = $objects.global_position + Vector2(210, 0)
+		if stump:
+			stump.global_position = $objects.global_position + Vector2(210, 0)
 		
 		$Objects_Spawn_Timer.wait_time = 1.6
 		$Objects_Spawn_Timer.start()

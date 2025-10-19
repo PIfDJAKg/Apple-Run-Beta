@@ -156,7 +156,7 @@ animations = [{
 }]
 script = ExtResource("3_1sptv")
 purchased = true
-index = 8
+index = 6
 preorety = false
 logo_texture = SubResource("AtlasTexture_8k4to")
 text_texture = SubResource("AtlasTexture_x8ody")
