@@ -34,7 +34,7 @@ func getting_skins(): #поиск файлов карт в файлах игры
 			skin_name = skins_directory.get_next() #выбор следующего файла и запись в переменную
 		skins_directory.list_dir_end()
 	
-	$ScrollContainer/Container.custom_minimum_size.y += 28
+	$ScrollContainer/Container.custom_minimum_size.y += 29
 	
 func create_new_skin_button_preorety(skin_name:String) -> void:
 	skin_name = skin_name.replace(".remap", "")
@@ -58,7 +58,7 @@ func add_skin_to_list(skin_file:skinfile, skin_name:String) -> void:
 	button.position.x = 20
 		
 	if last_child:
-		button.position.y += 28 + last_child.position.y
+		button.position.y += 29 + last_child.position.y
 		
 	print(skin_name.replace(".tres", ""))
 	skin_name = skin_name.replace(".remap", "")
@@ -67,7 +67,7 @@ func add_skin_to_list(skin_file:skinfile, skin_name:String) -> void:
 	$ScrollContainer/Container.add_child(button)
 	
 	if last_child:
-		$ScrollContainer/Container.custom_minimum_size.y = 28 + last_child.position.y
+		$ScrollContainer/Container.custom_minimum_size.y = 29 + last_child.position.y
 
 
 func _on_h_slider_value_changed(value: float) -> void:

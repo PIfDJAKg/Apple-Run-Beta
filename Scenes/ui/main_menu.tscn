@@ -928,7 +928,8 @@ _data = {
 [node name="MainMenu" type="Control"]
 layout_mode = 3
 anchors_preset = 0
-metadata/_edit_horizontal_guides_ = [-133.0]
+metadata/_edit_horizontal_guides_ = [-79.0, -925.0, -1057.0, -1035.0]
+metadata/_edit_vertical_guides_ = [1208.0]
 
 [node name="Parralax" type="Node2D" parent="."]
 position = Vector2(0, 128)
@@ -1097,7 +1098,7 @@ repeat_size = Vector2(14000, 0)
 autoscroll = Vector2(-200, 0)
 
 [node name="Parrots" type="AnimatedSprite2D" parent="Parralax/Parrots"]
-position = Vector2(13920, 628)
+position = Vector2(13920, 622)
 scale = Vector2(6, 6)
 sprite_frames = SubResource("SpriteFrames_m3dcy")
 animation = &"Kesha"
@@ -1157,32 +1158,34 @@ offset_right = 40.0
 offset_bottom = -1065.18
 
 [node name="MenuBlack5" type="Sprite2D" parent="SkinSelect/buttons"]
+modulate = Color(1, 1, 1, 0.784314)
 position = Vector2(1460, 540)
 scale = Vector2(6, 6)
 texture = ExtResource("26_ais10")
 
 [node name="MenuBlack4" type="Sprite2D" parent="SkinSelect/buttons"]
+modulate = Color(1, 1, 1, 0.784314)
 position = Vector2(668, 540)
 scale = Vector2(6, 6)
 texture = ExtResource("25_2ny0m")
 
 [node name="Sprite2D" type="Sprite2D" parent="SkinSelect/buttons"]
-position = Vector2(669, 72)
+position = Vector2(668, 93)
 scale = Vector2(6, 6)
 texture = SubResource("AtlasTexture_g6ido")
 
 [node name="Zone" type="Control" parent="SkinSelect/buttons"]
 anchors_preset = 0
 offset_left = 176.0
-offset_top = 144.0
+offset_top = 180.2
 offset_right = 1160.0
-offset_bottom = 804.0
+offset_bottom = 840.2
 script = ExtResource("28_d7ivg")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="SkinSelect/buttons/Zone"]
 layout_mode = 0
 offset_right = 154.0
-offset_bottom = 110.0
+offset_bottom = 111.0
 scale = Vector2(6, 6)
 theme = ExtResource("29_d7ivg")
 
@@ -1198,9 +1201,9 @@ offset_bottom = 330.0
 
 [node name="icon" type="TextureRect" parent="SkinSelect/buttons/discription"]
 layout_mode = 0
-offset_left = 25.0001
+offset_left = 24.0002
 offset_top = 24.1801
-offset_right = 43.0001
+offset_right = 42.0002
 offset_bottom = 42.1801
 scale = Vector2(6, 6)
 texture = SubResource("AtlasTexture_p7iv6")
@@ -1215,29 +1218,29 @@ texture = SubResource("AtlasTexture_gqwif")
 
 [node name="rare" type="TextureRect" parent="SkinSelect/buttons/discription"]
 layout_mode = 0
-offset_left = 25.0001
-offset_top = 220.18
-offset_right = 87.0001
-offset_bottom = 230.18
+offset_left = 24.0001
+offset_top = 222.18
+offset_right = 86.0001
+offset_bottom = 232.18
 scale = Vector2(6, 6)
 texture = SubResource("AtlasTexture_upwcy")
 
 [node name="name" type="Sprite2D" parent="SkinSelect/buttons/discription"]
-position = Vector2(234, 183.18)
+position = Vector2(234, 186.18)
 scale = Vector2(6, 6)
 texture = SubResource("AtlasTexture_pv5pj")
 
 [node name="Sprite2D2" type="Sprite2D" parent="SkinSelect/buttons"]
-position = Vector2(1082, 471)
+position = Vector2(1082, 513.205)
 scale = Vector2(6, 6)
 texture = SubResource("AtlasTexture_1mhg5")
 
 [node name="HSlider" type="VSlider" parent="SkinSelect/buttons"]
 layout_mode = 0
 offset_left = 1058.0
-offset_top = 138.0
+offset_top = 180.17
 offset_right = 1066.0
-offset_bottom = 249.0
+offset_bottom = 291.17
 scale = Vector2(6, 6)
 theme_override_icons/grabber = SubResource("AtlasTexture_7cbj2")
 theme_override_icons/grabber_highlight = SubResource("AtlasTexture_ph6ap")
@@ -1252,10 +1255,10 @@ tick_count = 530
 
 [node name="back" type="TextureButton" parent="SkinSelect/buttons"]
 layout_mode = 0
-offset_left = 450.0
-offset_top = 907.0
-offset_right = 522.0
-offset_bottom = 927.0
+offset_left = 452.0
+offset_top = 906.0
+offset_right = 524.0
+offset_bottom = 926.0
 scale = Vector2(6, 6)
 texture_normal = SubResource("AtlasTexture_6ejw4")
 texture_pressed = SubResource("AtlasTexture_85rdj")
@@ -1270,10 +1273,10 @@ texture = SubResource("AtlasTexture_fmrdu")
 
 [node name="equip" type="TextureButton" parent="SkinSelect/buttons"]
 layout_mode = 0
-offset_left = 1248.0
-offset_top = 907.0
-offset_right = 1320.0
-offset_bottom = 947.0
+offset_left = 1244.0
+offset_top = 906.0
+offset_right = 1316.0
+offset_bottom = 926.0
 scale = Vector2(6, 6)
 texture_normal = SubResource("AtlasTexture_6ejw4")
 texture_pressed = SubResource("AtlasTexture_t34ej")

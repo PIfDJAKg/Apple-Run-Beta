@@ -11,5 +11,5 @@ func _process(delta: float) -> void:
 	visible = SaveConfigurations._get_value("detail")
 	
 	global_position.x += SPEED * delta
-	if global_position.x > 2200:
+	if global_position.x > 5000:
 		global_position.x = -1000
