@@ -234,6 +234,11 @@ wait_time = 1.5
 wait_time = 0.6
 autostart = true
 
+[node name="player" type="Node2D" parent="."]
+position = Vector2(723, 735)
+
+[node name="Player" parent="player" instance=ExtResource("2_x8f4u")]
+
 [node name="GrassFgParallax" type="Node2D" parent="."]
 script = ExtResource("16_xpa2t")
 
@@ -246,11 +251,6 @@ repeat_times = 2
 position = Vector2(1200, 825)
 scale = Vector2(6, 6)
 texture = ExtResource("16_h88vp")
-
-[node name="player" type="Node2D" parent="."]
-position = Vector2(723, 735)
-
-[node name="Player" parent="player" instance=ExtResource("2_x8f4u")]
 
 [node name="UI" type="Node2D" parent="."]
 

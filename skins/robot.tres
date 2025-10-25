@@ -1,85 +1,85 @@
 [gd_resource type="SpriteFrames" script_class="skinfile" load_steps=24 format=3 uid="uid://bupqgxsse8nih"]
 
-[ext_resource type="Texture2D" uid="uid://1dslsecxwn7f" path="res://assets/textures/skins/Apple_Sprites_Robot.png" id="1_bkf65"]
-[ext_resource type="Texture2D" uid="uid://01fj3c6p7w5q" path="res://assets/textures/UI/Icons.png" id="2_duuh0"]
-[ext_resource type="Script" uid="uid://mq03lhpffx0m" path="res://Scripts/Skin_resource.gd" id="2_rnvto"]
-[ext_resource type="Texture2D" uid="uid://7xdyvdngvr5s" path="res://assets/textures/UI/Texts_rus.png" id="4_gtw2o"]
+[ext_resource type="Texture2D" uid="uid://1dslsecxwn7f" path="res://assets/textures/skins/Apple_Sprites_Robot.png" id="1_vt24t"]
+[ext_resource type="Texture2D" uid="uid://01fj3c6p7w5q" path="res://assets/textures/UI/Icons.png" id="2_sg0xn"]
+[ext_resource type="Script" uid="uid://mq03lhpffx0m" path="res://Scripts/Skin_resource.gd" id="3_4iva7"]
+[ext_resource type="Texture2D" uid="uid://7xdyvdngvr5s" path="res://assets/textures/UI/Texts_rus.png" id="4_bisxb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_64p7u"]
-atlas = ExtResource("1_bkf65")
+atlas = ExtResource("1_vt24t")
 region = Rect2(175, 29, 35, 29)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_csnfi"]
-atlas = ExtResource("1_bkf65")
+atlas = ExtResource("1_vt24t")
 region = Rect2(210, 29, 35, 29)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_voptj"]
-atlas = ExtResource("1_bkf65")
+atlas = ExtResource("1_vt24t")
 region = Rect2(245, 29, 35, 29)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dp3ts"]
-atlas = ExtResource("1_bkf65")
+atlas = ExtResource("1_vt24t")
 region = Rect2(280, 29, 35, 29)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_85cnn"]
-atlas = ExtResource("1_bkf65")
+atlas = ExtResource("1_vt24t")
 region = Rect2(35, 29, 35, 29)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8fbgp"]
-atlas = ExtResource("1_bkf65")
+atlas = ExtResource("1_vt24t")
 region = Rect2(70, 29, 35, 29)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_68ian"]
-atlas = ExtResource("1_bkf65")
+atlas = ExtResource("1_vt24t")
 region = Rect2(0, 29, 35, 29)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ep8dx"]
-atlas = ExtResource("1_bkf65")
+atlas = ExtResource("1_vt24t")
 region = Rect2(0, 0, 35, 29)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ggbb5"]
-atlas = ExtResource("1_bkf65")
+atlas = ExtResource("1_vt24t")
 region = Rect2(35, 0, 35, 29)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kyy2u"]
-atlas = ExtResource("1_bkf65")
+atlas = ExtResource("1_vt24t")
 region = Rect2(70, 0, 35, 29)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wba3p"]
-atlas = ExtResource("1_bkf65")
+atlas = ExtResource("1_vt24t")
 region = Rect2(105, 0, 35, 29)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lfnim"]
-atlas = ExtResource("1_bkf65")
+atlas = ExtResource("1_vt24t")
 region = Rect2(140, 0, 35, 29)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2r1i5"]
-atlas = ExtResource("1_bkf65")
+atlas = ExtResource("1_vt24t")
 region = Rect2(175, 0, 35, 29)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4t3da"]
-atlas = ExtResource("1_bkf65")
+atlas = ExtResource("1_vt24t")
 region = Rect2(210, 0, 35, 29)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3n7j6"]
-atlas = ExtResource("1_bkf65")
+atlas = ExtResource("1_vt24t")
 region = Rect2(245, 0, 35, 29)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_71upr"]
-atlas = ExtResource("1_bkf65")
+atlas = ExtResource("1_vt24t")
 region = Rect2(280, 0, 35, 29)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wmxfk"]
-atlas = ExtResource("1_bkf65")
+atlas = ExtResource("1_vt24t")
 region = Rect2(315, 0, 35, 29)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ximv3"]
-atlas = ExtResource("2_duuh0")
+atlas = ExtResource("2_sg0xn")
 region = Rect2(96, 16, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_32743"]
-atlas = ExtResource("4_gtw2o")
-region = Rect2(139, 155, 21, 9)
+atlas = ExtResource("4_bisxb")
+region = Rect2(135, 155, 25, 9)
 
 [resource]
 animations = [{
@@ -154,10 +154,11 @@ animations = [{
 "name": &"run",
 "speed": 30.0
 }]
-script = ExtResource("2_rnvto")
+script = ExtResource("3_4iva7")
 purchased = true
 index = 9
 preorety = false
 logo_texture = SubResource("AtlasTexture_ximv3")
 text_texture = SubResource("AtlasTexture_32743")
+rare = ""
 metadata/_custom_type_script = "uid://mq03lhpffx0m"

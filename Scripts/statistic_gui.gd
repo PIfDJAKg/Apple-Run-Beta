@@ -25,7 +25,6 @@ func _update_stats() -> void:
 	$Buttons/Stats_texts/Jumps_count.text = str(Stats_Profiler._get_value("jump_count"))
 	$Buttons/Stats_texts/Money_collected.text = str(Stats_Profiler._get_value("money_collected"))
 	$Buttons/Stats_texts/Shifrators_found.text = str(Stats_Profiler._get_value("shifrators_found"))
-	$Buttons/Stats_texts/Skins_count.text = str(Stats_Profiler._get_value("skins_count"))
 
 func _get_time_in_game_dict() -> Dictionary:
 	var seconds: int = int(Stats_Profiler._get_value("time_on_game"))

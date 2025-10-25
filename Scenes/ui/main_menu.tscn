@@ -1,4 +1,4 @@
-[gd_scene load_steps=168 format=3 uid="uid://sxhax6lahymf"]
+[gd_scene load_steps=175 format=3 uid="uid://sxhax6lahymf"]
 
 [ext_resource type="Script" uid="uid://cwadfx8t5ucl8" path="res://Scripts/bg_parralax.gd" id="1_cdfg5"]
 [ext_resource type="Texture2D" uid="uid://bx0d0ldy3h06d" path="res://assets/textures/Clouds.png" id="1_e23ap"]
@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://7xdyvdngvr5s" path="res://assets/textures/UI/Texts_rus.png" id="5_0js1b"]
 [ext_resource type="Texture2D" uid="uid://clydbdo4m3q1t" path="res://assets/textures/Back_Stones.png" id="5_4me35"]
 [ext_resource type="Texture2D" uid="uid://chuvjyof3okm4" path="res://assets/textures/Trees_Sprites.png" id="5_51lbl"]
+[ext_resource type="PackedScene" uid="uid://ctcbokgmioquo" path="res://Scenes/objects/birds.tscn" id="5_rmp8v"]
 [ext_resource type="Texture2D" uid="uid://cmtavyrbhkdsv" path="res://assets/textures/Grass2.png" id="6_of2oy"]
 [ext_resource type="Texture2D" uid="uid://bc3xt4fh8rp72" path="res://assets/textures/Cute_Birds_Sprites.png" id="7_4me35"]
 [ext_resource type="Texture2D" uid="uid://c565mvbikk3es" path="res://assets/textures/UI/Logo.png" id="7_6gvf8"]
@@ -33,6 +34,14 @@
 [ext_resource type="Script" uid="uid://dji1m4nqilmrg" path="res://Scripts/zone_skin_scroll.gd" id="28_d7ivg"]
 [ext_resource type="Theme" uid="uid://ypilgbspxcie" path="res://main_menu.tres" id="29_d7ivg"]
 [ext_resource type="PackedScene" uid="uid://cxy2c7ncu4sh8" path="res://Scenes/player.tscn" id="30_8735d"]
+[ext_resource type="Texture2D" uid="uid://01fj3c6p7w5q" path="res://assets/textures/UI/Icons.png" id="33_s5man"]
+
+[sub_resource type="Gradient" id="Gradient_4nnnn"]
+colors = PackedColorArray(0.368627, 0.619608, 1, 1, 0.988235, 0.882353, 0.964706, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_s5man"]
+gradient = SubResource("Gradient_4nnnn")
+width = 786
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6gvf8"]
 atlas = ExtResource("1_e23ap")
@@ -452,6 +461,205 @@ shader_parameter/blur_amount = 0.0
 shader_parameter/mix_amount = 0.0
 shader_parameter/color_over = Color(0, 0, 0, 1)
 
+[sub_resource type="Animation" id="Animation_e2u2i"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("buttons:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -1105.18)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("player:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("shadow:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_8735d"]
+resource_name = "hide"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("buttons:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -1105.18)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("player:modulate")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("shadow:modulate")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_4nnnn"]
+resource_name = "open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("buttons:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -1105.18), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("player:modulate")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("shadow:modulate")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s5man"]
+_data = {
+&"RESET": SubResource("Animation_e2u2i"),
+&"hide": SubResource("Animation_8735d"),
+&"open": SubResource("Animation_4nnnn")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e2u2i"]
+size = Vector2(1765.04, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_drtf3"]
+atlas = ExtResource("27_s5man")
+region = Rect2(0, 13, 25, 6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g6ido"]
+atlas = ExtResource("5_0js1b")
+region = Rect2(104, 0, 56, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p7iv6"]
+atlas = ExtResource("4_1u1h3")
+region = Rect2(3, 191, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gqwif"]
+atlas = ExtResource("33_s5man")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_upwcy"]
+atlas = ExtResource("5_0js1b")
+region = Rect2(98, 209, 62, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pv5pj"]
+atlas = ExtResource("5_0js1b")
+region = Rect2(90, 9, 70, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1mhg5"]
+atlas = ExtResource("4_1u1h3")
+region = Rect2(204, 53, 8, 111)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7cbj2"]
+atlas = ExtResource("4_1u1h3")
+region = Rect2(97, 96, 8, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ph6ap"]
+atlas = ExtResource("4_1u1h3")
+region = Rect2(97, 96, 8, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5lhh8"]
+atlas = ExtResource("4_1u1h3")
+region = Rect2(97, 96, 8, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_374b5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6ejw4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fmrdu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8t3k2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ejw4"]
+atlas = ExtResource("4_1u1h3")
+region = Rect2(0, 40, 72, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_85rdj"]
+atlas = ExtResource("4_1u1h3")
+region = Rect2(0, 100, 72, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fmrdu"]
+atlas = ExtResource("5_0js1b")
+region = Rect2(0, 38, 28, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t34ej"]
+atlas = ExtResource("4_1u1h3")
+region = Rect2(0, 100, 72, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_70ayx"]
+atlas = ExtResource("4_1u1h3")
+region = Rect2(0, 100, 72, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8t3k2"]
+atlas = ExtResource("5_0js1b")
+region = Rect2(128, 200, 32, 9)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_itnin"]
 atlas = ExtResource("4_1u1h3")
 region = Rect2(0, 0, 96, 20)
@@ -652,10 +860,6 @@ region = Rect2(0, 192, 92, 8)
 atlas = ExtResource("5_0js1b")
 region = Rect2(0, 200, 99, 8)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_lfvlb"]
-atlas = ExtResource("5_0js1b")
-region = Rect2(0, 208, 97, 8)
-
 [sub_resource type="FontVariation" id="FontVariation_j4hft"]
 base_font = ExtResource("13_ajqjj")
 spacing_glyph = 2
@@ -721,203 +925,22 @@ _data = {
 &"hide": SubResource("Animation_3no6k")
 }
 
-[sub_resource type="Animation" id="Animation_e2u2i"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("buttons:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, -1105.18)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("player:modulate")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("shadow:modulate")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_8735d"]
-resource_name = "hide"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("buttons:position")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(0, 0), Vector2(0, -1105.18)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("player:modulate")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("shadow:modulate")
-tracks/2/interp = 2
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_4nnnn"]
-resource_name = "open"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("buttons:position")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(0, -1105.18), Vector2(0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("player:modulate")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("shadow:modulate")
-tracks/2/interp = 2
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_s5man"]
-_data = {
-&"RESET": SubResource("Animation_e2u2i"),
-&"hide": SubResource("Animation_8735d"),
-&"open": SubResource("Animation_4nnnn")
-}
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_e2u2i"]
-size = Vector2(1765.04, 42)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_drtf3"]
-atlas = ExtResource("27_s5man")
-region = Rect2(0, 13, 25, 6)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_g6ido"]
-atlas = ExtResource("5_0js1b")
-region = Rect2(104, 0, 56, 9)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1mhg5"]
-atlas = ExtResource("4_1u1h3")
-region = Rect2(204, 53, 8, 111)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7cbj2"]
-atlas = ExtResource("4_1u1h3")
-region = Rect2(97, 96, 8, 14)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ph6ap"]
-atlas = ExtResource("4_1u1h3")
-region = Rect2(97, 96, 8, 14)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5lhh8"]
-atlas = ExtResource("4_1u1h3")
-region = Rect2(97, 96, 8, 14)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_374b5"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6ejw4"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fmrdu"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8t3k2"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6ejw4"]
-atlas = ExtResource("4_1u1h3")
-region = Rect2(0, 40, 72, 20)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_85rdj"]
-atlas = ExtResource("4_1u1h3")
-region = Rect2(0, 100, 72, 20)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fmrdu"]
-atlas = ExtResource("5_0js1b")
-region = Rect2(0, 38, 28, 9)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_t34ej"]
-atlas = ExtResource("4_1u1h3")
-region = Rect2(0, 100, 72, 20)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_70ayx"]
-atlas = ExtResource("4_1u1h3")
-region = Rect2(0, 100, 72, 20)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8t3k2"]
-atlas = ExtResource("5_0js1b")
-region = Rect2(128, 200, 32, 9)
-
 [node name="MainMenu" type="Control"]
 layout_mode = 3
 anchors_preset = 0
+metadata/_edit_horizontal_guides_ = [-133.0]
 
 [node name="Parralax" type="Node2D" parent="."]
 position = Vector2(0, 128)
 script = ExtResource("1_cdfg5")
 
-[node name="ColorRect" type="ColorRect" parent="Parralax"]
-offset_left = -2915.0
-offset_top = -1619.0
-offset_right = 6923.0
-offset_bottom = 3268.0
-color = Color(0.447059, 0.694118, 1, 1)
+[node name="TextureRect" type="TextureRect" parent="Parralax"]
+offset_left = 4243.0
+offset_top = -259.0
+offset_right = 5382.0
+offset_bottom = 5824.0
+rotation = 1.57079
+texture = SubResource("GradientTexture1D_s5man")
 
 [node name="Sun" type="TextureRect" parent="Parralax"]
 offset_left = 1410.0
@@ -962,6 +985,9 @@ offset_right = 384.0
 offset_bottom = 347.0
 scale = Vector2(6, 6)
 texture = SubResource("AtlasTexture_0js1b")
+
+[node name="Birds" parent="Parralax" instance=ExtResource("5_rmp8v")]
+position = Vector2(-944, 88)
 
 [node name="Trees" type="Parallax2D" parent="Parralax"]
 repeat_size = Vector2(13504, 0)
@@ -1061,7 +1087,7 @@ scale = Vector2(6, 6)
 texture = ExtResource("7_51lbl")
 
 [node name="Grass2" type="Sprite2D" parent="Parralax/Ground"]
-z_index = 1
+z_index = 2
 position = Vector2(1200, 697)
 scale = Vector2(6, 6)
 texture = ExtResource("6_of2oy")
@@ -1080,15 +1106,193 @@ script = ExtResource("9_of2oy")
 [node name="ColorRect" type="ColorRect" parent="."]
 material = SubResource("ShaderMaterial_ajqjj")
 layout_mode = 0
-offset_left = -4364.0
-offset_top = -1976.0
-offset_right = 4631.0
-offset_bottom = 2311.0
+offset_left = -11352.0
+offset_top = -7351.0
+offset_right = -2357.0
+offset_bottom = -3064.0
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(960, 540)
 zoom = Vector2(0.6, 0.6)
 script = ExtResource("4_ll7s5")
+
+[node name="SkinSelect" type="Control" parent="."]
+z_index = 1000
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("25_ais10")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SkinSelect"]
+libraries = {
+&"": SubResource("AnimationLibrary_s5man")
+}
+
+[node name="StaticBody2D" type="StaticBody2D" parent="SkinSelect"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SkinSelect/StaticBody2D"]
+position = Vector2(2135.48, 825)
+shape = SubResource("RectangleShape2D_e2u2i")
+
+[node name="shadow" type="Node2D" parent="SkinSelect"]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(1458, 822)
+script = ExtResource("26_4nnnn")
+
+[node name="Sprite2D" type="Sprite2D" parent="SkinSelect/shadow"]
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_drtf3")
+
+[node name="player" type="Node2D" parent="SkinSelect"]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(1470, 735)
+
+[node name="Player" parent="SkinSelect/player" instance=ExtResource("30_8735d")]
+sprite_speed = 0.5
+
+[node name="buttons" type="Control" parent="SkinSelect"]
+anchors_preset = 0
+offset_top = -1105.18
+offset_right = 40.0
+offset_bottom = -1065.18
+
+[node name="MenuBlack5" type="Sprite2D" parent="SkinSelect/buttons"]
+position = Vector2(1460, 540)
+scale = Vector2(6, 6)
+texture = ExtResource("26_ais10")
+
+[node name="MenuBlack4" type="Sprite2D" parent="SkinSelect/buttons"]
+position = Vector2(668, 540)
+scale = Vector2(6, 6)
+texture = ExtResource("25_2ny0m")
+
+[node name="Sprite2D" type="Sprite2D" parent="SkinSelect/buttons"]
+position = Vector2(669, 72)
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_g6ido")
+
+[node name="Zone" type="Control" parent="SkinSelect/buttons"]
+anchors_preset = 0
+offset_left = 176.0
+offset_top = 144.0
+offset_right = 1160.0
+offset_bottom = 804.0
+script = ExtResource("28_d7ivg")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="SkinSelect/buttons/Zone"]
+layout_mode = 0
+offset_right = 154.0
+offset_bottom = 110.0
+scale = Vector2(6, 6)
+theme = ExtResource("29_d7ivg")
+
+[node name="Container" type="Control" parent="SkinSelect/buttons/Zone/ScrollContainer"]
+layout_mode = 2
+
+[node name="discription" type="Control" parent="SkinSelect/buttons"]
+anchors_preset = 0
+offset_left = 1184.0
+offset_top = 24.0
+offset_right = 1736.0
+offset_bottom = 330.0
+
+[node name="icon" type="TextureRect" parent="SkinSelect/buttons/discription"]
+layout_mode = 0
+offset_left = 25.0001
+offset_top = 24.1801
+offset_right = 43.0001
+offset_bottom = 42.1801
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_p7iv6")
+
+[node name="image" type="TextureRect" parent="SkinSelect/buttons/discription/icon"]
+layout_mode = 0
+offset_left = 0.833333
+offset_top = 0.833328
+offset_right = 16.8333
+offset_bottom = 16.8333
+texture = SubResource("AtlasTexture_gqwif")
+
+[node name="rare" type="TextureRect" parent="SkinSelect/buttons/discription"]
+layout_mode = 0
+offset_left = 25.0001
+offset_top = 220.18
+offset_right = 87.0001
+offset_bottom = 230.18
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_upwcy")
+
+[node name="name" type="Sprite2D" parent="SkinSelect/buttons/discription"]
+position = Vector2(234, 183.18)
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_pv5pj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="SkinSelect/buttons"]
+position = Vector2(1082, 471)
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_1mhg5")
+
+[node name="HSlider" type="VSlider" parent="SkinSelect/buttons"]
+layout_mode = 0
+offset_left = 1058.0
+offset_top = 138.0
+offset_right = 1066.0
+offset_bottom = 249.0
+scale = Vector2(6, 6)
+theme_override_icons/grabber = SubResource("AtlasTexture_7cbj2")
+theme_override_icons/grabber_highlight = SubResource("AtlasTexture_ph6ap")
+theme_override_icons/grabber_disabled = SubResource("AtlasTexture_5lhh8")
+theme_override_icons/tick = SubResource("AtlasTexture_374b5")
+theme_override_styles/slider = SubResource("StyleBoxEmpty_6ejw4")
+theme_override_styles/grabber_area = SubResource("StyleBoxEmpty_fmrdu")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxEmpty_8t3k2")
+min_value = 17.5
+value = 100.0
+tick_count = 530
+
+[node name="back" type="TextureButton" parent="SkinSelect/buttons"]
+layout_mode = 0
+offset_left = 450.0
+offset_top = 907.0
+offset_right = 522.0
+offset_bottom = 927.0
+scale = Vector2(6, 6)
+texture_normal = SubResource("AtlasTexture_6ejw4")
+texture_pressed = SubResource("AtlasTexture_85rdj")
+
+[node name="TextureRect" type="TextureRect" parent="SkinSelect/buttons/back"]
+layout_mode = 0
+offset_left = 21.8333
+offset_top = 4.83332
+offset_right = 49.8333
+offset_bottom = 13.8333
+texture = SubResource("AtlasTexture_fmrdu")
+
+[node name="equip" type="TextureButton" parent="SkinSelect/buttons"]
+layout_mode = 0
+offset_left = 1248.0
+offset_top = 907.0
+offset_right = 1320.0
+offset_bottom = 947.0
+scale = Vector2(6, 6)
+texture_normal = SubResource("AtlasTexture_6ejw4")
+texture_pressed = SubResource("AtlasTexture_t34ej")
+texture_disabled = SubResource("AtlasTexture_70ayx")
+
+[node name="TextureRect" type="TextureRect" parent="SkinSelect/buttons/equip"]
+layout_mode = 0
+offset_left = 21.1667
+offset_top = 4.86334
+offset_right = 53.1667
+offset_bottom = 13.8633
+texture = SubResource("AtlasTexture_8t3k2")
+
+[node name="jump_button" type="TextureButton" parent="SkinSelect/buttons"]
+layout_mode = 0
+offset_left = 1211.0
+offset_top = 385.0
+offset_right = 1701.0
+offset_bottom = 822.0
 
 [node name="MenuGUI" type="Control" parent="."]
 z_index = 2
@@ -1327,6 +1531,7 @@ visible = false
 z_index = 2
 
 [node name="StatisticGUI" type="Control" parent="."]
+visible = false
 z_index = 2
 anchors_preset = 0
 offset_top = -1200.0
@@ -1410,14 +1615,6 @@ offset_right = 75.6667
 offset_bottom = 99.5
 texture = SubResource("AtlasTexture_fmbtt")
 
-[node name="TextureRect7" type="TextureRect" parent="StatisticGUI/Buttons/Lables"]
-layout_mode = 0
-offset_left = 18.0
-offset_top = 105.167
-offset_right = 76.0
-offset_bottom = 113.167
-texture = SubResource("AtlasTexture_lfvlb")
-
 [node name="Stats_texts" type="Control" parent="StatisticGUI/Buttons"]
 anchors_preset = 0
 offset_left = -19.0
@@ -1486,16 +1683,6 @@ text = "0"
 label_settings = SubResource("LabelSettings_xcf24")
 horizontal_alignment = 2
 
-[node name="Skins_count" type="Label" parent="StatisticGUI/Buttons/Stats_texts"]
-layout_mode = 0
-offset_left = 124.167
-offset_top = 106.333
-offset_right = 212.167
-offset_bottom = 115.433
-text = "0"
-label_settings = SubResource("LabelSettings_xcf24")
-horizontal_alignment = 2
-
 [node name="back_btn" type="TextureButton" parent="StatisticGUI/Buttons"]
 layout_mode = 1
 anchors_preset = 2
@@ -1545,152 +1732,17 @@ libraries = {
 &"": SubResource("AnimationLibrary_cdfg5")
 }
 
-[node name="SkinSelect" type="Control" parent="."]
-z_index = 1000
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("25_ais10")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="SkinSelect"]
-libraries = {
-&"": SubResource("AnimationLibrary_s5man")
-}
-
-[node name="StaticBody2D" type="StaticBody2D" parent="SkinSelect"]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SkinSelect/StaticBody2D"]
-position = Vector2(2135.48, 825)
-shape = SubResource("RectangleShape2D_e2u2i")
-
-[node name="shadow" type="Node2D" parent="SkinSelect"]
-modulate = Color(1, 1, 1, 0)
-position = Vector2(1458, 822)
-script = ExtResource("26_4nnnn")
-
-[node name="Sprite2D" type="Sprite2D" parent="SkinSelect/shadow"]
-scale = Vector2(6, 6)
-texture = SubResource("AtlasTexture_drtf3")
-
-[node name="player" type="Node2D" parent="SkinSelect"]
-modulate = Color(1, 1, 1, 0)
-position = Vector2(1470, 735)
-
-[node name="Player" parent="SkinSelect/player" instance=ExtResource("30_8735d")]
-sprite_speed = 0.5
-
-[node name="buttons" type="Control" parent="SkinSelect"]
-anchors_preset = 0
-offset_top = -1105.18
-offset_right = 40.0
-offset_bottom = -1065.18
-
-[node name="MenuBlack5" type="Sprite2D" parent="SkinSelect/buttons"]
-position = Vector2(1460, 540)
-scale = Vector2(6, 6)
-texture = ExtResource("26_ais10")
-
-[node name="MenuBlack4" type="Sprite2D" parent="SkinSelect/buttons"]
-position = Vector2(668, 540)
-scale = Vector2(6, 6)
-texture = ExtResource("25_2ny0m")
-
-[node name="Sprite2D" type="Sprite2D" parent="SkinSelect/buttons"]
-position = Vector2(669, 72)
-scale = Vector2(6, 6)
-texture = SubResource("AtlasTexture_g6ido")
-
-[node name="Zone" type="Control" parent="SkinSelect/buttons"]
-anchors_preset = 0
-offset_left = 176.0
-offset_top = 144.0
-offset_right = 1160.0
-offset_bottom = 804.0
-script = ExtResource("28_d7ivg")
-
-[node name="ScrollContainer" type="ScrollContainer" parent="SkinSelect/buttons/Zone"]
-layout_mode = 0
-offset_right = 154.0
-offset_bottom = 110.0
-scale = Vector2(6, 6)
-theme = ExtResource("29_d7ivg")
-
-[node name="Container" type="Control" parent="SkinSelect/buttons/Zone/ScrollContainer"]
-layout_mode = 2
-
-[node name="Sprite2D2" type="Sprite2D" parent="SkinSelect/buttons"]
-position = Vector2(1082, 471)
-scale = Vector2(6, 6)
-texture = SubResource("AtlasTexture_1mhg5")
-
-[node name="HSlider" type="VSlider" parent="SkinSelect/buttons"]
-layout_mode = 0
-offset_left = 1058.0
-offset_top = 138.0
-offset_right = 1066.0
-offset_bottom = 249.0
-scale = Vector2(6, 6)
-theme_override_icons/grabber = SubResource("AtlasTexture_7cbj2")
-theme_override_icons/grabber_highlight = SubResource("AtlasTexture_ph6ap")
-theme_override_icons/grabber_disabled = SubResource("AtlasTexture_5lhh8")
-theme_override_icons/tick = SubResource("AtlasTexture_374b5")
-theme_override_styles/slider = SubResource("StyleBoxEmpty_6ejw4")
-theme_override_styles/grabber_area = SubResource("StyleBoxEmpty_fmrdu")
-theme_override_styles/grabber_area_highlight = SubResource("StyleBoxEmpty_8t3k2")
-min_value = 17.5
-value = 100.0
-tick_count = 530
-
-[node name="back" type="TextureButton" parent="SkinSelect/buttons"]
-layout_mode = 0
-offset_left = 450.0
-offset_top = 907.0
-offset_right = 522.0
-offset_bottom = 927.0
-scale = Vector2(6, 6)
-texture_normal = SubResource("AtlasTexture_6ejw4")
-texture_pressed = SubResource("AtlasTexture_85rdj")
-
-[node name="TextureRect" type="TextureRect" parent="SkinSelect/buttons/back"]
-layout_mode = 0
-offset_left = 21.8333
-offset_top = 4.83332
-offset_right = 49.8333
-offset_bottom = 13.8333
-texture = SubResource("AtlasTexture_fmrdu")
-
-[node name="equip" type="TextureButton" parent="SkinSelect/buttons"]
-layout_mode = 0
-offset_left = 1248.0
-offset_top = 907.0
-offset_right = 1320.0
-offset_bottom = 947.0
-scale = Vector2(6, 6)
-texture_normal = SubResource("AtlasTexture_6ejw4")
-texture_pressed = SubResource("AtlasTexture_t34ej")
-texture_disabled = SubResource("AtlasTexture_70ayx")
-
-[node name="TextureRect" type="TextureRect" parent="SkinSelect/buttons/equip"]
-layout_mode = 0
-offset_left = 21.1667
-offset_top = 4.86334
-offset_right = 53.1667
-offset_bottom = 13.8633
-texture = SubResource("AtlasTexture_8t3k2")
-
-[node name="jump_button" type="TextureButton" parent="SkinSelect/buttons"]
-layout_mode = 0
-offset_left = 1211.0
-offset_top = 385.0
-offset_right = 1701.0
-offset_bottom = 822.0
-
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("10_wvo6i")
 volume_db = -6.7
 autoplay = true
 bus = &"Music"
 
+[connection signal="scroll_started" from="SkinSelect/buttons/Zone/ScrollContainer" to="SkinSelect/buttons/Zone" method="_on_scroll_container_scroll_started"]
+[connection signal="value_changed" from="SkinSelect/buttons/HSlider" to="SkinSelect/buttons/Zone" method="_on_h_slider_value_changed"]
+[connection signal="pressed" from="SkinSelect/buttons/back" to="SkinSelect" method="_on_back_pressed"]
+[connection signal="pressed" from="SkinSelect/buttons/equip" to="SkinSelect" method="_on_equip_pressed"]
+[connection signal="pressed" from="SkinSelect/buttons/jump_button" to="SkinSelect" method="_on_jump_button_pressed"]
 [connection signal="pressed" from="MenuGUI/Buttons/menu/Control/Play_btn" to="MenuGUI/Buttons" method="_on_play_btn_pressed"]
 [connection signal="pressed" from="MenuGUI/Buttons/menu/Control/Skins_btn" to="MenuGUI/Buttons" method="_on_skins_btn_pressed"]
 [connection signal="pressed" from="MenuGUI/Buttons/menu/Control/Exit_btn" to="MenuGUI/Buttons" method="_on_exit_btn_pressed"]
@@ -1700,8 +1752,3 @@ bus = &"Music"
 [connection signal="pressed" from="MenuGUI/Buttons/links/Control/YouTube_btn" to="MenuGUI/Buttons" method="_on_you_tube_btn_pressed"]
 [connection signal="pressed" from="StatisticGUI/Buttons/back_btn" to="StatisticGUI" method="_on_back_btn_pressed"]
 [connection signal="pressed" from="StatisticGUI/Buttons/reset_btn" to="StatisticGUI" method="_on_reset_btn_pressed"]
-[connection signal="scroll_started" from="SkinSelect/buttons/Zone/ScrollContainer" to="SkinSelect/buttons/Zone" method="_on_scroll_container_scroll_started"]
-[connection signal="value_changed" from="SkinSelect/buttons/HSlider" to="SkinSelect/buttons/Zone" method="_on_h_slider_value_changed"]
-[connection signal="pressed" from="SkinSelect/buttons/back" to="SkinSelect" method="_on_back_pressed"]
-[connection signal="pressed" from="SkinSelect/buttons/equip" to="SkinSelect" method="_on_equip_pressed"]
-[connection signal="pressed" from="SkinSelect/buttons/jump_button" to="SkinSelect" method="_on_jump_button_pressed"]
