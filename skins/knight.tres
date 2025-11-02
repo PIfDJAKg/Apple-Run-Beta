@@ -1,9 +1,9 @@
-[gd_resource type="SpriteFrames" script_class="skinfile" load_steps=24 format=3]
+[gd_resource type="SpriteFrames" script_class="skinfile" load_steps=24 format=3 uid="uid://278h4iihynnt"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/skins/Apple_Sprites_Knight.png" id="1_cby7k"]
-[ext_resource type="Texture2D" path="res://assets/textures/UI/Icons.png" id="2_tgjyj"]
-[ext_resource type="Script" path="res://Scripts/Skin_resource.gd" id="3_kcihm"]
-[ext_resource type="Texture2D" path="res://assets/textures/UI/Texts_rus.png" id="4_t76m7"]
+[ext_resource type="Texture2D" uid="uid://c1s2stnefjnx" path="res://assets/textures/skins/Apple_Sprites_Knight.png" id="1_cby7k"]
+[ext_resource type="Texture2D" uid="uid://01fj3c6p7w5q" path="res://assets/textures/UI/Icons.png" id="2_tgjyj"]
+[ext_resource type="Script" uid="uid://mq03lhpffx0m" path="res://Scripts/Skin_resource.gd" id="3_kcihm"]
+[ext_resource type="Texture2D" uid="uid://7xdyvdngvr5s" path="res://assets/textures/UI/Texts_rus.png" id="4_t76m7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tgjyj"]
 atlas = ExtResource("1_cby7k")
@@ -160,5 +160,5 @@ index = 17
 preorety = true
 logo_texture = SubResource("AtlasTexture_oy6n1")
 text_texture = SubResource("AtlasTexture_esgp8")
-rare = ""
+rare = 2
 metadata/_custom_type_script = "uid://mq03lhpffx0m"

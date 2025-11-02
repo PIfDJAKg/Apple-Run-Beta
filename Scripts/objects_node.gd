@@ -16,15 +16,22 @@ func _clear_object_list() -> void:
 		hiden_objects.append(earsed_object)
 	earse_objects_list.clear()
 
+func _spawn_coin(coin_position) -> void:
+	randomize()
+	if randi_range(0, 4) == 0: 
+		var coin := _get_some_hidden_object("coin")
+		if coin:
+			coin.global_position = coin_position
+
 func _spawn_new_stump() -> void:
 	if !cooldown:
 		cooldown = true
 		$cooldown_timer.start(0.6)
 		
-		randomize()
 		var stump := _get_some_hidden_object("stump")
 		if stump:
 			stump.global_position = $objects.global_position + Vector2(210, 0)
+			_spawn_coin( $objects.global_position + Vector2(130, -120))
 		
 		$Objects_Spawn_Timer.wait_time = 1.6
 		$Objects_Spawn_Timer.start()
@@ -36,7 +43,9 @@ func _spawn_new_rock() -> void:
 		
 		randomize()
 		var rock := _get_random_hidden_object("rock")
-		rock.global_position = $objects.global_position
+		if rock:
+			rock.global_position = $objects.global_position
+			_spawn_coin( $objects.global_position + Vector2(250, 0))
 		$Objects_Spawn_Timer.wait_time = randf_range(0.6, 1.3)
 		$Objects_Spawn_Timer.start()
 
@@ -63,6 +72,7 @@ func _spawn_new_shifrator() -> void:
 	var shifrator_obj := _get_some_hidden_object("shifrator")
 	shifrator_obj.global_position = $objects.global_position
 	
+	randomize()
 	$Objects_Spawn_Timer.wait_time = randf_range(0.6, 1.3)
 	$Objects_Spawn_Timer.start()
 	
@@ -78,7 +88,8 @@ func _spawn_new_npc() -> void:
 			npc_obj.global_position = $objects.global_position + Vector2(1600, 0)
 		#else:
 			#_spawn_new_rock()
-
+		
+		randomize()
 		$Objects_Spawn_Timer.wait_time = randf_range(1.8, 2.2 )
 		$Objects_Spawn_Timer.start()
 

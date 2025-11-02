@@ -6,4 +6,4 @@ class_name skinfile
 @export var preorety: bool
 @export var logo_texture: AtlasTexture
 @export var text_texture: AtlasTexture
-@export var rare: String
+@export var rare: int

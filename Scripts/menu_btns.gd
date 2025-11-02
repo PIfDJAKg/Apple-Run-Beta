@@ -21,6 +21,7 @@ func _on_play_btn_pressed() -> void:
 	Stats_Profiler._set_value("runs_count", 1 + runs_count)
 	Stats_Profiler._save_statistic()
 	
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	get_tree().change_scene_to_file("res://Scenes/maps/plains_game.tscn")
 
 func _set_to_positions():

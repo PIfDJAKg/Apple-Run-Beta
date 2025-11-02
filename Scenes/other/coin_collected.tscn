@@ -1,0 +1,132 @@
+[gd_scene load_steps=14 format=3 uid="uid://bifxiuo7bp37g"]
+
+[ext_resource type="Script" uid="uid://d1w5xp7vollw7" path="res://Scripts/coin_collected.gd" id="1_876pj"]
+[ext_resource type="Texture2D" uid="uid://cosi0qi61cs8c" path="res://assets/textures/Money.png" id="2_pomoa"]
+[ext_resource type="FontFile" uid="uid://trma30i14vnv" path="res://assets/AppleRUNClassic-Regular(1)-SVG.ttf" id="3_pomoa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cragy"]
+atlas = ExtResource("2_pomoa")
+region = Rect2(0, 0, 10, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yqhp0"]
+atlas = ExtResource("2_pomoa")
+region = Rect2(10, 0, 10, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_acvxy"]
+atlas = ExtResource("2_pomoa")
+region = Rect2(20, 0, 10, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mq4qg"]
+atlas = ExtResource("2_pomoa")
+region = Rect2(30, 0, 10, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yefde"]
+animations = [{
+"frames": [{
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_cragy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yqhp0")
+}, {
+"duration": 1.2,
+"texture": SubResource("AtlasTexture_acvxy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mq4qg")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="FontVariation" id="FontVariation_yefde"]
+base_font = ExtResource("3_pomoa")
+spacing_glyph = 2
+
+[sub_resource type="LabelSettings" id="LabelSettings_vjsl4"]
+font = SubResource("FontVariation_yefde")
+font_size = 54
+
+[sub_resource type="Animation" id="Animation_bw7de"]
+resource_name = "collect"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.45, 1.08, 1.67, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(20, -84.6), Vector2(-40, -203.04), Vector2(30, -313.96), Vector2(0, -376)]
+}
+
+[sub_resource type="Animation" id="Animation_35l7m"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gqomn"]
+_data = {
+&"RESET": SubResource("Animation_35l7m"),
+&"collect": SubResource("Animation_bw7de")
+}
+
+[node name="coin_collected" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_876pj")
+
+[node name="Control" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Control"]
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_yefde")
+autoplay = "default"
+
+[node name="Label" type="Label" parent="Control"]
+visible = false
+layout_mode = 0
+offset_left = 22.0
+offset_top = -16.0
+offset_right = 62.0
+offset_bottom = 56.0
+text = "1"
+label_settings = SubResource("LabelSettings_vjsl4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_gqomn")
+}

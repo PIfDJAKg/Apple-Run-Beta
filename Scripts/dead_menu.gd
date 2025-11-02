@@ -17,6 +17,7 @@ func _on_retry_pressed() -> void:
 	GlobalScript.reset_all_properties()
 	
 	GlobalScript.stop_game = false
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	get_tree().reload_current_scene()
 
 # Вернуться в меню

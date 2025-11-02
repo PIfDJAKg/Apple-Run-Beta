@@ -25,7 +25,8 @@ func _ready() -> void:
 	skin_name = SaveConfigurations._get_value("skin")
 	_update_skin()
 	
-	
+func _collect_money() -> void:
+	$"../../UI/GUI_main/collect_coin".spawn_coin(global_position)
 
 func _update_skin() -> void:
 	var selected_skin = load("res://skins/" + skin_name + ".tres")
@@ -36,6 +37,7 @@ func _update_skin() -> void:
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("restart"):
 		GlobalScript.stop_game = false
+		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 		get_tree().reload_current_scene()
 
 func _physics_process(delta: float) -> void:
@@ -65,6 +67,7 @@ func _physics_process(delta: float) -> void:
 func _on_area_collision_body_entered(body: Node2D) -> void:
 	if body.name.to_lower() in hindrances:
 		GlobalScript.stop_game = true
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		dead = true
 		$Sprite.play("damage")
 		_save_statistic(jumps)

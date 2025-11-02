@@ -160,4 +160,5 @@ index = 20
 preorety = false
 logo_texture = SubResource("AtlasTexture_vwune")
 text_texture = SubResource("AtlasTexture_fo20r")
+rare = 2
 metadata/_custom_type_script = "uid://mq03lhpffx0m"

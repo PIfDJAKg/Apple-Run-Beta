@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3 uid="uid://c18k2nw6nls5k"]
+[gd_scene load_steps=34 format=3 uid="uid://c18k2nw6nls5k"]
 
 [ext_resource type="Script" uid="uid://wmt8iq2fkga3" path="res://Scripts/counter.gd" id="1_80fv1"]
 [ext_resource type="Texture2D" uid="uid://ckbvrfhxy605x" path="res://assets/textures/UI/record_panels.png" id="2_kt34w"]
@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://jdrspxldw7ju" path="res://Scripts/fps_counter.gd" id="4_kt34w"]
 [ext_resource type="AudioStream" uid="uid://fnhckv1xmgtn" path="res://assets/sounds/184377cd32b3fe6.mp3" id="5_efqkv"]
 [ext_resource type="Texture2D" uid="uid://gxb2i2g5x8jh" path="res://assets/textures/UI/New_score.png" id="5_kocaq"]
+[ext_resource type="Script" uid="uid://wvsnebwypb13" path="res://Scripts/collect_coin.gd" id="8_6jny5"]
 
 [sub_resource type="Animation" id="Animation_e27x1"]
 length = 0.001
@@ -451,5 +452,13 @@ texture = ExtResource("5_kocaq")
 libraries = {
 &"": SubResource("AnimationLibrary_6jny5")
 }
+
+[node name="collect_coin" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 747.0
+offset_top = 687.0
+offset_right = 787.0
+offset_bottom = 727.0
+script = ExtResource("8_6jny5")
 
 [connection signal="timeout" from="Counter/Timer" to="Counter" method="_on_timer_timeout"]
