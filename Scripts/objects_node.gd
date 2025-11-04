@@ -18,7 +18,7 @@ func _clear_object_list() -> void:
 
 func _spawn_coin(coin_position) -> void:
 	randomize()
-	if randi_range(0, 4) == 0: 
+	if randi_range(0, 2) == 0: 
 		var coin := _get_some_hidden_object("coin")
 		if coin:
 			coin.global_position = coin_position
@@ -45,7 +45,14 @@ func _spawn_new_rock() -> void:
 		var rock := _get_random_hidden_object("rock")
 		if rock:
 			rock.global_position = $objects.global_position
-			_spawn_coin( $objects.global_position + Vector2(250, 0))
+			match randi_range(0, 2):
+				0: 
+					_spawn_coin( $objects.global_position + Vector2(130, -24))
+				1: 
+					_spawn_coin( $objects.global_position + Vector2(-130, -24))
+				2: 
+					_spawn_coin( $objects.global_position + Vector2(0, -120))
+				
 		$Objects_Spawn_Timer.wait_time = randf_range(0.6, 1.3)
 		$Objects_Spawn_Timer.start()
 

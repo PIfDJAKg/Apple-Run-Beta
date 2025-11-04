@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3 uid="uid://c18k2nw6nls5k"]
+[gd_scene load_steps=43 format=3 uid="uid://c18k2nw6nls5k"]
 
 [ext_resource type="Script" uid="uid://wmt8iq2fkga3" path="res://Scripts/counter.gd" id="1_80fv1"]
 [ext_resource type="Texture2D" uid="uid://ckbvrfhxy605x" path="res://assets/textures/UI/record_panels.png" id="2_kt34w"]
@@ -7,7 +7,10 @@
 [ext_resource type="Script" uid="uid://jdrspxldw7ju" path="res://Scripts/fps_counter.gd" id="4_kt34w"]
 [ext_resource type="AudioStream" uid="uid://fnhckv1xmgtn" path="res://assets/sounds/184377cd32b3fe6.mp3" id="5_efqkv"]
 [ext_resource type="Texture2D" uid="uid://gxb2i2g5x8jh" path="res://assets/textures/UI/New_score.png" id="5_kocaq"]
+[ext_resource type="Script" uid="uid://cglj5e18n1yon" path="res://Scripts/money_bar.gd" id="6_ga03q"]
+[ext_resource type="Texture2D" uid="uid://bpy8c6exdymkv" path="res://assets/textures/UI/Money_Bar_Sprites.png" id="7_wvdy1"]
 [ext_resource type="Script" uid="uid://wvsnebwypb13" path="res://Scripts/collect_coin.gd" id="8_6jny5"]
+[ext_resource type="PackedScene" uid="uid://bifxiuo7bp37g" path="res://Scenes/other/coin_collected.tscn" id="11_wvdy1"]
 
 [sub_resource type="Animation" id="Animation_e27x1"]
 length = 0.001
@@ -226,6 +229,46 @@ _data = {
 &"new_record": SubResource("Animation_sn35c")
 }
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_sn35c"]
+atlas = ExtResource("7_wvdy1")
+region = Rect2(0, 0, 52, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_80hdw"]
+atlas = ExtResource("7_wvdy1")
+region = Rect2(0, 12, 52, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4kvg"]
+atlas = ExtResource("7_wvdy1")
+region = Rect2(0, 24, 52, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vm4vf"]
+atlas = ExtResource("7_wvdy1")
+region = Rect2(0, 36, 52, 12)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7pst1"]
+animations = [{
+"frames": [{
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_sn35c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_80hdw")
+}, {
+"duration": 1.2,
+"texture": SubResource("AtlasTexture_h4kvg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vm4vf")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_uyp4l"]
+font = SubResource("FontVariation_kt34w")
+font_size = 9
+
 [sub_resource type="FontVariation" id="FontVariation_kocaq"]
 base_font = ExtResource("3_kocaq")
 spacing_glyph = 2
@@ -373,9 +416,7 @@ stretch_mode = 4
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Counter/Image"]
 position = Vector2(36.5, 7.83333)
 sprite_frames = SubResource("SpriteFrames_ga03q")
-animation = &"gold"
 autoplay = "default"
-frame_progress = 0.55955
 
 [node name="Label" type="Label" parent="Counter/Image"]
 layout_mode = 0
@@ -410,6 +451,36 @@ bus = &"Sounds"
 [node name="Timer" type="Timer" parent="Counter"]
 wait_time = 0.1
 autostart = true
+
+[node name="Money_bar" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("6_ga03q")
+
+[node name="Control" type="Control" parent="Money_bar"]
+anchors_preset = 0
+offset_left = 207.0
+offset_top = 135.0
+offset_right = 247.0
+offset_bottom = 175.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Money_bar/Control"]
+position = Vector2(174, 44)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_7pst1")
+autoplay = "default"
+frame_progress = 0.532772
+
+[node name="Label" type="Label" parent="Money_bar/Control"]
+layout_mode = 0
+offset_left = 94.0
+offset_top = 27.0
+offset_right = 134.0
+offset_bottom = 50.0
+scale = Vector2(6, 6)
+text = "000000"
+label_settings = SubResource("LabelSettings_uyp4l")
 
 [node name="FPS_Counter" type="Control" parent="."]
 anchors_preset = 0
@@ -460,5 +531,8 @@ offset_top = 687.0
 offset_right = 787.0
 offset_bottom = 727.0
 script = ExtResource("8_6jny5")
+
+[node name="coin_collected" parent="collect_coin" instance=ExtResource("11_wvdy1")]
+layout_mode = 1
 
 [connection signal="timeout" from="Counter/Timer" to="Counter" method="_on_timer_timeout"]

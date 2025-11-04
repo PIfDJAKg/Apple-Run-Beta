@@ -19,7 +19,7 @@ func _update_counter_position() -> void:
 		var screen_size := DisplayServer.window_get_size()
 		var visible_weight = screen_size.x / camera.zoom.y
 
-		$Image.global_position.x = (0 - (visible_weight - 1920) / 2) + 24
+		$Image.global_position.x = (0 - (visible_weight - 1920) / 2) + 32
 		
 # Обновление текстуры
 func _update_texture() -> void:
