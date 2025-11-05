@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://bpo3620js850p"]
+[gd_scene load_steps=31 format=3 uid="uid://bpo3620js850p"]
 
 [ext_resource type="PackedScene" uid="uid://cwndlc0m4tugh" path="res://Scenes/other/parralax_bg.tscn" id="1_6srt2"]
 [ext_resource type="Script" uid="uid://brfnebv6y51f5" path="res://Scripts/camera_zoom_fix.gd" id="2_v6yl0"]
@@ -24,6 +24,7 @@
 [ext_resource type="AudioStream" uid="uid://ddngofk8um65b" path="res://assets/music/1275533_Apple-Run---Plains-Theme-O(1).mp3" id="19_w78ak"]
 [ext_resource type="PackedScene" uid="uid://c18k2nw6nls5k" path="res://Scenes/ui/gui_main.tscn" id="20_1idxa"]
 [ext_resource type="PackedScene" uid="uid://tg1uspbe541d" path="res://Scenes/ui/settings_gui.tscn" id="20_avk3d"]
+[ext_resource type="PackedScene" uid="uid://qap45b8frudw" path="res://Scenes/objects/money_group.tscn" id="25_adkuw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6srt2"]
 size = Vector2(6486, 47)
@@ -158,10 +159,13 @@ texture = SubResource("AtlasTexture_q7cug")
 [node name="objects_node" type="Node2D" parent="." node_paths=PackedStringArray("hiden_objects")]
 position = Vector2(3109, 840)
 script = ExtResource("6_v1vxq")
-hiden_objects = [NodePath("objects/Rock_node1"), NodePath("objects/Rock_node2"), NodePath("objects/Rock_node3"), NodePath("objects/Rock_node4"), NodePath("objects/Rock_node5"), NodePath("objects/Rock_node6"), NodePath("objects/Rock_node7"), NodePath("objects/Rock_node8"), NodePath("objects/Rock_node9"), NodePath("objects/Rock_node10"), NodePath("objects/Rock_node11"), NodePath("objects/Rock_node12"), NodePath("objects/Log_node"), NodePath("objects/Warning_Sign"), NodePath("objects/stump_node"), NodePath("objects/Warning_Sign2"), NodePath("objects/Log_node2"), NodePath("objects/stump_node2"), NodePath("objects/shifrator"), NodePath("objects/shifrator2"), NodePath("objects/Run_NPC"), NodePath("objects/Run_NPC_2"), NodePath("objects/Coin"), NodePath("objects/Coin2"), NodePath("objects/Coin3"), NodePath("objects/Coin4"), NodePath("objects/Coin5"), NodePath("objects/Coin6"), NodePath("objects/Coin7"), NodePath("objects/Coin8"), NodePath("objects/Coin9")]
+hiden_objects = [NodePath("objects/Rock_node1"), NodePath("objects/Rock_node2"), NodePath("objects/Rock_node3"), NodePath("objects/Rock_node4"), NodePath("objects/Rock_node5"), NodePath("objects/Rock_node6"), NodePath("objects/Rock_node7"), NodePath("objects/Rock_node8"), NodePath("objects/Rock_node9"), NodePath("objects/Rock_node10"), NodePath("objects/Rock_node11"), NodePath("objects/Rock_node12"), NodePath("objects/Log_node"), NodePath("objects/Warning_Sign"), NodePath("objects/stump_node"), NodePath("objects/Warning_Sign2"), NodePath("objects/Log_node2"), NodePath("objects/stump_node2"), NodePath("objects/shifrator"), NodePath("objects/shifrator2"), NodePath("objects/Run_NPC"), NodePath("objects/Run_NPC_2"), NodePath("objects/Coin"), NodePath("objects/Coin2"), NodePath("objects/Coin3"), NodePath("objects/Coin4"), NodePath("objects/Coin5"), NodePath("objects/Coin6"), NodePath("objects/Coin7"), NodePath("objects/Coin8"), NodePath("objects/Coin9"), NodePath("objects/money_group")]
 move_speed = 700
 
 [node name="objects" type="Node2D" parent="objects_node"]
+
+[node name="money_group" parent="objects_node/objects" instance=ExtResource("25_adkuw")]
+position = Vector2(-473, -2744)
 
 [node name="Warning_Sign" parent="objects_node/objects" instance=ExtResource("12_d1pvs")]
 position = Vector2(-1532, -2927)

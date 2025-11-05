@@ -23,10 +23,23 @@ func _spawn_coin(coin_position) -> void:
 		if coin:
 			coin.global_position = coin_position
 
+func _spawn_coin_group() -> void:
+	if !cooldown:
+		cooldown = true
+		$cooldown_timer.start(1.5)
+		
+		var money_group := _get_some_hidden_object("money_group")
+		if money_group:
+			money_group.replace_moneys()
+			money_group.global_position = $objects.global_position + Vector2(0, -24)
+		
+		$Objects_Spawn_Timer.wait_time = 2
+		$Objects_Spawn_Timer.start()
+
 func _spawn_new_stump() -> void:
 	if !cooldown:
 		cooldown = true
-		$cooldown_timer.start(0.6)
+		$cooldown_timer.start(1.2)
 		
 		var stump := _get_some_hidden_object("stump")
 		if stump:
@@ -49,9 +62,9 @@ func _spawn_new_rock() -> void:
 				0: 
 					_spawn_coin( $objects.global_position + Vector2(130, -24))
 				1: 
-					_spawn_coin( $objects.global_position + Vector2(-130, -24))
+					_spawn_coin( $objects.global_position + Vector2(-160, -24))
 				2: 
-					_spawn_coin( $objects.global_position + Vector2(0, -120))
+					_spawn_coin( $objects.global_position + Vector2(0, -160))
 				
 		$Objects_Spawn_Timer.wait_time = randf_range(0.6, 1.3)
 		$Objects_Spawn_Timer.start()
@@ -149,7 +162,7 @@ func _spawn_random_object() -> void:
 	if !cooldown:
 		randomize()
 		
-		var random_chance: int = randf_range(0, 220)
+		var random_chance: int = randf_range(0, 217)
 		if random_chance >= 0 and random_chance <= 175:
 			_spawn_new_rock()
 		elif random_chance >= 176 and random_chance <= 184:
@@ -158,8 +171,10 @@ func _spawn_random_object() -> void:
 			_spawn_new_stump()
 		elif random_chance >= 201 and random_chance <= 202:
 			_spawn_new_shifrator()
-		elif random_chance >= 203 and random_chance <= 220: #215
+		elif random_chance >= 203 and random_chance <= 215:
 			_spawn_new_npc()
+		elif random_chance >= 216 and random_chance <= 217:
+			_spawn_coin_group()
 	else:
 		$Objects_Spawn_Timer.wait_time = 0.7
 		$Objects_Spawn_Timer.start()

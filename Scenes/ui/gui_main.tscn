@@ -1,4 +1,4 @@
-[gd_scene load_steps=43 format=3 uid="uid://c18k2nw6nls5k"]
+[gd_scene load_steps=42 format=3 uid="uid://c18k2nw6nls5k"]
 
 [ext_resource type="Script" uid="uid://wmt8iq2fkga3" path="res://Scripts/counter.gd" id="1_80fv1"]
 [ext_resource type="Texture2D" uid="uid://ckbvrfhxy605x" path="res://assets/textures/UI/record_panels.png" id="2_kt34w"]
@@ -10,7 +10,6 @@
 [ext_resource type="Script" uid="uid://cglj5e18n1yon" path="res://Scripts/money_bar.gd" id="6_ga03q"]
 [ext_resource type="Texture2D" uid="uid://bpy8c6exdymkv" path="res://assets/textures/UI/Money_Bar_Sprites.png" id="7_wvdy1"]
 [ext_resource type="Script" uid="uid://wvsnebwypb13" path="res://Scripts/collect_coin.gd" id="8_6jny5"]
-[ext_resource type="PackedScene" uid="uid://bifxiuo7bp37g" path="res://Scenes/other/coin_collected.tscn" id="11_wvdy1"]
 
 [sub_resource type="Animation" id="Animation_e27x1"]
 length = 0.001
@@ -474,13 +473,16 @@ frame_progress = 0.532772
 
 [node name="Label" type="Label" parent="Money_bar/Control"]
 layout_mode = 0
-offset_left = 94.0
+offset_left = 95.0
 offset_top = 27.0
-offset_right = 134.0
+offset_right = 135.0
 offset_bottom = 50.0
 scale = Vector2(6, 6)
 text = "000000"
 label_settings = SubResource("LabelSettings_uyp4l")
+
+[node name="Marker" type="Marker2D" parent="Money_bar/Control"]
+position = Vector2(60, 44)
 
 [node name="FPS_Counter" type="Control" parent="."]
 anchors_preset = 0
@@ -531,8 +533,5 @@ offset_top = 687.0
 offset_right = 787.0
 offset_bottom = 727.0
 script = ExtResource("8_6jny5")
-
-[node name="coin_collected" parent="collect_coin" instance=ExtResource("11_wvdy1")]
-layout_mode = 1
 
 [connection signal="timeout" from="Counter/Timer" to="Counter" method="_on_timer_timeout"]

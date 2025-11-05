@@ -18,7 +18,7 @@ func _update_counter_position() -> void:
 		$Control.global_position.x = (0 - (visible_weight - 1920) / 2) + 24
 
 func add_money_to_count(count: int) -> void:
-	money += 1
+	money += count
 	var money_text := str(money)
 	
 	while money_text.length() < 6:

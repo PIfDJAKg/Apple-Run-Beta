@@ -1,7 +1,8 @@
-[gd_scene load_steps=11 format=3 uid="uid://bifxiuo7bp37g"]
+[gd_scene load_steps=12 format=3 uid="uid://bifxiuo7bp37g"]
 
 [ext_resource type="Script" uid="uid://d1w5xp7vollw7" path="res://Scripts/coin_collected.gd" id="1_876pj"]
 [ext_resource type="Texture2D" uid="uid://cosi0qi61cs8c" path="res://assets/textures/Money.png" id="2_pomoa"]
+[ext_resource type="PackedScene" path="res://Scenes/other/dead_particles.tscn" id="3_pomoa"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cragy"]
 atlas = ExtResource("2_pomoa")
@@ -111,3 +112,8 @@ autoplay = "default"
 libraries = {
 &"": SubResource("AnimationLibrary_gqomn")
 }
+
+[node name="DeadParticles" parent="." instance=ExtResource("3_pomoa")]
+amount = 20
+lifetime = 0.35
+speed_scale = 0.3

@@ -1,0 +1,51 @@
+[gd_scene load_steps=3 format=3 uid="uid://qap45b8frudw"]
+
+[ext_resource type="Script" uid="uid://b03wgwe4vqwof" path="res://Scripts/money_group.gd" id="1_hnaeg"]
+[ext_resource type="PackedScene" uid="uid://csv4lf6l12uf5" path="res://Scenes/other/coin.tscn" id="2_77781"]
+
+[node name="money_group" type="Node2D"]
+script = ExtResource("1_hnaeg")
+
+[node name="Coin" parent="." instance=ExtResource("2_77781")]
+
+[node name="Coin2" parent="." instance=ExtResource("2_77781")]
+position = Vector2(117, 0)
+
+[node name="Coin3" parent="." instance=ExtResource("2_77781")]
+position = Vector2(234, 0)
+
+[node name="Coin4" parent="." instance=ExtResource("2_77781")]
+position = Vector2(351, 0)
+
+[node name="Coin5" parent="." instance=ExtResource("2_77781")]
+position = Vector2(468, 0)
+
+[node name="Coin6" parent="." instance=ExtResource("2_77781")]
+position = Vector2(0, -117)
+
+[node name="Coin7" parent="." instance=ExtResource("2_77781")]
+position = Vector2(117, -117)
+
+[node name="Coin8" parent="." instance=ExtResource("2_77781")]
+position = Vector2(234, -117)
+
+[node name="Coin9" parent="." instance=ExtResource("2_77781")]
+position = Vector2(351, -117)
+
+[node name="Coin10" parent="." instance=ExtResource("2_77781")]
+position = Vector2(468, -117)
+
+[node name="Coin11" parent="." instance=ExtResource("2_77781")]
+position = Vector2(0, -234)
+
+[node name="Coin12" parent="." instance=ExtResource("2_77781")]
+position = Vector2(117, -234)
+
+[node name="Coin13" parent="." instance=ExtResource("2_77781")]
+position = Vector2(234, -234)
+
+[node name="Coin14" parent="." instance=ExtResource("2_77781")]
+position = Vector2(351, -234)
+
+[node name="Coin15" parent="." instance=ExtResource("2_77781")]
+position = Vector2(468, -234)
