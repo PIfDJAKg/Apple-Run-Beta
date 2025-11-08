@@ -52,7 +52,8 @@ func _set_value(key:String, value) -> void:
 func _get_value(key:String):
 	_load_config()
 	var value = config_file.get_value("Config", key)
-	if !value:
+	print("getting " + key + " value: " + str(value))
+	if value == null:
 		value = default_values[key]
 		config_file.save(config_file_path)
 	return value
