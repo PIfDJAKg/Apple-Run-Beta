@@ -1,4 +1,4 @@
-[gd_scene load_steps=175 format=3 uid="uid://sxhax6lahymf"]
+[gd_scene load_steps=176 format=3 uid="uid://sxhax6lahymf"]
 
 [ext_resource type="Script" uid="uid://cwadfx8t5ucl8" path="res://Scripts/bg_parralax.gd" id="1_cdfg5"]
 [ext_resource type="Texture2D" uid="uid://bx0d0ldy3h06d" path="res://assets/textures/Clouds.png" id="1_e23ap"]
@@ -34,6 +34,7 @@
 [ext_resource type="Script" uid="uid://dji1m4nqilmrg" path="res://Scripts/zone_skin_scroll.gd" id="28_d7ivg"]
 [ext_resource type="Theme" uid="uid://ypilgbspxcie" path="res://main_menu.tres" id="29_d7ivg"]
 [ext_resource type="PackedScene" uid="uid://cxy2c7ncu4sh8" path="res://Scenes/player.tscn" id="30_8735d"]
+[ext_resource type="Script" uid="uid://chx1aklsos3nq" path="res://Scripts/links_panel.gd" id="30_jisd2"]
 [ext_resource type="Texture2D" uid="uid://01fj3c6p7w5q" path="res://assets/textures/UI/Icons.png" id="33_s5man"]
 
 [sub_resource type="Gradient" id="Gradient_4nnnn"]
@@ -1478,6 +1479,7 @@ anchors_preset = 0
 offset_top = 1056.28
 offset_right = 40.0
 offset_bottom = 1096.28
+script = ExtResource("30_jisd2")
 
 [node name="Control" type="Control" parent="MenuGUI/Buttons/links"]
 anchors_preset = 0
@@ -1543,6 +1545,10 @@ offset_top = 3.16667
 offset_right = 16.3333
 offset_bottom = 18.1667
 texture = SubResource("AtlasTexture_jisd2")
+
+[node name="update_timer" type="Timer" parent="MenuGUI/Buttons/links"]
+wait_time = 0.3
+autostart = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="MenuGUI"]
 libraries = {
@@ -1772,5 +1778,6 @@ bus = &"Music"
 [connection signal="pressed" from="MenuGUI/Buttons/menu/Control/Settings_btn" to="MenuGUI/Buttons" method="_on_settings_btn_pressed"]
 [connection signal="pressed" from="MenuGUI/Buttons/links/Control/Telegram_btn" to="MenuGUI/Buttons" method="_on_telegram_btn_pressed"]
 [connection signal="pressed" from="MenuGUI/Buttons/links/Control/YouTube_btn" to="MenuGUI/Buttons" method="_on_you_tube_btn_pressed"]
+[connection signal="timeout" from="MenuGUI/Buttons/links/update_timer" to="MenuGUI/Buttons/links" method="_on_update_timer_timeout"]
 [connection signal="pressed" from="StatisticGUI/Buttons/back_btn" to="StatisticGUI" method="_on_back_btn_pressed"]
 [connection signal="pressed" from="StatisticGUI/Buttons/reset_btn" to="StatisticGUI" method="_on_reset_btn_pressed"]

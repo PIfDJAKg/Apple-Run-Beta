@@ -8,18 +8,21 @@ func _ready() -> void:
 	write_values_to_dict()
 	check_on_changes()
 
+func write_values_to_dict() -> void:
+	parameter_values.clear()
+	for toggle in $Buttons/toggles.get_children():
+		if toggle is Slider:
+			parameter_values.get_or_add(toggle.name, toggle.value)
+		else:
+			parameter_values.get_or_add(toggle.name, toggle.button_pressed)
+
 func write_new_values_to_dict() -> void:
 	new_values.clear()
 	for toggle in $Buttons/toggles.get_children():
-		if toggle is TextureButton:
-			new_values.get_or_add(toggle.name, toggle.button_pressed)
-		elif toggle is HSlider:
+		if toggle is Slider:
 			new_values.get_or_add(toggle.name, toggle.value)
-
-func write_values_to_dict() -> void:
-	parameter_values.clear()
-	for key in SaveConfigurations._get_keys():
-		parameter_values.get_or_add(key, SaveConfigurations._get_value(key))
+		else:
+			new_values.get_or_add(toggle.name, toggle.button_pressed)
 
 func update_values() -> void:
 	$Buttons/toggles/sound.value = SaveConfigurations._get_value("sound")
@@ -28,6 +31,7 @@ func update_values() -> void:
 	$Buttons/toggles/hitboxes.button_pressed = SaveConfigurations._get_value("hitboxes")
 	$"Buttons/toggles/v-sync".button_pressed = SaveConfigurations._get_value("v-sync")
 	$"Buttons/toggles/view-fps".button_pressed = SaveConfigurations._get_value("view-fps")
+	$"Buttons/toggles/social-and-news".button_pressed = SaveConfigurations._get_value("social-and-news")
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Sounds"), $Buttons/toggles/sound.value)
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), $Buttons/toggles/music.value)
 
@@ -65,6 +69,7 @@ func _on_select_pressed() -> void:
 	SaveConfigurations._set_value("hitboxes", $Buttons/toggles/hitboxes.button_pressed)
 	SaveConfigurations._set_value("v-sync", $"Buttons/toggles/v-sync".button_pressed)
 	SaveConfigurations._set_value("view-fps", $"Buttons/toggles/view-fps".button_pressed)
+	SaveConfigurations._set_value("social-and-news", $"Buttons/toggles/social-and-news".button_pressed)
 	SaveConfigurations._save_config_file()
 	write_values_to_dict()
 	check_on_changes()
@@ -74,15 +79,18 @@ func _on_reset_pressed() -> void:
 	update_values()
 
 func check_on_changes() -> void:
-	var numb_of_not_chenged: int = 0
+	var chenged: int = 0
 	write_new_values_to_dict()
-	for key in SaveConfigurations._get_keys():
-		if parameter_values.get_or_add(key) == new_values.get_or_add(key):
-			numb_of_not_chenged += 1
-
-	if numb_of_not_chenged == 6:
+	print(parameter_values)
+	print(new_values)
+	for toggle in $Buttons/toggles.get_children():
+		print(parameter_values[toggle.name])
+		print(new_values[toggle.name])
+		if parameter_values[toggle.name] != new_values[toggle.name]:
+			chenged += 1
+	if chenged == 0:
 		$Buttons/Select.disabled = true
-	elif numb_of_not_chenged < 6:
+	elif chenged > 0:
 		$Buttons/Select.disabled = false
 
 

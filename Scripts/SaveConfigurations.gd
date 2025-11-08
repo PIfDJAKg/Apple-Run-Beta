@@ -17,6 +17,7 @@ func _create_config_file() -> void:
 	config_file.set_value("Config", "hitboxes", false)
 	config_file.set_value("Config", "v-sync", true)
 	config_file.set_value("Config", "view-fps", false)
+	config_file.set_value("Config", "social-and-news", true)
 
 func _get_keys() -> Array:
 	_load_config()
@@ -30,6 +31,7 @@ func _reset_config() -> void:
 	config_file.set_value("Config", "hitboxes", false)
 	config_file.set_value("Config", "v-sync", true)
 	config_file.set_value("Config", "view-fps", false)
+	config_file.set_value("Config", "social-and-news", true)
 	config_file.save(config_file_path)
 
 func _save_config_file() -> void:

@@ -1,4 +1,4 @@
-[gd_scene load_steps=47 format=3 uid="uid://tg1uspbe541d"]
+[gd_scene load_steps=48 format=3 uid="uid://tg1uspbe541d"]
 
 [ext_resource type="Script" uid="uid://cfom1qe5hfiyv" path="res://Scripts/settings_gui.gd" id="1_y6sk3"]
 [ext_resource type="Texture2D" uid="uid://c34cdf2pd80k0" path="res://assets/textures/UI/menu_black2.png" id="2_pcfvc"]
@@ -34,6 +34,10 @@ region = Rect2(0, 248, 30, 8)
 [sub_resource type="AtlasTexture" id="AtlasTexture_cno7i"]
 atlas = ExtResource("3_4kuln")
 region = Rect2(0, 292, 70, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j2nyx"]
+atlas = ExtResource("3_4kuln")
+region = Rect2(77, 267, 83, 8)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8hpog"]
 atlas = ExtResource("4_medjw")
@@ -283,6 +287,15 @@ offset_bottom = 578.0
 scale = Vector2(6, 6)
 texture = SubResource("AtlasTexture_cno7i")
 
+[node name="TextureRect7" type="TextureRect" parent="Buttons/Lables"]
+layout_mode = 0
+offset_left = 384.0
+offset_top = 648.0
+offset_right = 454.0
+offset_bottom = 656.0
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_j2nyx")
+
 [node name="Back" type="TextureButton" parent="Buttons"]
 layout_mode = 0
 offset_left = 294.0
@@ -466,6 +479,21 @@ toggle_mode = true
 script = ExtResource("5_pcfvc")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Buttons/toggles/view-fps"]
+position = Vector2(56, 26)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_dppgd")
+animation = &"on"
+
+[node name="social-and-news" type="TextureButton" parent="Buttons/toggles"]
+layout_mode = 0
+offset_left = 1427.0
+offset_top = 649.0
+offset_right = 1525.0
+offset_bottom = 701.0
+toggle_mode = true
+script = ExtResource("5_pcfvc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Buttons/toggles/social-and-news"]
 position = Vector2(56, 26)
 scale = Vector2(6, 6)
 sprite_frames = SubResource("SpriteFrames_dppgd")
