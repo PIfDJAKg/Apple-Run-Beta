@@ -34,7 +34,7 @@
 [ext_resource type="Script" uid="uid://dji1m4nqilmrg" path="res://Scripts/zone_skin_scroll.gd" id="28_d7ivg"]
 [ext_resource type="Theme" uid="uid://ypilgbspxcie" path="res://main_menu.tres" id="29_d7ivg"]
 [ext_resource type="PackedScene" uid="uid://cxy2c7ncu4sh8" path="res://Scenes/player.tscn" id="30_8735d"]
-[ext_resource type="Script" uid="uid://chx1aklsos3nq" path="res://Scripts/links_panel.gd" id="30_jisd2"]
+[ext_resource type="Script" path="res://Scripts/links_panel.gd" id="30_jisd2"]
 [ext_resource type="Texture2D" uid="uid://01fj3c6p7w5q" path="res://assets/textures/UI/Icons.png" id="33_s5man"]
 
 [sub_resource type="Gradient" id="Gradient_4nnnn"]
@@ -1184,7 +1184,7 @@ script = ExtResource("28_d7ivg")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="SkinSelect/buttons/Zone"]
 layout_mode = 0
-offset_right = 154.0
+offset_right = 154.06
 offset_bottom = 111.0
 scale = Vector2(6, 6)
 theme = ExtResource("29_d7ivg")
@@ -1560,6 +1560,7 @@ visible = false
 z_index = 2
 
 [node name="StatisticGUI" type="Control" parent="."]
+visible = false
 z_index = 2
 anchors_preset = 0
 offset_top = -1200.0
