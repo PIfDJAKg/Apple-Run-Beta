@@ -81,11 +81,7 @@ func _on_reset_pressed() -> void:
 func check_on_changes() -> void:
 	var chenged: int = 0
 	write_new_values_to_dict()
-	print(parameter_values)
-	print(new_values)
 	for toggle in $Buttons/toggles.get_children():
-		print(parameter_values[toggle.name])
-		print(new_values[toggle.name])
 		if parameter_values[toggle.name] != new_values[toggle.name]:
 			chenged += 1
 	if chenged == 0:
