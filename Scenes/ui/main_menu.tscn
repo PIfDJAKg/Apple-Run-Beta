@@ -1,4 +1,4 @@
-[gd_scene load_steps=176 format=3 uid="uid://sxhax6lahymf"]
+[gd_scene load_steps=178 format=3 uid="uid://sxhax6lahymf"]
 
 [ext_resource type="Script" uid="uid://cwadfx8t5ucl8" path="res://Scripts/bg_parralax.gd" id="1_cdfg5"]
 [ext_resource type="Texture2D" uid="uid://bx0d0ldy3h06d" path="res://assets/textures/Clouds.png" id="1_e23ap"]
@@ -36,6 +36,7 @@
 [ext_resource type="PackedScene" uid="uid://cxy2c7ncu4sh8" path="res://Scenes/player.tscn" id="30_8735d"]
 [ext_resource type="Script" path="res://Scripts/links_panel.gd" id="30_jisd2"]
 [ext_resource type="Texture2D" uid="uid://01fj3c6p7w5q" path="res://assets/textures/UI/Icons.png" id="33_s5man"]
+[ext_resource type="FontFile" uid="uid://dkm447ll7ldtg" path="res://assets/textures/UI/AppleRunFont.png" id="37_7siv8"]
 
 [sub_resource type="Gradient" id="Gradient_4nnnn"]
 colors = PackedColorArray(0.368627, 0.619608, 1, 1, 0.988235, 0.882353, 0.964706, 1)
@@ -926,6 +927,10 @@ _data = {
 &"hide": SubResource("Animation_3no6k")
 }
 
+[sub_resource type="LabelSettings" id="LabelSettings_7siv8"]
+font = ExtResource("37_7siv8")
+font_size = 66
+
 [node name="MainMenu" type="Control"]
 layout_mode = 3
 anchors_preset = 0
@@ -1766,6 +1771,121 @@ stream = ExtResource("10_wvo6i")
 volume_db = -6.7
 autoplay = true
 bus = &"Music"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = -3642.0
+offset_top = -4292.0
+offset_right = -2098.0
+offset_bottom = -3877.0
+scale = Vector2(4, 4)
+theme_override_fonts/font = ExtResource("37_7siv8")
+text = " @/.,:;!#?><%=-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя
+
+GET OUT!!! Хуй гавно хахахаха Бля, да неужели я смог это сделать, Ёбаный шрифт
+
+щт щу щч щъ
+цт цу цч цъ
+гд дъ дт тл ду дч гл
+
+ЩТ ЩУ ЩЧ ЩЪ
+ЦТ ЦУ ЦЧ ЦЪ
+ГД ДЪ ДТ ТЛ ДУ ДЧ ГЛ
+
+Щт Щу Щч Щъ
+Цт Цу Цч Цъ
+Гд Дъ Дт Тл Ду Дч Гл
+
+LV Lt LT lt
+
+Тут могла быть ваша реклама, но мне лень её писать...
+
+Пуки каки
+"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 0
+offset_left = -7192.0
+offset_top = -8269.0
+offset_right = -6215.0
+offset_bottom = -6582.0
+scale = Vector2(4, 4)
+theme_override_fonts/font = ExtResource("37_7siv8")
+text = "•  ИГРАТЬ
+•  МАГАЗИН
+•  СТАТИСТИКА
+•  НАСТРОЙКИ
+•  НАЗАД
+•  СБРОС
+•  ПРИМЕНИТЬ
+•  ВЫЙТИ
+•  ПАУЗА
+•  ПРОДОЛЖИТЬ
+•  ЗАНОВО
+•  В МЕНЮ
+•  НОВЫЙ РЕКОРД!
+•  Упс!
+•  НЕ ПОВЕЗЛО
+•  ПРОИГРЫШ
+•  ВРЕМЯ В ИГРЕ
+•  РЕКОРД
+•  СЧЁТ
+•  КОЛ-ВО ЗАБЕГОВ
+•  КОЛ-ВО ПРЫЖКОВ
+•  ВСЕГО МОНЕТ СОБРАНО
+•  ШИФРАТОРОВ ВСТРЕЧЕНО
+•  ВСЕГО СКИНОВ СОБРАНО
+•  ВЕРСИЯ 0.1.0
+•  ВЕРСИЯ 0.0.23
+•  МУЗЫКА
+•  ЗВУКИ
+•  V-SYNC
+•  НИТБОКСЫ
+•  ДЕТАЛИ
+•  РУССКИЙ
+•  РУССКИЙ
+•  ПОКАЗЫВАТЬ FPS
+•  ВЫБОР СКИНА
+•  ЗЕЛЁНОЕ ЯБЛОКО
+•  КРАСНОЕ ЯБЛОКО
+•  ЖЁЛТОЕ ЯБЛОКО
+•  КРИСТАЛЛ
+•  ЗОМБИ-ЯБЛОКО
+•  СЕРЕБРЯНОЕ ЯБЛОКО
+•  ЗОЛОТОЕ ЯБЛОКО
+•  КАКТУС
+•  МУМИЯ
+•  ДЕМОН
+•  АНГЕЛ
+•  НЕСА
+•  ЗВЁЗДНОЕ ЯБЛОКО
+•  БОМБА
+•  КОСМОС
+•  00110111
+•  РОБОТ
+•  ЯБЛОКО С ЧЕРЕПОМ
+•  ЛУНА
+•  АКВА
+•  РЫЦАРЬ
+•  НАДЕТЬ
+•  ОБЫЧНЫЙ СКИН
+•  ЭПИЧЕСКИЙ СКИН
+•  ЛЕГЕНДАРНЫЙ СКИН
+•  МИФИЧЕСКИЙ СКИН
+•  СБРОСИТЬ СТАТИСТИКУ?
+•  ДО ОБНОВЛЕНИЯ ЦЕН
+•  СОЦ.СЕТИ И НОВОСТИ
+•  ПРОВЕРКА ОБНОВЛЕНИЙ"
+
+[node name="Label3" type="Label" parent="."]
+layout_mode = 0
+offset_left = 115.0
+offset_top = -2801.0
+offset_right = 953.0
+offset_bottom = -2740.0
+text = "Apple RUN лучшая игра ever"
+label_settings = SubResource("LabelSettings_7siv8")
 
 [connection signal="scroll_started" from="SkinSelect/buttons/Zone/ScrollContainer" to="SkinSelect/buttons/Zone" method="_on_scroll_container_scroll_started"]
 [connection signal="value_changed" from="SkinSelect/buttons/HSlider" to="SkinSelect/buttons/Zone" method="_on_h_slider_value_changed"]
