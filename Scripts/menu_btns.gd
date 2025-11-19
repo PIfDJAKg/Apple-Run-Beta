@@ -49,3 +49,6 @@ func _on_settings_btn_pressed() -> void:
 func _on_skins_btn_pressed() -> void:
 	_close()
 	$"../../SkinSelect/AnimationPlayer".play("open")
+
+func _on_shop_btn_pressed() -> void:
+	$"../../ShopGUI/AnimationPlayer".play("close")

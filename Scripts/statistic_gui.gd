@@ -55,5 +55,12 @@ func _on_back_btn_pressed() -> void:
 	_close()
 
 func _on_reset_btn_pressed() -> void:
+	$Buttons/apply_reset/AnimationPlayer.play_backwards("close")
+
+func _on_back_btn_window_pressed() -> void:
+	$Buttons/apply_reset/AnimationPlayer.play("close")
+
+func _on_reset_btn_window_pressed() -> void:
 	Stats_Profiler._reset_all()
 	_update_stats()
+	$Buttons/apply_reset/AnimationPlayer.play("close")
