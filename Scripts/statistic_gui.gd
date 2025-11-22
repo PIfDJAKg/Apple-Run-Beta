@@ -15,7 +15,7 @@ func _update_stats() -> void:
 	while len(time_on_game["hours"]) < 2:
 		time_on_game["hours"] = "0" + time_on_game["hours"]
 	
-	$Buttons/Stats_texts/Time_on_game.text = time_on_game["hours"] + " " + time_on_game["minutes"] + " " + time_on_game["seconds"]
+	$Buttons/Stats_texts/Time_on_game.text = time_on_game["hours"] + "ч " + time_on_game["minutes"] + " / " + time_on_game["seconds"] + " / "
 	
 	while len(record_text) < 9:
 		record_text = "0" + record_text

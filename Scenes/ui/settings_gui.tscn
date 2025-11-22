@@ -1,8 +1,9 @@
-[gd_scene load_steps=48 format=3 uid="uid://tg1uspbe541d"]
+[gd_scene load_steps=41 format=3 uid="uid://tg1uspbe541d"]
 
 [ext_resource type="Script" uid="uid://cfom1qe5hfiyv" path="res://Scripts/settings_gui.gd" id="1_y6sk3"]
 [ext_resource type="Texture2D" uid="uid://c34cdf2pd80k0" path="res://assets/textures/UI/menu_black2.png" id="2_pcfvc"]
 [ext_resource type="Texture2D" uid="uid://7xdyvdngvr5s" path="res://assets/textures/UI/Texts_rus.png" id="3_4kuln"]
+[ext_resource type="FontFile" uid="uid://dkm447ll7ldtg" path="res://assets/textures/UI/AppleRunFont.png" id="4_2r8u2"]
 [ext_resource type="Texture2D" uid="uid://bxm0fidynsgaj" path="res://assets/textures/UI/Buttons.png" id="4_medjw"]
 [ext_resource type="Script" uid="uid://svvfjbk6kka4" path="res://Scripts/toggle_button.gd" id="5_pcfvc"]
 [ext_resource type="Script" uid="uid://ch0ithfa6oq8d" path="res://Scripts/h_slider.gd" id="6_4kuln"]
@@ -11,33 +12,9 @@
 atlas = ExtResource("3_4kuln")
 region = Rect2(0, 27, 45, 11)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_vm3r4"]
-atlas = ExtResource("3_4kuln")
-region = Rect2(0, 240, 26, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f75ey"]
-atlas = ExtResource("3_4kuln")
-region = Rect2(0, 232, 34, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8ukbp"]
-atlas = ExtResource("3_4kuln")
-region = Rect2(0, 264, 33, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_r77to"]
-atlas = ExtResource("3_4kuln")
-region = Rect2(0, 256, 42, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_amgcv"]
-atlas = ExtResource("3_4kuln")
-region = Rect2(0, 248, 30, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cno7i"]
-atlas = ExtResource("3_4kuln")
-region = Rect2(0, 292, 70, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_j2nyx"]
-atlas = ExtResource("3_4kuln")
-region = Rect2(77, 267, 83, 8)
+[sub_resource type="LabelSettings" id="LabelSettings_vm3r4"]
+font = ExtResource("4_2r8u2")
+font_size = 72
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8hpog"]
 atlas = ExtResource("4_medjw")
@@ -47,9 +24,9 @@ region = Rect2(0, 40, 72, 20)
 atlas = ExtResource("4_medjw")
 region = Rect2(0, 100, 72, 20)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_skcpn"]
-atlas = ExtResource("3_4kuln")
-region = Rect2(0, 38, 28, 9)
+[sub_resource type="LabelSettings" id="LabelSettings_medjw"]
+font = ExtResource("4_2r8u2")
+font_size = 12
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qge2p"]
 atlas = ExtResource("4_medjw")
@@ -59,10 +36,6 @@ region = Rect2(0, 40, 72, 20)
 atlas = ExtResource("4_medjw")
 region = Rect2(0, 100, 72, 20)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_kb85i"]
-atlas = ExtResource("3_4kuln")
-region = Rect2(0, 47, 26, 9)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_gr637"]
 atlas = ExtResource("4_medjw")
 region = Rect2(0, 40, 72, 20)
@@ -70,10 +43,6 @@ region = Rect2(0, 40, 72, 20)
 [sub_resource type="AtlasTexture" id="AtlasTexture_5rqcs"]
 atlas = ExtResource("4_medjw")
 region = Rect2(0, 100, 72, 20)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_g7rgp"]
-atlas = ExtResource("3_4kuln")
-region = Rect2(0, 56, 46, 9)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8veqq"]
 
@@ -233,68 +202,61 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="TextureRect" type="TextureRect" parent="Buttons/Lables"]
-layout_mode = 0
+[node name="Label" type="Label" parent="Buttons/Lables"]
 offset_left = 384.0
-offset_top = 180.0
-offset_right = 405.0
-offset_bottom = 188.0
-scale = Vector2(6, 6)
-texture = SubResource("AtlasTexture_vm3r4")
+offset_top = 168.0
+offset_right = 564.0
+offset_bottom = 234.0
+text = "Звуки"
+label_settings = SubResource("LabelSettings_vm3r4")
 
-[node name="TextureRect2" type="TextureRect" parent="Buttons/Lables"]
-layout_mode = 0
+[node name="Label2" type="Label" parent="Buttons/Lables"]
 offset_left = 384.0
-offset_top = 258.0
-offset_right = 418.0
-offset_bottom = 266.0
-scale = Vector2(6, 6)
-texture = SubResource("AtlasTexture_f75ey")
+offset_top = 246.0
+offset_right = 564.0
+offset_bottom = 312.0
+text = "Музыка"
+label_settings = SubResource("LabelSettings_vm3r4")
 
-[node name="TextureRect3" type="TextureRect" parent="Buttons/Lables"]
-layout_mode = 0
+[node name="Label3" type="Label" parent="Buttons/Lables"]
 offset_left = 384.0
-offset_top = 336.0
-offset_right = 417.0
-offset_bottom = 344.0
-scale = Vector2(6, 6)
-texture = SubResource("AtlasTexture_8ukbp")
+offset_top = 324.0
+offset_right = 564.0
+offset_bottom = 390.0
+text = "Детали"
+label_settings = SubResource("LabelSettings_vm3r4")
 
-[node name="TextureRect4" type="TextureRect" parent="Buttons/Lables"]
-layout_mode = 0
+[node name="Label4" type="Label" parent="Buttons/Lables"]
 offset_left = 384.0
-offset_top = 414.0
-offset_right = 426.0
-offset_bottom = 422.0
-scale = Vector2(6, 6)
-texture = SubResource("AtlasTexture_r77to")
+offset_top = 402.0
+offset_right = 564.0
+offset_bottom = 468.0
+text = "Хитбоксы"
+label_settings = SubResource("LabelSettings_vm3r4")
 
-[node name="TextureRect5" type="TextureRect" parent="Buttons/Lables"]
-layout_mode = 0
+[node name="Label5" type="Label" parent="Buttons/Lables"]
 offset_left = 384.0
-offset_top = 492.0
-offset_right = 414.0
-offset_bottom = 500.0
-scale = Vector2(6, 6)
-texture = SubResource("AtlasTexture_amgcv")
+offset_top = 480.0
+offset_right = 564.0
+offset_bottom = 546.0
+text = "V-Sync"
+label_settings = SubResource("LabelSettings_vm3r4")
 
-[node name="TextureRect6" type="TextureRect" parent="Buttons/Lables"]
-layout_mode = 0
+[node name="Label6" type="Label" parent="Buttons/Lables"]
 offset_left = 384.0
-offset_top = 570.0
-offset_right = 454.0
-offset_bottom = 578.0
-scale = Vector2(6, 6)
-texture = SubResource("AtlasTexture_cno7i")
+offset_top = 558.0
+offset_right = 564.0
+offset_bottom = 624.0
+text = "Показывать FPS"
+label_settings = SubResource("LabelSettings_vm3r4")
 
-[node name="TextureRect7" type="TextureRect" parent="Buttons/Lables"]
-layout_mode = 0
+[node name="Label7" type="Label" parent="Buttons/Lables"]
 offset_left = 384.0
-offset_top = 648.0
-offset_right = 454.0
-offset_bottom = 656.0
-scale = Vector2(6, 6)
-texture = SubResource("AtlasTexture_j2nyx")
+offset_top = 636.0
+offset_right = 564.0
+offset_bottom = 702.0
+text = "Соц.сети и Новости"
+label_settings = SubResource("LabelSettings_vm3r4")
 
 [node name="Back" type="TextureButton" parent="Buttons"]
 layout_mode = 0
@@ -306,13 +268,13 @@ scale = Vector2(6, 6)
 texture_normal = SubResource("AtlasTexture_8hpog")
 texture_pressed = SubResource("AtlasTexture_fwaxx")
 
-[node name="TextureRect" type="TextureRect" parent="Buttons/Back"]
-layout_mode = 0
-offset_left = 22.3333
-offset_top = 4.66667
-offset_right = 50.3333
-offset_bottom = 13.6667
-texture = SubResource("AtlasTexture_skcpn")
+[node name="Label" type="Label" parent="Buttons/Back"]
+offset_top = 4.0
+offset_right = 71.0
+offset_bottom = 15.0
+text = "Назад"
+label_settings = SubResource("LabelSettings_medjw")
+horizontal_alignment = 1
 
 [node name="Reset" type="TextureButton" parent="Buttons"]
 layout_mode = 0
@@ -324,13 +286,13 @@ scale = Vector2(6, 6)
 texture_normal = SubResource("AtlasTexture_qge2p")
 texture_pressed = SubResource("AtlasTexture_f8xjt")
 
-[node name="TextureRect" type="TextureRect" parent="Buttons/Reset"]
-layout_mode = 0
-offset_left = 23.3333
-offset_top = 4.66666
-offset_right = 49.3333
-offset_bottom = 13.6667
-texture = SubResource("AtlasTexture_kb85i")
+[node name="Label" type="Label" parent="Buttons/Reset"]
+offset_top = 4.0
+offset_right = 71.0
+offset_bottom = 15.0
+text = "Сброс"
+label_settings = SubResource("LabelSettings_medjw")
+horizontal_alignment = 1
 
 [node name="Select" type="TextureButton" parent="Buttons"]
 layout_mode = 0
@@ -343,13 +305,13 @@ texture_normal = SubResource("AtlasTexture_gr637")
 texture_pressed = SubResource("AtlasTexture_5rqcs")
 texture_disabled = SubResource("AtlasTexture_5rqcs")
 
-[node name="TextureRect" type="TextureRect" parent="Buttons/Select"]
-layout_mode = 0
-offset_left = 13.0
-offset_top = 5.16666
-offset_right = 59.0
-offset_bottom = 14.1667
-texture = SubResource("AtlasTexture_g7rgp")
+[node name="Label" type="Label" parent="Buttons/Select"]
+offset_top = 4.0
+offset_right = 71.0
+offset_bottom = 15.0
+text = "Применить"
+label_settings = SubResource("LabelSettings_medjw")
+horizontal_alignment = 1
 
 [node name="toggles" type="Control" parent="Buttons"]
 anchors_preset = 0
