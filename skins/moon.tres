@@ -160,5 +160,6 @@ index = 10
 preorety = false
 logo_texture = SubResource("AtlasTexture_t58bj")
 text_texture = SubResource("AtlasTexture_ejt36")
+skin_name = "Луна"
 rare = 2
 metadata/_custom_type_script = "uid://mq03lhpffx0m"

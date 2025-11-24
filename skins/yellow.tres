@@ -160,5 +160,6 @@ index = 2
 preorety = false
 logo_texture = SubResource("AtlasTexture_nsp61")
 text_texture = SubResource("AtlasTexture_r2jv4")
+skin_name = "Жёлтое Яблоко"
 rare = 0
 metadata/_custom_type_script = "uid://mq03lhpffx0m"

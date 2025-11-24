@@ -160,5 +160,6 @@ index = 11
 preorety = false
 logo_texture = SubResource("AtlasTexture_s7b3f")
 text_texture = SubResource("AtlasTexture_2ku4n")
+skin_name = "Космос"
 rare = 2
 metadata/_custom_type_script = "uid://mq03lhpffx0m"

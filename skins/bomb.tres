@@ -160,5 +160,6 @@ index = 7
 preorety = false
 logo_texture = SubResource("AtlasTexture_tbi8f")
 text_texture = SubResource("AtlasTexture_djtls")
+skin_name = "Бомба"
 rare = 1
 metadata/_custom_type_script = "uid://mq03lhpffx0m"

@@ -937,7 +937,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_7siv8"]
 resource_name = "close"
-length = 0.75
+length = 0.25
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -945,7 +945,7 @@ tracks/0/path = NodePath("ColorRect:material:shader_parameter/blur_amount")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.733333),
+"times": PackedFloat32Array(0, 0.2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [2.483, -2.0]
@@ -957,7 +957,7 @@ tracks/1/path = NodePath("ColorRect:material:shader_parameter/mix_amount")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.733333),
+"times": PackedFloat32Array(0, 0.2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.312, 0.0]
@@ -969,7 +969,7 @@ tracks/2/path = NodePath("Control:modulate")
 tracks/2/interp = 2
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.733333),
+"times": PackedFloat32Array(0, 0.2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
@@ -981,7 +981,7 @@ tracks/3/path = NodePath(".:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.741667, 0.75),
+"times": PackedFloat32Array(0, 0.2, 0.233333),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [true, true, false]
@@ -1256,7 +1256,6 @@ zoom = Vector2(0.6, 0.6)
 script = ExtResource("4_ll7s5")
 
 [node name="SkinSelect" type="Control" parent="."]
-visible = false
 z_index = 8
 anchors_preset = 0
 offset_right = 40.0
@@ -1807,6 +1806,7 @@ offset_bottom = 180.0
 scale = Vector2(6, 6)
 
 [node name="Label" type="Label" parent="StatisticGUI/Buttons/Lables"]
+layout_mode = 0
 offset_left = 18.0
 offset_top = 25.0
 offset_right = 117.0
@@ -1815,6 +1815,7 @@ text = "Время в игре"
 label_settings = SubResource("LabelSettings_y4wpr")
 
 [node name="Label2" type="Label" parent="StatisticGUI/Buttons/Lables"]
+layout_mode = 0
 offset_left = 18.0
 offset_top = 38.3333
 offset_right = 117.0
@@ -1823,6 +1824,7 @@ text = "Рекорд"
 label_settings = SubResource("LabelSettings_y4wpr")
 
 [node name="Label3" type="Label" parent="StatisticGUI/Buttons/Lables"]
+layout_mode = 0
 offset_left = 18.0
 offset_top = 50.6666
 offset_right = 117.0
@@ -1831,6 +1833,7 @@ text = "Кол-во забегов"
 label_settings = SubResource("LabelSettings_y4wpr")
 
 [node name="Label4" type="Label" parent="StatisticGUI/Buttons/Lables"]
+layout_mode = 0
 offset_left = 18.0
 offset_top = 63.9999
 offset_right = 117.0
@@ -1839,6 +1842,7 @@ text = "Кол-во прыжков"
 label_settings = SubResource("LabelSettings_y4wpr")
 
 [node name="Label5" type="Label" parent="StatisticGUI/Buttons/Lables"]
+layout_mode = 0
 offset_left = 18.0
 offset_top = 76.6666
 offset_right = 117.0
@@ -1847,6 +1851,7 @@ text = "Всего монет собрано"
 label_settings = SubResource("LabelSettings_y4wpr")
 
 [node name="Label6" type="Label" parent="StatisticGUI/Buttons/Lables"]
+layout_mode = 0
 offset_left = 18.0
 offset_top = 89.6666
 offset_right = 117.0
@@ -2018,6 +2023,7 @@ texture_normal = SubResource("AtlasTexture_3pcyq")
 texture_pressed = SubResource("AtlasTexture_jx1ql")
 
 [node name="Label" type="Label" parent="StatisticGUI/Buttons/apply_reset/Control/back_btn"]
+layout_mode = 0
 offset_top = 4.0
 offset_right = 71.0
 offset_bottom = 15.0
@@ -2040,6 +2046,7 @@ texture_normal = SubResource("AtlasTexture_3pcyq")
 texture_pressed = SubResource("AtlasTexture_j4hft")
 
 [node name="Label" type="Label" parent="StatisticGUI/Buttons/apply_reset/Control/reset_btn"]
+layout_mode = 0
 offset_top = 4.0
 offset_right = 71.0
 offset_bottom = 15.0
@@ -2048,6 +2055,7 @@ label_settings = SubResource("LabelSettings_y4wpr")
 horizontal_alignment = 1
 
 [node name="Label" type="Label" parent="StatisticGUI/Buttons/apply_reset/Control"]
+layout_mode = 0
 offset_left = -258.0
 offset_top = -34.0
 offset_right = 300.0

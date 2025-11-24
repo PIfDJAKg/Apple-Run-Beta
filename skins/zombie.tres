@@ -160,5 +160,6 @@ index = 4
 preorety = false
 logo_texture = SubResource("AtlasTexture_qk43c")
 text_texture = SubResource("AtlasTexture_6aaup")
+skin_name = "Зомби-Яблоко"
 rare = 1
 metadata/_custom_type_script = "uid://mq03lhpffx0m"

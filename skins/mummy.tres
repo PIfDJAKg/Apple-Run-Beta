@@ -160,5 +160,6 @@ index = 14
 preorety = false
 logo_texture = SubResource("AtlasTexture_kwbfi")
 text_texture = SubResource("AtlasTexture_y4sld")
+skin_name = "Мумия"
 rare = 2
 metadata/_custom_type_script = "uid://mq03lhpffx0m"

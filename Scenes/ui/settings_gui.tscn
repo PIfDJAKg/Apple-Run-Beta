@@ -203,6 +203,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="Label" type="Label" parent="Buttons/Lables"]
+layout_mode = 0
 offset_left = 384.0
 offset_top = 168.0
 offset_right = 564.0
@@ -211,6 +212,7 @@ text = "Звуки"
 label_settings = SubResource("LabelSettings_vm3r4")
 
 [node name="Label2" type="Label" parent="Buttons/Lables"]
+layout_mode = 0
 offset_left = 384.0
 offset_top = 246.0
 offset_right = 564.0
@@ -219,6 +221,7 @@ text = "Музыка"
 label_settings = SubResource("LabelSettings_vm3r4")
 
 [node name="Label3" type="Label" parent="Buttons/Lables"]
+layout_mode = 0
 offset_left = 384.0
 offset_top = 324.0
 offset_right = 564.0
@@ -227,6 +230,7 @@ text = "Детали"
 label_settings = SubResource("LabelSettings_vm3r4")
 
 [node name="Label4" type="Label" parent="Buttons/Lables"]
+layout_mode = 0
 offset_left = 384.0
 offset_top = 402.0
 offset_right = 564.0
@@ -235,6 +239,7 @@ text = "Хитбоксы"
 label_settings = SubResource("LabelSettings_vm3r4")
 
 [node name="Label5" type="Label" parent="Buttons/Lables"]
+layout_mode = 0
 offset_left = 384.0
 offset_top = 480.0
 offset_right = 564.0
@@ -243,6 +248,7 @@ text = "V-Sync"
 label_settings = SubResource("LabelSettings_vm3r4")
 
 [node name="Label6" type="Label" parent="Buttons/Lables"]
+layout_mode = 0
 offset_left = 384.0
 offset_top = 558.0
 offset_right = 564.0
@@ -251,6 +257,7 @@ text = "Показывать FPS"
 label_settings = SubResource("LabelSettings_vm3r4")
 
 [node name="Label7" type="Label" parent="Buttons/Lables"]
+layout_mode = 0
 offset_left = 384.0
 offset_top = 636.0
 offset_right = 564.0
@@ -269,6 +276,7 @@ texture_normal = SubResource("AtlasTexture_8hpog")
 texture_pressed = SubResource("AtlasTexture_fwaxx")
 
 [node name="Label" type="Label" parent="Buttons/Back"]
+layout_mode = 0
 offset_top = 4.0
 offset_right = 71.0
 offset_bottom = 15.0
@@ -287,6 +295,7 @@ texture_normal = SubResource("AtlasTexture_qge2p")
 texture_pressed = SubResource("AtlasTexture_f8xjt")
 
 [node name="Label" type="Label" parent="Buttons/Reset"]
+layout_mode = 0
 offset_top = 4.0
 offset_right = 71.0
 offset_bottom = 15.0
@@ -306,6 +315,7 @@ texture_pressed = SubResource("AtlasTexture_5rqcs")
 texture_disabled = SubResource("AtlasTexture_5rqcs")
 
 [node name="Label" type="Label" parent="Buttons/Select"]
+layout_mode = 0
 offset_top = 4.0
 offset_right = 71.0
 offset_bottom = 15.0

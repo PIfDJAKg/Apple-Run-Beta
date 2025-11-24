@@ -160,5 +160,6 @@ index = 9
 preorety = true
 logo_texture = SubResource("AtlasTexture_ximv3")
 text_texture = SubResource("AtlasTexture_32743")
+skin_name = "Робот"
 rare = 1
 metadata/_custom_type_script = "uid://mq03lhpffx0m"

@@ -160,5 +160,6 @@ index = 3
 preorety = false
 logo_texture = SubResource("AtlasTexture_bo18b")
 text_texture = SubResource("AtlasTexture_bjpkn")
+skin_name = "Кристалл"
 rare = 1
 metadata/_custom_type_script = "uid://mq03lhpffx0m"
