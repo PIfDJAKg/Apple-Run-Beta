@@ -2,7 +2,7 @@ extends Control
 
 const json_save_path: String = 'user://ssave.json'
 const skins_directory: String = 'res://skins/'
-var directory = DirAccess.open(skins_directory)
+var directory = ResourceLoader.list_directory(skins_directory)
 var used_skin_textures: Array = []
 var json_data: Dictionary = {
 	"date":"",
@@ -20,7 +20,7 @@ var json_data: Dictionary = {
 func _on_back_pressed() -> void:
 	$"../MenuGUI".visible = true
 	$AnimationPlayer.play("close")
-	directory = DirAccess.open(skins_directory)
+	directory = ResourceLoader.list_directory(skins_directory)
 	$"../music anim".play_backwards("new_animation")
 
 func _ready() -> void:
@@ -85,9 +85,13 @@ func load_custom_skin(skin, file_index, skin_path):
 	
 	print("TRY LOAD: " + skin_path)
 	var skin_file = load(skin_path)
+	if skin_file == null:
+		skin_file = load(skin_path + ".remap")
 	
 	if skin_file.purchased:
 		skin_file = load("res://null_skin.tres")
+		if skin_file == null:
+			skin_file = load("res://null_skin.tres.remap")
 		price_sprite.visible = false
 		price_lable.visible = false
 		sell_sprite.visible = false
@@ -175,16 +179,22 @@ func load_skin(skin: Sprite2D, file_index) -> void:
 	var sell_sprite = $mainGUI/prices.get_child(file_index).get_child(2)
 	
 	randomize()
-	var skins_count = directory.get_files().size() - 1
+	var skins_count = directory.size() - 1
 	var rand_index: int = randi_range(0, skins_count)
-	var files = directory.get_files()
-	var skin_file: skinfile = load(skins_directory + files[rand_index])
+	print("debug" + str(skins_count))
+	var files = directory
+	var skin_file: skinfile = load(skins_directory + files[rand_index].replace('.remap', ""))
+	if skin_file == null:
+		skin_file = load(skins_directory + files[rand_index] + ".remap")
 	var trys: int = 0
 	var skin_name = files[rand_index].replace(".tres", "")
+	skin_name = skin_name.replace('.remap', "")
 	
 	while skin_file.purchased or skin_file.idle_texture in used_skin_textures:
 		if trys == 50 or skins_count == -1:
 			skin_file = load("res://null_skin.tres")
+			if skin_file == null:
+				skin_file = load("res://null_skin.tres.remap")
 			price_sprite.visible = false
 			price_lable.visible = false
 			sell_sprite.visible = false
@@ -193,7 +203,9 @@ func load_skin(skin: Sprite2D, file_index) -> void:
 			break
 		else:
 			rand_index = randi_range(0, skins_count)
-			skin_file = load(skins_directory + files[rand_index])
+			skin_file = load(skins_directory + files[rand_index].replace('.remap', ""))
+			if skin_file == null:
+				skin_file = load(skins_directory + files[rand_index] + ".remap")
 			skin_name = files[rand_index].replace(".tres", "")
 			trys += 1
 	
@@ -236,6 +248,8 @@ func buy_skin(index:int):
 		var money = MoneyManager.money_count
 		if money >= price:
 			var skin: skinfile = load("res://skins/" + skin_name + ".tres")
+			if skin == null:
+				skin = load("res://skins/" + skin_name + ".tres.remap")
 			if skin and skin.purchased == false:
 				skin.purchased = true
 				ResourceSaver.save(skin, "res://skins/" + skin_name + ".tres")
@@ -247,6 +261,8 @@ func buy_skin(index:int):
 				price_sprite.visible = false
 				sell_sprite.visible = false
 				var null_skin: skinfile = load("res://null_skin.tres")
+				if null_skin == null:
+					null_skin = load("res://null_skin.tres.remap")
 				print(null_skin.idle_texture)
 				skin_sprite.texture = null_skin.idle_texture
 				$"../SkinSelect"._reload()

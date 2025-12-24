@@ -1,4 +1,4 @@
-[gd_scene load_steps=190 format=3 uid="uid://sxhax6lahymf"]
+[gd_scene load_steps=191 format=3 uid="uid://sxhax6lahymf"]
 
 [ext_resource type="Script" uid="uid://cwadfx8t5ucl8" path="res://Scripts/bg_parralax.gd" id="1_cdfg5"]
 [ext_resource type="Texture2D" uid="uid://bx0d0ldy3h06d" path="res://assets/textures/Clouds.png" id="1_e23ap"]
@@ -40,6 +40,7 @@
 [ext_resource type="Texture2D" uid="uid://cw3p41ft7y23t" path="res://assets/textures/UI/menu_black6.png" id="36_7siv8"]
 [ext_resource type="Texture2D" uid="uid://cxxdkq5kjxh5d" path="res://assets/textures/UI/Shop.png" id="39_eco2t"]
 [ext_resource type="Script" uid="uid://dpgvviulv0sxu" path="res://Scripts/shop_gui.gd" id="39_r4168"]
+[ext_resource type="Script" uid="uid://cem04faxha25s" path="res://Scenes/ui/load_all_skins.gd" id="40_kal3i"]
 [ext_resource type="PackedScene" uid="uid://csv4lf6l12uf5" path="res://Scenes/other/coin.tscn" id="41_wktv4"]
 [ext_resource type="Script" uid="uid://s54giid48fyy" path="res://Scripts/buy_buttons.gd" id="42_0wnjb"]
 [ext_resource type="Texture2D" uid="uid://cqj7xr46jr3bo" path="res://assets/textures/UI/price.png" id="42_m36rs"]
@@ -2223,6 +2224,7 @@ anchors_preset = 0
 offset_top = -1200.0
 offset_right = 40.0
 offset_bottom = -1160.0
+script = ExtResource("40_kal3i")
 
 [node name="Shop" type="Sprite2D" parent="ShopGUI/mainGUI"]
 position = Vector2(960, 511)
