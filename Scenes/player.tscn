@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://cxy2c7ncu4sh8"]
 
 [ext_resource type="Script" uid="uid://c1wemfqle8dmh" path="res://Scripts/player.gd" id="1_cvnsp"]
-[ext_resource type="SpriteFrames" uid="uid://dg5qsr6orimw1" path="res://skins/green.tres" id="1_v0iea"]
+[ext_resource type="SpriteFrames" uid="uid://bdxed21ra7vpu" path="res://skins/green.tres" id="1_v0iea"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cvnsp"]
 radius = 51.0

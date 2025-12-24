@@ -71,11 +71,11 @@ func _on_area_collision_body_entered(body: Node2D) -> void:
 		dead = true
 		$Sprite.play("damage")
 		_save_statistic(jumps)
+		MoneyManager.save_file()
 		$"../../Music/AnimationPlayer".play("music_off")
 		await get_tree().create_timer(2).timeout
 		$"../../UI/Dead_menu"._open()
-		
-		
+
 
 func _save_statistic(value) -> void:
 	Stats_Profiler._increase_key_value("jump_count", value)

@@ -15,7 +15,7 @@ func _update_counter_position() -> void:
 		var screen_size := DisplayServer.window_get_size()
 		var visible_weight = screen_size.x / camera.zoom.y
 
-		$Control.global_position.x = (0 - (visible_weight - 1920) / 2) + 24
+		$Control.global_position.x = (0 - (visible_weight - 1920) / 2) + 42
 
 func add_money_to_count(count: int) -> void:
 	money += count

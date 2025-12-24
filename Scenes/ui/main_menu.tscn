@@ -1,4 +1,4 @@
-[gd_scene load_steps=178 format=3 uid="uid://sxhax6lahymf"]
+[gd_scene load_steps=190 format=3 uid="uid://sxhax6lahymf"]
 
 [ext_resource type="Script" uid="uid://cwadfx8t5ucl8" path="res://Scripts/bg_parralax.gd" id="1_cdfg5"]
 [ext_resource type="Texture2D" uid="uid://bx0d0ldy3h06d" path="res://assets/textures/Clouds.png" id="1_e23ap"]
@@ -40,7 +40,11 @@
 [ext_resource type="Texture2D" uid="uid://cw3p41ft7y23t" path="res://assets/textures/UI/menu_black6.png" id="36_7siv8"]
 [ext_resource type="Texture2D" uid="uid://cxxdkq5kjxh5d" path="res://assets/textures/UI/Shop.png" id="39_eco2t"]
 [ext_resource type="Script" uid="uid://dpgvviulv0sxu" path="res://Scripts/shop_gui.gd" id="39_r4168"]
+[ext_resource type="PackedScene" uid="uid://csv4lf6l12uf5" path="res://Scenes/other/coin.tscn" id="41_wktv4"]
+[ext_resource type="Script" uid="uid://s54giid48fyy" path="res://Scripts/buy_buttons.gd" id="42_0wnjb"]
+[ext_resource type="Texture2D" uid="uid://cqj7xr46jr3bo" path="res://assets/textures/UI/price.png" id="42_m36rs"]
 [ext_resource type="FontFile" uid="uid://dkm447ll7ldtg" path="res://assets/textures/UI/AppleRunFont.png" id="42_wktv4"]
+[ext_resource type="AudioStream" uid="uid://b1damuvy0jqws" path="res://assets/music/1272767_Apple-Run---Shop-OST.mp3" id="43_y4wpr"]
 
 [sub_resource type="Gradient" id="Gradient_4nnnn"]
 colors = PackedColorArray(0.368627, 0.619608, 1, 1, 0.988235, 0.882353, 0.964706, 1)
@@ -610,13 +614,9 @@ region = Rect2(3, 191, 18, 18)
 atlas = ExtResource("33_s5man")
 region = Rect2(0, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_upwcy"]
-atlas = ExtResource("5_0js1b")
-region = Rect2(98, 209, 62, 10)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_pv5pj"]
-atlas = ExtResource("5_0js1b")
-region = Rect2(90, 9, 70, 10)
+[sub_resource type="LabelSettings" id="LabelSettings_0wnjb"]
+font = ExtResource("42_wktv4")
+font_size = 72
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1mhg5"]
 atlas = ExtResource("4_1u1h3")
@@ -732,7 +732,7 @@ region = Rect2(0, 100, 72, 20)
 
 [sub_resource type="LabelSettings" id="LabelSettings_r4168"]
 font = ExtResource("42_wktv4")
-font_size = 42
+font_size = 12
 
 [sub_resource type="LabelSettings" id="LabelSettings_eco2t"]
 font = ExtResource("42_wktv4")
@@ -806,7 +806,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, 0)]
+"values": [Vector2(0, -16.06)]
 }
 
 [sub_resource type="Animation" id="Animation_01r1w"]
@@ -845,7 +845,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(-688, 0)]
+"values": [Vector2(0, -16.06), Vector2(-542.11, -16.06)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_3no6k"]
@@ -1029,19 +1029,43 @@ _data = {
 &"hide": SubResource("Animation_3no6k")
 }
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_wktv4"]
+atlas = ExtResource("4_1u1h3")
+region = Rect2(116, 164, 72, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4wpr"]
+atlas = ExtResource("4_1u1h3")
+region = Rect2(116, 184, 72, 20)
+
+[sub_resource type="LabelSettings" id="LabelSettings_kal3i"]
+font = ExtResource("42_wktv4")
+font_size = 12
+
+[sub_resource type="LabelSettings" id="LabelSettings_fmbtt"]
+font = ExtResource("42_wktv4")
+font_size = 72
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m36rs"]
+atlas = ExtResource("42_m36rs")
+region = Rect2(0, 0, 41, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0wnjb"]
+atlas = ExtResource("42_m36rs")
+region = Rect2(41, 0, 34, 21)
+
 [sub_resource type="Animation" id="Animation_r4168"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("mainGUI/Shop:position")
+tracks/0/path = NodePath("mainGUI:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(976, -800)]
+"values": [Vector2(0, -1200)]
 }
 
 [sub_resource type="Animation" id="Animation_eco2t"]
@@ -1049,20 +1073,128 @@ resource_name = "close"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("mainGUI/Shop:position")
+tracks/0/path = NodePath("mainGUI:position")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.433333, 1),
+"times": PackedFloat32Array(0, 0.4, 1),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(976, 511), Vector2(976, 583.938), Vector2(976, -837)]
+"values": [Vector2(0, 0), Vector2(0, 32.695), Vector2(0, -1200)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_wktv4"]
 _data = {
 &"RESET": SubResource("Animation_r4168"),
 &"close": SubResource("Animation_eco2t")
+}
+
+[sub_resource type="Animation" id="Animation_0wnjb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ShopOST:volume_db")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-6.7]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MainMenuOST:volume_db")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-6.7]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ShopOST:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MainMenuOST:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_m36rs"]
+resource_name = "new_animation"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ShopOST:volume_db")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-80.0, -6.7]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MainMenuOST:volume_db")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-6.7, -80.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ShopOST:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MainMenuOST:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kal3i"]
+_data = {
+&"RESET": SubResource("Animation_0wnjb"),
+&"new_animation": SubResource("Animation_m36rs")
 }
 
 [node name="MainMenu" type="Control"]
@@ -1359,19 +1491,23 @@ offset_right = 16.8333
 offset_bottom = 16.8333
 texture = SubResource("AtlasTexture_gqwif")
 
-[node name="rare" type="TextureRect" parent="SkinSelect/buttons/discription"]
+[node name="Name_Label" type="Label" parent="SkinSelect/buttons/discription"]
 layout_mode = 0
-offset_left = 24.0001
-offset_top = 222.18
-offset_right = 86.0001
-offset_bottom = 232.18
-scale = Vector2(6, 6)
-texture = SubResource("AtlasTexture_upwcy")
+offset_left = 24.0
+offset_top = 156.18
+offset_right = 444.0
+offset_bottom = 222.18
+text = "Зелёное Яблоко"
+label_settings = SubResource("LabelSettings_0wnjb")
 
-[node name="name" type="Sprite2D" parent="SkinSelect/buttons/discription"]
-position = Vector2(234, 186.18)
-scale = Vector2(6, 6)
-texture = SubResource("AtlasTexture_pv5pj")
+[node name="Rare_Label" type="Label" parent="SkinSelect/buttons/discription"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 222.18
+offset_right = 444.0
+offset_bottom = 288.18
+text = "Обычный скин"
+label_settings = SubResource("LabelSettings_0wnjb")
 
 [node name="Sprite2D2" type="Sprite2D" parent="SkinSelect/buttons"]
 position = Vector2(1082, 513.205)
@@ -1632,8 +1768,9 @@ script = ExtResource("30_jisd2")
 
 [node name="news" type="Control" parent="MenuGUI/Buttons/links"]
 anchors_preset = 0
+offset_top = -16.06
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 23.94
 script = ExtResource("31_jx1ql")
 
 [node name="MenuBlack7" type="Sprite2D" parent="MenuGUI/Buttons/links/news"]
@@ -1651,6 +1788,7 @@ offset_left = 30.0
 offset_top = -985.0
 offset_right = 450.0
 offset_bottom = -747.0
+expand_mode = 1
 
 [node name="link_btn" type="TextureButton" parent="MenuGUI/Buttons/links/news"]
 visible = false
@@ -1665,13 +1803,12 @@ texture_pressed = SubResource("AtlasTexture_i1loi")
 
 [node name="Label" type="Label" parent="MenuGUI/Buttons/links/news/link_btn"]
 layout_mode = 0
-offset_top = 4.0
-offset_right = 267.0
-offset_bottom = 42.5
-scale = Vector2(0.27, 0.27)
+offset_right = 72.0
+offset_bottom = 20.0
 text = "Посмотреть"
 label_settings = SubResource("LabelSettings_r4168")
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Label" type="Label" parent="MenuGUI/Buttons/links/news"]
 layout_mode = 0
@@ -2075,7 +2212,6 @@ libraries = {
 }
 
 [node name="ShopGUI" type="Control" parent="."]
-visible = false
 z_index = 8
 anchors_preset = 0
 offset_right = 40.0
@@ -2084,24 +2220,410 @@ script = ExtResource("39_r4168")
 
 [node name="mainGUI" type="Control" parent="ShopGUI"]
 anchors_preset = 0
+offset_top = -1200.0
+offset_right = 40.0
+offset_bottom = -1160.0
+
+[node name="Shop" type="Sprite2D" parent="ShopGUI/mainGUI"]
+position = Vector2(960, 511)
+scale = Vector2(6, 6)
+texture = ExtResource("39_eco2t")
+
+[node name="back" type="TextureButton" parent="ShopGUI/mainGUI"]
+layout_mode = 0
+offset_left = 744.0
+offset_top = 925.0
+offset_right = 816.0
+offset_bottom = 945.0
+scale = Vector2(6, 6)
+texture_normal = SubResource("AtlasTexture_wktv4")
+texture_pressed = SubResource("AtlasTexture_y4wpr")
+
+[node name="Label" type="Label" parent="ShopGUI/mainGUI/back"]
+layout_mode = 0
+offset_top = -1.83333
+offset_right = 72.0
+offset_bottom = 21.1667
+text = "Назад"
+label_settings = SubResource("LabelSettings_kal3i")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MoneyCountBar" type="Label" parent="ShopGUI/mainGUI"]
+layout_mode = 0
+offset_left = 366.0
+offset_top = 193.0
+offset_right = 576.0
+offset_bottom = 265.0
+text = "0000000"
+label_settings = SubResource("LabelSettings_fmbtt")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Coin" parent="ShopGUI/mainGUI" instance=ExtResource("41_wktv4")]
+position = Vector2(330, 283)
+
+[node name="skins" type="Control" parent="ShopGUI/mainGUI"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("42_0wnjb")
+
+[node name="1" type="Control" parent="ShopGUI/mainGUI/skins"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(6, 6)
+
+[node name="Sprite2D" type="Sprite2D" parent="ShopGUI/mainGUI/skins/1"]
+position = Vector2(71, 78.1667)
+
+[node name="1" type="TextureButton" parent="ShopGUI/mainGUI/skins/1"]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 60.0
+offset_right = 120.0
+offset_bottom = 95.0
+
+[node name="2" type="Control" parent="ShopGUI/mainGUI/skins"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(6, 6)
+
+[node name="Sprite2D" type="Sprite2D" parent="ShopGUI/mainGUI/skins/2"]
+position = Vector2(141, 78.1667)
+
+[node name="2" type="TextureButton" parent="ShopGUI/mainGUI/skins/2"]
+layout_mode = 0
+offset_left = 127.833
+offset_top = 60.0
+offset_right = 189.833
+offset_bottom = 95.0
+
+[node name="3" type="Control" parent="ShopGUI/mainGUI/skins"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(6, 6)
+
+[node name="Sprite2D" type="Sprite2D" parent="ShopGUI/mainGUI/skins/3"]
+position = Vector2(211, 78.1667)
+
+[node name="3" type="TextureButton" parent="ShopGUI/mainGUI/skins/3"]
+layout_mode = 0
+offset_left = 198.0
+offset_top = 60.0
+offset_right = 260.0
+offset_bottom = 95.0
+
+[node name="4" type="Control" parent="ShopGUI/mainGUI/skins"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(6, 6)
+
+[node name="Sprite2D" type="Sprite2D" parent="ShopGUI/mainGUI/skins/4"]
+position = Vector2(71, 116.167)
+
+[node name="4" type="TextureButton" parent="ShopGUI/mainGUI/skins/4"]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 98.5
+offset_right = 120.0
+offset_bottom = 133.5
+
+[node name="5" type="Control" parent="ShopGUI/mainGUI/skins"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(6, 6)
+
+[node name="Sprite2D" type="Sprite2D" parent="ShopGUI/mainGUI/skins/5"]
+position = Vector2(141, 116.167)
+
+[node name="5" type="TextureButton" parent="ShopGUI/mainGUI/skins/5"]
+layout_mode = 0
+offset_left = 127.833
+offset_top = 98.5
+offset_right = 189.833
+offset_bottom = 133.5
+
+[node name="6" type="Control" parent="ShopGUI/mainGUI/skins"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(6, 6)
+
+[node name="Sprite2D" type="Sprite2D" parent="ShopGUI/mainGUI/skins/6"]
+position = Vector2(211, 116.167)
+
+[node name="6" type="TextureButton" parent="ShopGUI/mainGUI/skins/6"]
+layout_mode = 0
+offset_left = 198.0
+offset_top = 98.5
+offset_right = 260.0
+offset_bottom = 133.5
+
+[node name="prices" type="Control" parent="ShopGUI/mainGUI"]
+anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Shop" type="Sprite2D" parent="ShopGUI/mainGUI"]
-position = Vector2(976, -800)
+[node name="1" type="Control" parent="ShopGUI/mainGUI/prices"]
+anchors_preset = 0
+offset_left = 625.0
+offset_top = 468.0
+offset_right = 665.0
+offset_bottom = 508.0
+
+[node name="price" type="Sprite2D" parent="ShopGUI/mainGUI/prices/1"]
+position = Vector2(2, 34)
 scale = Vector2(6, 6)
-texture = ExtResource("39_eco2t")
+texture = SubResource("AtlasTexture_m36rs")
+
+[node name="Label3" type="Label" parent="ShopGUI/mainGUI/prices/1"]
+layout_mode = 0
+offset_left = -109.0
+offset_top = 7.0
+offset_right = -75.0
+offset_bottom = 18.0
+scale = Vector2(6, 6)
+text = "99999"
+label_settings = SubResource("LabelSettings_y4wpr")
+horizontal_alignment = 1
+
+[node name="price2" type="Sprite2D" parent="ShopGUI/mainGUI/prices/1"]
+position = Vector2(-1, 4)
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_0wnjb")
+
+[node name="Label2" type="Label" parent="ShopGUI/mainGUI/prices/1"]
+layout_mode = 0
+offset_left = -103.0
+offset_top = -59.0
+offset_right = -69.0
+offset_bottom = -47.0
+scale = Vector2(6, 6)
+text = "99999"
+label_settings = SubResource("LabelSettings_y4wpr")
+horizontal_alignment = 1
+
+[node name="2" type="Control" parent="ShopGUI/mainGUI/prices"]
+anchors_preset = 0
+offset_left = 1045.0
+offset_top = 468.0
+offset_right = 1085.0
+offset_bottom = 508.0
+
+[node name="price" type="Sprite2D" parent="ShopGUI/mainGUI/prices/2"]
+position = Vector2(2, 34)
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_m36rs")
+
+[node name="Label3" type="Label" parent="ShopGUI/mainGUI/prices/2"]
+layout_mode = 0
+offset_left = -109.0
+offset_top = 7.0
+offset_right = -75.0
+offset_bottom = 18.0
+scale = Vector2(6, 6)
+text = "99999"
+label_settings = SubResource("LabelSettings_y4wpr")
+horizontal_alignment = 1
+
+[node name="price2" type="Sprite2D" parent="ShopGUI/mainGUI/prices/2"]
+position = Vector2(-1, 4)
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_0wnjb")
+
+[node name="Label2" type="Label" parent="ShopGUI/mainGUI/prices/2"]
+layout_mode = 0
+offset_left = -103.0
+offset_top = -59.0
+offset_right = -69.0
+offset_bottom = -47.0
+scale = Vector2(6, 6)
+text = "99999"
+label_settings = SubResource("LabelSettings_y4wpr")
+horizontal_alignment = 1
+
+[node name="3" type="Control" parent="ShopGUI/mainGUI/prices"]
+anchors_preset = 0
+offset_left = 1465.0
+offset_top = 468.0
+offset_right = 1505.0
+offset_bottom = 508.0
+
+[node name="price" type="Sprite2D" parent="ShopGUI/mainGUI/prices/3"]
+position = Vector2(2, 34)
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_m36rs")
+
+[node name="Label3" type="Label" parent="ShopGUI/mainGUI/prices/3"]
+layout_mode = 0
+offset_left = -109.0
+offset_top = 7.0
+offset_right = -75.0
+offset_bottom = 18.0
+scale = Vector2(6, 6)
+text = "99999"
+label_settings = SubResource("LabelSettings_y4wpr")
+horizontal_alignment = 1
+
+[node name="price2" type="Sprite2D" parent="ShopGUI/mainGUI/prices/3"]
+position = Vector2(-1, 4)
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_0wnjb")
+
+[node name="Label2" type="Label" parent="ShopGUI/mainGUI/prices/3"]
+layout_mode = 0
+offset_left = -103.0
+offset_top = -59.0
+offset_right = -69.0
+offset_bottom = -47.0
+scale = Vector2(6, 6)
+text = "99999"
+label_settings = SubResource("LabelSettings_y4wpr")
+horizontal_alignment = 1
+
+[node name="4" type="Control" parent="ShopGUI/mainGUI/prices"]
+anchors_preset = 0
+offset_left = 625.0
+offset_top = 696.0
+offset_right = 665.0
+offset_bottom = 736.0
+
+[node name="price" type="Sprite2D" parent="ShopGUI/mainGUI/prices/4"]
+position = Vector2(2, 34)
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_m36rs")
+
+[node name="Label3" type="Label" parent="ShopGUI/mainGUI/prices/4"]
+layout_mode = 0
+offset_left = -109.0
+offset_top = 7.0
+offset_right = -75.0
+offset_bottom = 18.0
+scale = Vector2(6, 6)
+text = "99999"
+label_settings = SubResource("LabelSettings_y4wpr")
+horizontal_alignment = 1
+
+[node name="price2" type="Sprite2D" parent="ShopGUI/mainGUI/prices/4"]
+position = Vector2(-1, 4)
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_0wnjb")
+
+[node name="Label2" type="Label" parent="ShopGUI/mainGUI/prices/4"]
+layout_mode = 0
+offset_left = -103.0
+offset_top = -59.0
+offset_right = -69.0
+offset_bottom = -47.0
+scale = Vector2(6, 6)
+text = "99999"
+label_settings = SubResource("LabelSettings_y4wpr")
+horizontal_alignment = 1
+
+[node name="5" type="Control" parent="ShopGUI/mainGUI/prices"]
+anchors_preset = 0
+offset_left = 1045.0
+offset_top = 696.0
+offset_right = 1085.0
+offset_bottom = 736.0
+
+[node name="price" type="Sprite2D" parent="ShopGUI/mainGUI/prices/5"]
+position = Vector2(2, 34)
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_m36rs")
+
+[node name="Label3" type="Label" parent="ShopGUI/mainGUI/prices/5"]
+layout_mode = 0
+offset_left = -109.0
+offset_top = 7.0
+offset_right = -75.0
+offset_bottom = 18.0
+scale = Vector2(6, 6)
+text = "99999"
+label_settings = SubResource("LabelSettings_y4wpr")
+horizontal_alignment = 1
+
+[node name="price2" type="Sprite2D" parent="ShopGUI/mainGUI/prices/5"]
+position = Vector2(-1, 4)
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_0wnjb")
+
+[node name="Label2" type="Label" parent="ShopGUI/mainGUI/prices/5"]
+layout_mode = 0
+offset_left = -103.0
+offset_top = -59.0
+offset_right = -69.0
+offset_bottom = -47.0
+scale = Vector2(6, 6)
+text = "99999"
+label_settings = SubResource("LabelSettings_y4wpr")
+horizontal_alignment = 1
+
+[node name="6" type="Control" parent="ShopGUI/mainGUI/prices"]
+anchors_preset = 0
+offset_left = 1465.0
+offset_top = 696.0
+offset_right = 1505.0
+offset_bottom = 736.0
+
+[node name="price" type="Sprite2D" parent="ShopGUI/mainGUI/prices/6"]
+position = Vector2(2, 34)
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_m36rs")
+
+[node name="Label3" type="Label" parent="ShopGUI/mainGUI/prices/6"]
+layout_mode = 0
+offset_left = -109.0
+offset_top = 7.0
+offset_right = -75.0
+offset_bottom = 18.0
+scale = Vector2(6, 6)
+text = "99999"
+label_settings = SubResource("LabelSettings_y4wpr")
+horizontal_alignment = 1
+
+[node name="price2" type="Sprite2D" parent="ShopGUI/mainGUI/prices/6"]
+position = Vector2(-1, 4)
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_0wnjb")
+
+[node name="Label2" type="Label" parent="ShopGUI/mainGUI/prices/6"]
+layout_mode = 0
+offset_left = -103.0
+offset_top = -59.0
+offset_right = -69.0
+offset_bottom = -47.0
+scale = Vector2(6, 6)
+text = "99999"
+label_settings = SubResource("LabelSettings_y4wpr")
+horizontal_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="ShopGUI"]
 libraries = {
 &"": SubResource("AnimationLibrary_wktv4")
 }
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="MainMenuOST" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("10_wvo6i")
 volume_db = -6.7
 autoplay = true
 bus = &"Music"
+
+[node name="ShopOST" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("43_y4wpr")
+volume_db = -6.7
+bus = &"Music"
+
+[node name="music anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_kal3i")
+}
 
 [connection signal="scroll_started" from="SkinSelect/buttons/Zone/ScrollContainer" to="SkinSelect/buttons/Zone" method="_on_scroll_container_scroll_started"]
 [connection signal="value_changed" from="SkinSelect/buttons/HSlider" to="SkinSelect/buttons/Zone" method="_on_h_slider_value_changed"]
@@ -2124,3 +2646,10 @@ bus = &"Music"
 [connection signal="pressed" from="StatisticGUI/Buttons/reset_btn" to="StatisticGUI" method="_on_reset_btn_pressed"]
 [connection signal="pressed" from="StatisticGUI/Buttons/apply_reset/Control/back_btn" to="StatisticGUI" method="_on_back_btn_window_pressed"]
 [connection signal="pressed" from="StatisticGUI/Buttons/apply_reset/Control/reset_btn" to="StatisticGUI" method="_on_reset_btn_window_pressed"]
+[connection signal="pressed" from="ShopGUI/mainGUI/back" to="ShopGUI" method="_on_back_pressed"]
+[connection signal="pressed" from="ShopGUI/mainGUI/skins/1/1" to="ShopGUI/mainGUI/skins" method="_on_one_pressed"]
+[connection signal="pressed" from="ShopGUI/mainGUI/skins/2/2" to="ShopGUI/mainGUI/skins" method="_on_two_pressed"]
+[connection signal="pressed" from="ShopGUI/mainGUI/skins/3/3" to="ShopGUI/mainGUI/skins" method="_on_three_pressed"]
+[connection signal="pressed" from="ShopGUI/mainGUI/skins/4/4" to="ShopGUI/mainGUI/skins" method="_on_four_pressed"]
+[connection signal="pressed" from="ShopGUI/mainGUI/skins/5/5" to="ShopGUI/mainGUI/skins" method="_on_five_pressed"]
+[connection signal="pressed" from="ShopGUI/mainGUI/skins/6/6" to="ShopGUI/mainGUI/skins" method="_on_six_pressed"]

@@ -51,4 +51,7 @@ func _on_skins_btn_pressed() -> void:
 	$"../../SkinSelect/AnimationPlayer".play("open")
 
 func _on_shop_btn_pressed() -> void:
+	$"../../music anim".play("new_animation")
 	$"../../ShopGUI/AnimationPlayer".play_backwards("close")
+	
+	

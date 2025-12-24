@@ -2,6 +2,7 @@ extends Control
 
 var parameter_values: Dictionary = {}
 var new_values: Dictionary = {}
+var values_chenged: int = 0
 
 func _ready() -> void:
 	update_values()
@@ -24,9 +25,29 @@ func write_new_values_to_dict() -> void:
 		else:
 			new_values.get_or_add(toggle.name, toggle.button_pressed)
 
+func update_sliders():
+	var music = SaveConfigurations._get_value("music")
+	var sound = SaveConfigurations._get_value("sound")
+	while $Buttons/toggles/sound.value != sound or $Buttons/toggles/music.value != music:
+		await get_tree().create_timer(0.01).timeout
+		if $Buttons/toggles/sound.value < sound:
+			$Buttons/toggles/sound.value += 1
+		elif $Buttons/toggles/sound.value > sound:
+			$Buttons/toggles/sound.value -= 1
+			
+		if $Buttons/toggles/music.value < music:
+			$Buttons/toggles/music.value += 1
+		elif $Buttons/toggles/music.value > music:
+			$Buttons/toggles/music.value -= 1
+		
+	if $Buttons/toggles/sound.value > SaveConfigurations._get_value("sound"):
+		$Buttons/toggles/sound.value = SaveConfigurations._get_value("sound")
+	if $Buttons/toggles/music.value > SaveConfigurations._get_value("music"):
+		$Buttons/toggles/music.value = SaveConfigurations._get_value("music")
+	
+	
 func update_values() -> void:
-	$Buttons/toggles/sound.value = SaveConfigurations._get_value("sound")
-	$Buttons/toggles/music.value = SaveConfigurations._get_value("music")
+	update_sliders()
 	$Buttons/toggles/detail.button_pressed = SaveConfigurations._get_value("detail")
 	$Buttons/toggles/hitboxes.button_pressed = SaveConfigurations._get_value("hitboxes")
 	$"Buttons/toggles/v-sync".button_pressed = SaveConfigurations._get_value("v-sync")
@@ -47,6 +68,9 @@ func _on_back_pressed() -> void:
 	var parent_node = $".".get_parent()
 	while parent_node.get_parent() and parent_node.get_parent().name != "root":
 		parent_node = parent_node.get_parent()
+	
+	if values_chenged > 0:
+		reset()
 	
 	if parent_node.name == "MainMenu":
 		$"../MenuGUI/Buttons"._open()
@@ -75,6 +99,9 @@ func _on_select_pressed() -> void:
 	check_on_changes()
 	
 func _on_reset_pressed() -> void:
+	reset()
+
+func reset():
 	SaveConfigurations._reset_config()
 	update_values()
 
@@ -86,8 +113,11 @@ func check_on_changes() -> void:
 			chenged += 1
 	if chenged == 0:
 		$Buttons/Select.disabled = true
+		values_chenged = 0
 	elif chenged > 0:
 		$Buttons/Select.disabled = false
+		values_chenged = chenged
+		
 
 
 func _on_update_timer_timeout() -> void:

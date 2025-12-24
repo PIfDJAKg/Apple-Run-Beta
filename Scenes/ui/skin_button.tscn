@@ -3,11 +3,7 @@
 [ext_resource type="Script" uid="uid://bvoug24jsh0np" path="res://Scripts/skin_button.gd" id="1_n81wv"]
 [ext_resource type="Texture2D" uid="uid://bxm0fidynsgaj" path="res://assets/textures/UI/Buttons.png" id="2_8cv1y"]
 [ext_resource type="Texture2D" uid="uid://01fj3c6p7w5q" path="res://assets/textures/UI/Icons.png" id="3_cfqfb"]
-[ext_resource type="Texture2D" uid="uid://7xdyvdngvr5s" path="res://assets/textures/UI/Texts_rus.png" id="4_8cv1y"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cfqfb"]
-atlas = ExtResource("4_8cv1y")
-region = Rect2(90, 9, 70, 10)
+[ext_resource type="FontFile" uid="uid://dkm447ll7ldtg" path="res://assets/textures/UI/AppleRunFont.png" id="4_8cv1y"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q6wvd"]
 atlas = ExtResource("3_cfqfb")
@@ -20,6 +16,10 @@ region = Rect2(0, 164, 116, 24)
 [sub_resource type="AtlasTexture" id="AtlasTexture_8cv1y"]
 atlas = ExtResource("2_8cv1y")
 region = Rect2(0, 188, 116, 24)
+
+[sub_resource type="LabelSettings" id="LabelSettings_cfqfb"]
+font = ExtResource("4_8cv1y")
+font_size = 12
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j61v7"]
 atlas = ExtResource("2_8cv1y")
@@ -45,10 +45,6 @@ offset_top = 2.0
 offset_right = 115.0
 offset_bottom = 20.0
 
-[node name="Text" type="Sprite2D" parent="Control"]
-position = Vector2(35, 9)
-texture = SubResource("AtlasTexture_cfqfb")
-
 [node name="icon" type="Sprite2D" parent="Control"]
 position = Vector2(-11, 10)
 texture = SubResource("AtlasTexture_q6wvd")
@@ -63,6 +59,15 @@ offset_bottom = 22.0
 texture_normal = SubResource("AtlasTexture_3wmcn")
 texture_pressed = SubResource("AtlasTexture_8cv1y")
 texture_disabled = SubResource("AtlasTexture_8cv1y")
+
+[node name="name" type="Label" parent="Control"]
+layout_mode = 0
+offset_top = -2.0
+offset_right = 40.0
+offset_bottom = 22.0
+text = "Зелёное Яблоко"
+label_settings = SubResource("LabelSettings_cfqfb")
+vertical_alignment = 1
 
 [node name="star_Button" type="TextureButton" parent="."]
 offset_left = -12.0

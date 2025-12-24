@@ -23,6 +23,7 @@ func _reset_all() -> void:
 	for key in statistic.get_section_keys("Statistic"):
 		statistic.set_value("Statistic", key, 0)
 
+# увеличивает рекорд на заданное значение
 func _increase_key_value(key: String, value) -> void:
 	var past_value = _get_value(key)
 	_set_value(key, past_value + value)

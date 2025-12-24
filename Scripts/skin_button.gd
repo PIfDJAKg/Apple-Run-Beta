@@ -13,8 +13,7 @@ func _ready() -> void:
 	skin_file = load("res://skins/" + skin_name + ".tres")
 	
 	$Control/icon.texture = skin_file.logo_texture
-	$Control/Text.texture = skin_file.text_texture
-	$Control/Text.position.x = 0 + (skin_file.text_texture.region.size.x / 2)
+	$Control/name.text = skin_file.skin_name
 	
 	if skin_file.preorety:
 		$star_Button/Star.texture.region.position.x = skin_enabled_texture_x

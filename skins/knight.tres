@@ -1,9 +1,9 @@
-[gd_resource type="SpriteFrames" script_class="skinfile" load_steps=24 format=3 uid="uid://278h4iihynnt"]
+[gd_resource type="SpriteFrames" script_class="skinfile" load_steps=24 format=3 uid="uid://dt6snek5rmggv"]
 
 [ext_resource type="Texture2D" uid="uid://c1s2stnefjnx" path="res://assets/textures/skins/Apple_Sprites_Knight.png" id="1_cby7k"]
+[ext_resource type="Texture2D" uid="uid://v2qqmwo08agr" path="res://assets/textures/Shop_Skins.png" id="2_cby7k"]
 [ext_resource type="Texture2D" uid="uid://01fj3c6p7w5q" path="res://assets/textures/UI/Icons.png" id="2_tgjyj"]
 [ext_resource type="Script" uid="uid://mq03lhpffx0m" path="res://Scripts/Skin_resource.gd" id="3_kcihm"]
-[ext_resource type="Texture2D" uid="uid://7xdyvdngvr5s" path="res://assets/textures/UI/Texts_rus.png" id="4_t76m7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tgjyj"]
 atlas = ExtResource("1_cby7k")
@@ -73,13 +73,13 @@ region = Rect2(280, 0, 35, 29)
 atlas = ExtResource("1_cby7k")
 region = Rect2(315, 0, 35, 29)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_esgp8"]
+atlas = ExtResource("2_cby7k")
+region = Rect2(101, 52, 20, 27)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_oy6n1"]
 atlas = ExtResource("2_tgjyj")
 region = Rect2(144, 16, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_esgp8"]
-atlas = ExtResource("4_t76m7")
-region = Rect2(126, 191, 34, 9)
 
 [resource]
 animations = [{
@@ -157,9 +157,9 @@ animations = [{
 script = ExtResource("3_kcihm")
 purchased = true
 index = 17
-preorety = true
+preorety = false
 logo_texture = SubResource("AtlasTexture_oy6n1")
-text_texture = SubResource("AtlasTexture_esgp8")
+idle_texture = SubResource("AtlasTexture_esgp8")
 skin_name = "Рыцарь"
 rare = 2
 metadata/_custom_type_script = "uid://mq03lhpffx0m"

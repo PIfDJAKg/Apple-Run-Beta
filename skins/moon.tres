@@ -1,9 +1,9 @@
 [gd_resource type="SpriteFrames" script_class="skinfile" load_steps=24 format=3 uid="uid://byryqbkg5nntq"]
 
 [ext_resource type="Texture2D" uid="uid://dw2ffxno75dh7" path="res://assets/textures/skins/Apple_Sprites_Moon.png" id="1_72vvy"]
+[ext_resource type="Texture2D" uid="uid://v2qqmwo08agr" path="res://assets/textures/Shop_Skins.png" id="2_72vvy"]
 [ext_resource type="Texture2D" uid="uid://01fj3c6p7w5q" path="res://assets/textures/UI/Icons.png" id="2_y6q3d"]
 [ext_resource type="Script" uid="uid://mq03lhpffx0m" path="res://Scripts/Skin_resource.gd" id="3_awgjy"]
-[ext_resource type="Texture2D" uid="uid://7xdyvdngvr5s" path="res://assets/textures/UI/Texts_rus.png" id="4_lrayx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_y6q3d"]
 atlas = ExtResource("1_72vvy")
@@ -73,13 +73,13 @@ region = Rect2(280, 0, 35, 29)
 atlas = ExtResource("1_72vvy")
 region = Rect2(315, 0, 35, 29)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_ejt36"]
+atlas = ExtResource("2_72vvy")
+region = Rect2(60, 52, 21, 27)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_t58bj"]
 atlas = ExtResource("2_y6q3d")
 region = Rect2(128, 16, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ejt36"]
-atlas = ExtResource("4_lrayx")
-region = Rect2(138, 173, 22, 9)
 
 [resource]
 animations = [{
@@ -155,11 +155,11 @@ animations = [{
 "speed": 30.0
 }]
 script = ExtResource("3_awgjy")
-purchased = true
+purchased = false
 index = 10
 preorety = false
 logo_texture = SubResource("AtlasTexture_t58bj")
-text_texture = SubResource("AtlasTexture_ejt36")
+idle_texture = SubResource("AtlasTexture_ejt36")
 skin_name = "Луна"
 rare = 2
 metadata/_custom_type_script = "uid://mq03lhpffx0m"

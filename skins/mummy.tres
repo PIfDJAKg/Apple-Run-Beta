@@ -1,9 +1,9 @@
 [gd_resource type="SpriteFrames" script_class="skinfile" load_steps=24 format=3 uid="uid://c02jm8igs3ny6"]
 
 [ext_resource type="Texture2D" uid="uid://cqjgyvn3xd2hq" path="res://assets/textures/skins/Apple_Sprites_Mummy.png" id="1_q2p4v"]
+[ext_resource type="Texture2D" uid="uid://v2qqmwo08agr" path="res://assets/textures/Shop_Skins.png" id="2_q2p4v"]
 [ext_resource type="Texture2D" uid="uid://01fj3c6p7w5q" path="res://assets/textures/UI/Icons.png" id="2_ynmme"]
 [ext_resource type="Script" uid="uid://mq03lhpffx0m" path="res://Scripts/Skin_resource.gd" id="3_kd25b"]
-[ext_resource type="Texture2D" uid="uid://7xdyvdngvr5s" path="res://assets/textures/UI/Texts_rus.png" id="4_pxp6k"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ynmme"]
 atlas = ExtResource("1_q2p4v")
@@ -73,13 +73,13 @@ region = Rect2(280, 0, 35, 29)
 atlas = ExtResource("1_q2p4v")
 region = Rect2(315, 0, 35, 29)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4sld"]
+atlas = ExtResource("2_q2p4v")
+region = Rect2(21, 26, 20, 26)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_kwbfi"]
 atlas = ExtResource("2_ynmme")
 region = Rect2(144, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_y4sld"]
-atlas = ExtResource("4_pxp6k")
-region = Rect2(132, 83, 28, 9)
 
 [resource]
 animations = [{
@@ -155,11 +155,11 @@ animations = [{
 "speed": 30.0
 }]
 script = ExtResource("3_kd25b")
-purchased = true
+purchased = false
 index = 14
 preorety = false
 logo_texture = SubResource("AtlasTexture_kwbfi")
-text_texture = SubResource("AtlasTexture_y4sld")
+idle_texture = SubResource("AtlasTexture_y4sld")
 skin_name = "Мумия"
 rare = 2
 metadata/_custom_type_script = "uid://mq03lhpffx0m"

@@ -20,6 +20,7 @@ func _update_counter_position() -> void:
 		var visible_weight = screen_size.x / camera.zoom.y
 
 		$Image.global_position.x = (0 - (visible_weight - 1920) / 2) + 32
+		$Label.global_position.x = (0 - (visible_weight - 1920) / 2) + 130
 		
 # Обновление текстуры
 func _update_texture() -> void:
@@ -39,7 +40,7 @@ func _update_count(much:int) -> void:
 		var string_count: String = str(count)
 		
 		# Добавление недостающих нулей
-		while len(string_count) < 9:
+		while len(string_count) < 10:
 			string_count = "0" + string_count
 		
 		GlobalScript.new_record_count = count
@@ -50,7 +51,7 @@ func _update_count(much:int) -> void:
 			Stats_Profiler._save_statistic()
 			_update_texture()
 		
-		$Image/Label.text = string_count
+		$Label.text = string_count
 
 # Изменение счета по таймеру
 func _on_timer_timeout() -> void:
