@@ -155,7 +155,7 @@ animations = [{
 "speed": 30.0
 }]
 script = ExtResource("3_4iva7")
-purchased = true
+purchased = false
 index = 9
 preorety = false
 logo_texture = SubResource("AtlasTexture_ximv3")
