@@ -23,6 +23,46 @@ func _on_back_pressed() -> void:
 	directory = ResourceLoader.list_directory(skins_directory)
 	$"../music anim".play_backwards("new_animation")
 
+func _process(delta: float) -> void:
+	upd_update_button()
+
+func time_to_seconds(time:Dictionary) -> int:
+	var seconds = time["hour"] * 3600 + time["minute"] * 60 + time["second"]
+	return seconds
+
+func seconds_to_time(seconds:int) -> Dictionary:
+	var hour: int = seconds / 3600
+	var minute: int = (seconds - hour * 3600) / 60
+	var second: int = (seconds - hour * 3600 - minute * 60)
+	return {"hour":hour, "minute":minute, "second":second}
+
+func get_time_before_upd() -> Dictionary:
+	var time = Time.get_time_dict_from_system(true)
+	var day_on_seconds = 86400
+	var seconds_before = day_on_seconds - time_to_seconds(time)
+	return seconds_to_time(seconds_before)
+
+func time_to_string(time:Dictionary) -> String:
+	var hour_str = str(time["hour"])
+	if hour_str.length() < 2:
+		hour_str = "0" + hour_str
+		
+	var minute_str = str(time["minute"])
+	if minute_str.length() < 2:
+		minute_str = "0" + minute_str
+		
+	var second_str = str(time["second"])
+	if second_str.length() < 2:
+		second_str = "0" + second_str
+		
+	var str_time:String = hour_str + ":" + minute_str + ":" + second_str
+	return str_time
+
+func upd_update_button() -> void:
+	var time = get_time_before_upd()
+	$mainGUI/update_prices/Label.text = "Обновить | " + time_to_string(time)
+	pass
+
 func _ready() -> void:
 	var json = JSON.new()
 	var file = FileAccess.open(json_save_path, FileAccess.READ)
@@ -122,7 +162,7 @@ func load_moneys() -> void:
 	var moneys_text: String = str(get1_money)
 	while len(str(moneys_text)) < 7:
 		moneys_text = "0" + str(moneys_text)
-	$mainGUI/MoneyCountBar.text = moneys_text
+	$mainGUI/Moneys/MoneyCountBar.text = moneys_text
 
 func reload_skins() -> void:
 	for i in range(6):
@@ -156,7 +196,6 @@ func get_date() -> String:
 	# Слаживам в строку типа dd.mm.yyyy
 	var date = str(date_dict["day"]) + "." + str(date_dict["month"]) + "." + str(date_dict["year"])
 	return date # Возвращаем строу
-
 
 func generate_sell(skin:skinfile) -> int:
 	var date_day = get_day()  # Получаем текущий день
@@ -267,4 +306,5 @@ func buy_skin(index:int):
 				skin_sprite.texture = null_skin.idle_texture
 				$"../SkinSelect"._reload()
 				
-				
+func _on_update_prices_pressed() -> void:
+	reload_skins()

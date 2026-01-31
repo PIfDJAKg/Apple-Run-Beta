@@ -1,9 +1,9 @@
-[gd_resource type="SpriteFrames" script_class="skinfile" load_steps=24 format=3]
+[gd_resource type="SpriteFrames" script_class="skinfile" load_steps=24 format=3 uid="uid://ltqr7whpnue3"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/skins/Apple_Sprites_Star.png" id="1_epwkw"]
-[ext_resource type="Texture2D" path="res://assets/textures/Shop_Skins.png" id="2_epwkw"]
-[ext_resource type="Texture2D" path="res://assets/textures/UI/Icons.png" id="2_j3mr2"]
-[ext_resource type="Script" path="res://Scripts/Skin_resource.gd" id="3_sv4pa"]
+[ext_resource type="Texture2D" uid="uid://ci1djwhfetk74" path="res://assets/textures/skins/Apple_Sprites_Star.png" id="1_epwkw"]
+[ext_resource type="Texture2D" uid="uid://v2qqmwo08agr" path="res://assets/textures/Shop_Skins.png" id="2_epwkw"]
+[ext_resource type="Texture2D" uid="uid://01fj3c6p7w5q" path="res://assets/textures/UI/Icons.png" id="2_j3mr2"]
+[ext_resource type="Script" uid="uid://mq03lhpffx0m" path="res://Scripts/Skin_resource.gd" id="3_sv4pa"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j3mr2"]
 atlas = ExtResource("1_epwkw")
