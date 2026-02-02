@@ -2,7 +2,6 @@ extends Control
 
 const json_save_path: String = 'user://ssave.json'
 const skins_directory: String = 'res://skins/'
-var directory = ResourceLoader.list_directory(skins_directory)
 var used_skin_textures: Array = []
 var json_data: Dictionary = {
 	"date":"",
@@ -20,6 +19,7 @@ var json_data: Dictionary = {
 func _on_back_pressed() -> void:
 	$"../MenuGUI".visible = true
 	$AnimationPlayer.play("close")
+	var directory = ResourceLoader.list_directory(skins_directory)
 	directory = ResourceLoader.list_directory(skins_directory)
 	$"../music anim".play_backwards("new_animation")
 
@@ -61,18 +61,17 @@ func time_to_string(time:Dictionary) -> String:
 func upd_update_button() -> void:
 	var time = get_time_before_upd()
 	$mainGUI/update_prices/Label.text = "Обновить | " + time_to_string(time)
-	pass
 
 func _ready() -> void:
 	var json = JSON.new()
 	var file = FileAccess.open(json_save_path, FileAccess.READ)
 	if file:
+		# Декодировка текста
 		var decrypted_file_text = AesEncrypter.decrypt(file.get_as_text())
 		print("load " + decrypted_file_text)
 		var error = json.parse(decrypted_file_text)
 		if error == OK:
-			var data = json.data
-			json_data = data
+			json_data = json.data
 			file.close()
 			
 			var date = get_date()
@@ -165,12 +164,12 @@ func load_moneys() -> void:
 	$mainGUI/Moneys/MoneyCountBar.text = moneys_text
 
 func reload_skins() -> void:
+	used_skin_textures.clear()
 	for i in range(6):
 		var control = $mainGUI/skins.get_child(i)
 		var skin: Sprite2D = control.get_child(0)
 		skin.texture = AtlasTexture.new()
 		load_skin(skin, i)
-	
 	save_json_skins()
 		
 func get_day() -> int:
@@ -212,6 +211,8 @@ func generate_sell(skin:skinfile) -> int:
 	return int(sell)  # Возвращаем скидку
 
 func load_skin(skin: Sprite2D, file_index) -> void:
+	var directory = ResourceLoader.list_directory(skins_directory)
+	
 	var price_lable = $mainGUI/prices.get_child(file_index).get_child(1)
 	var sell_lable = $mainGUI/prices.get_child(file_index).get_child(3)
 	var price_sprite = $mainGUI/prices.get_child(file_index).get_child(0)
@@ -221,15 +222,14 @@ func load_skin(skin: Sprite2D, file_index) -> void:
 	var skins_count = directory.size() - 1
 	var rand_index: int = randi_range(0, skins_count)
 	print("debug" + str(skins_count))
-	var files = directory
-	var skin_file: skinfile = load(skins_directory + files[rand_index].replace('.remap', ""))
+	var skin_file: skinfile = load(skins_directory + directory[rand_index].replace('.remap', ""))
 	if skin_file == null:
-		skin_file = load(skins_directory + files[rand_index] + ".remap")
+		skin_file = load(skins_directory + directory[rand_index] + ".remap")
 	var trys: int = 0
-	var skin_name = files[rand_index].replace(".tres", "")
+	var skin_name = directory[rand_index].replace(".tres", "")
 	skin_name = skin_name.replace('.remap', "")
 	
-	while skin_file.purchased or skin_file.idle_texture in used_skin_textures:
+	while skin_file.purchased or skin_file.idle_texture in used_skin_textures or skin_name in json_data["skins"]:
 		if trys == 50 or skins_count == -1:
 			skin_file = load("res://null_skin.tres")
 			if skin_file == null:
@@ -242,10 +242,10 @@ func load_skin(skin: Sprite2D, file_index) -> void:
 			break
 		else:
 			rand_index = randi_range(0, skins_count)
-			skin_file = load(skins_directory + files[rand_index].replace('.remap', ""))
+			skin_file = load(skins_directory + directory[rand_index].replace('.remap', ""))
 			if skin_file == null:
-				skin_file = load(skins_directory + files[rand_index] + ".remap")
-			skin_name = files[rand_index].replace(".tres", "")
+				skin_file = load(skins_directory + directory[rand_index] + ".remap")
+			skin_name = directory[rand_index].replace(".tres", "")
 			trys += 1
 	
 	json_data["skins"][str(file_index)] = skin_name
