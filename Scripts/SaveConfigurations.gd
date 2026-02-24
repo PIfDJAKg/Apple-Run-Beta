@@ -20,7 +20,9 @@ func _ready() -> void:
 		_create_config_file()
 	else:
 		config_file.load(config_file_path)
-
+		
+	
+	
 func _set_default_values() -> void:
 	config_file.set_value("Config", "sound", default_values["sound"])
 	config_file.set_value("Config", "music", default_values["music"])

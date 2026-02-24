@@ -1,6 +1,7 @@
-[gd_scene load_steps=31 format=3 uid="uid://bpo3620js850p"]
+[gd_scene load_steps=32 format=3 uid="uid://bpo3620js850p"]
 
 [ext_resource type="PackedScene" uid="uid://cwndlc0m4tugh" path="res://Scenes/other/parralax_bg.tscn" id="1_6srt2"]
+[ext_resource type="Script" uid="uid://ch7k0i011ugsa" path="res://Scripts/plains_game.gd" id="1_eqh5o"]
 [ext_resource type="Script" uid="uid://brfnebv6y51f5" path="res://Scripts/camera_zoom_fix.gd" id="2_v6yl0"]
 [ext_resource type="PackedScene" uid="uid://cxy2c7ncu4sh8" path="res://Scenes/player.tscn" id="2_x8f4u"]
 [ext_resource type="Script" uid="uid://c3h05hdafh1vc" path="res://Scripts/shadow.gd" id="3_44yao"]
@@ -119,6 +120,7 @@ _data = {
 }
 
 [node name="Plains_Game" type="Node2D"]
+script = ExtResource("1_eqh5o")
 metadata/_edit_horizontal_guides_ = [822.0, 816.0]
 
 [node name="ParralaxBG" parent="." instance=ExtResource("1_6srt2")]
@@ -159,7 +161,7 @@ texture = SubResource("AtlasTexture_q7cug")
 [node name="objects_node" type="Node2D" parent="." node_paths=PackedStringArray("hiden_objects")]
 position = Vector2(3109, 840)
 script = ExtResource("6_v1vxq")
-hiden_objects = [NodePath("objects/Rock_node1"), NodePath("objects/Rock_node2"), NodePath("objects/Rock_node3"), NodePath("objects/Rock_node4"), NodePath("objects/Rock_node5"), NodePath("objects/Rock_node6"), NodePath("objects/Rock_node7"), NodePath("objects/Rock_node8"), NodePath("objects/Rock_node9"), NodePath("objects/Rock_node10"), NodePath("objects/Rock_node11"), NodePath("objects/Rock_node12"), NodePath("objects/Log_node"), NodePath("objects/Warning_Sign"), NodePath("objects/stump_node"), NodePath("objects/Warning_Sign2"), NodePath("objects/Log_node2"), NodePath("objects/stump_node2"), NodePath("objects/shifrator"), NodePath("objects/shifrator2"), NodePath("objects/Run_NPC"), NodePath("objects/Run_NPC_2"), NodePath("objects/Coin"), NodePath("objects/Coin2"), NodePath("objects/Coin3"), NodePath("objects/Coin4"), NodePath("objects/Coin5"), NodePath("objects/Coin6"), NodePath("objects/Coin7"), NodePath("objects/Coin8"), NodePath("objects/Coin9"), NodePath("objects/money_group")]
+hiden_objects = [NodePath("objects/money_group"), NodePath("objects/Warning_Sign"), NodePath("objects/Rock_node1"), NodePath("objects/Rock_node2"), NodePath("objects/Rock_node3"), NodePath("objects/Rock_node4"), NodePath("objects/Rock_node5"), NodePath("objects/Rock_node6"), NodePath("objects/Rock_node7"), NodePath("objects/Rock_node8"), NodePath("objects/Rock_node9"), NodePath("objects/Rock_node10"), NodePath("objects/Rock_node11"), NodePath("objects/Rock_node12"), NodePath("objects/Log_node"), NodePath("objects/Warning_Sign2"), NodePath("objects/Log_node2"), NodePath("objects/stump_node"), NodePath("objects/stump_node2"), NodePath("objects/shifrator"), NodePath("objects/shifrator2"), NodePath("objects/Run_NPC"), NodePath("objects/Run_NPC_2"), NodePath("objects/Coin"), NodePath("objects/Coin2"), NodePath("objects/Coin3"), NodePath("objects/Coin4"), NodePath("objects/Coin5"), NodePath("objects/Coin6"), NodePath("objects/Coin7"), NodePath("objects/Coin8"), NodePath("objects/Coin9")]
 move_speed = 700
 
 [node name="objects" type="Node2D" parent="objects_node"]
@@ -309,7 +311,6 @@ visible = false
 [node name="Music" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("19_w78ak")
 volume_db = -13.117
-autoplay = true
 bus = &"Music"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Music"]
@@ -317,6 +318,10 @@ libraries = {
 &"": SubResource("AnimationLibrary_h88vp")
 }
 
+[node name="Speed_add_timer" type="Timer" parent="."]
+autostart = true
+
 [connection signal="timeout" from="objects_node/Objects_Spawn_Timer" to="objects_node" method="_on_objects_spawn_timer_timeout"]
 [connection signal="timeout" from="objects_node/cooldown_timer" to="objects_node" method="_on_cooldown_timer_timeout"]
 [connection signal="pressed" from="UI/Phone_btn/TextureButton" to="UI/Phone_btn" method="_on_texture_button_pressed"]
+[connection signal="timeout" from="Speed_add_timer" to="." method="_on_speed_add_timer_timeout"]

@@ -42,7 +42,7 @@ func _update_texts() -> void:
 		count = "0" + count
 	while len(record) < 9:
 		record = "0" + record
-	print("count: " + count)
+	
 	$Buttons/texts/count.text = count
 	$Buttons/texts/record.text = record
 	

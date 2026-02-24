@@ -8,6 +8,7 @@ func _ready() -> void:
 	update_values()
 	write_values_to_dict()
 	check_on_changes()
+	write_values_to_dict()
 
 func write_values_to_dict() -> void:
 	parameter_values.clear()
@@ -70,7 +71,7 @@ func _on_back_pressed() -> void:
 		parent_node = parent_node.get_parent()
 	
 	if values_chenged > 0:
-		reset()
+		to_last()
 	
 	if parent_node.name == "MainMenu":
 		$"../MenuGUI/Buttons"._open()
@@ -103,6 +104,9 @@ func _on_reset_pressed() -> void:
 
 func reset():
 	SaveConfigurations._reset_config()
+	update_values()
+
+func to_last():
 	update_values()
 
 func check_on_changes() -> void:
