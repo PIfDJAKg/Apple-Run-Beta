@@ -1,10 +1,12 @@
 extends CharacterBody2D
 
+@onready var player_skin = SaveConfigurations._get_value("skin")
+@export var JUMP_VELOCITY := -1200
 @export var SPEED: int = 350
+var speed_addition:int = 0
 var died: = false
 var skin_array: Array = ["red", "green", "yellow"]
-@export var JUMP_VELOCITY := -1200
-@onready var player_skin = SaveConfigurations._get_value("skin")
+
 
 func _ready() -> void:
 	if player_skin in skin_array:
@@ -37,7 +39,8 @@ func _physics_process(delta: float) -> void:
 			if velocity.y > 0:
 				$Sprite.play("fall")
 			
-			global_position.x -= SPEED * delta
+			speed_addition = $"../../..".speed_addition / 2
+			global_position.x -= (SPEED + speed_addition) * delta
 		else:
 			randomize()
 			$Sprite.sprite_frames = load("res://npc skins/" + skin_array[randi_range(0, len(skin_array) - 1)] + ".tres")

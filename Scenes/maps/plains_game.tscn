@@ -169,8 +169,17 @@ move_speed = 700
 [node name="money_group" parent="objects_node/objects" instance=ExtResource("25_adkuw")]
 position = Vector2(-473, -2744)
 
+[node name="shifrator" parent="objects_node/objects" instance=ExtResource("14_fmw65")]
+position = Vector2(-763, -2768)
+
+[node name="shifrator2" parent="objects_node/objects" instance=ExtResource("14_fmw65")]
+position = Vector2(-627, -2768)
+
 [node name="Warning_Sign" parent="objects_node/objects" instance=ExtResource("12_d1pvs")]
 position = Vector2(-1532, -2927)
+
+[node name="Warning_Sign2" parent="objects_node/objects" instance=ExtResource("12_d1pvs")]
+position = Vector2(-1372, -2927)
 
 [node name="Rock_node1" parent="objects_node/objects" instance=ExtResource("6_kpgfe")]
 position = Vector2(-2153, -2820)
@@ -211,9 +220,6 @@ position = Vector2(-1720, -2952)
 [node name="Log_node" parent="objects_node/objects" instance=ExtResource("11_3ulyl")]
 position = Vector2(-1543, -2776)
 
-[node name="Warning_Sign2" parent="objects_node/objects" instance=ExtResource("12_d1pvs")]
-position = Vector2(-1372, -2927)
-
 [node name="Log_node2" parent="objects_node/objects" instance=ExtResource("11_3ulyl")]
 position = Vector2(-1383, -2776)
 
@@ -222,12 +228,6 @@ position = Vector2(-1072, -2774)
 
 [node name="stump_node2" parent="objects_node/objects" instance=ExtResource("12_wskqj")]
 position = Vector2(-1072, -2966)
-
-[node name="shifrator" parent="objects_node/objects" instance=ExtResource("14_fmw65")]
-position = Vector2(-763, -2768)
-
-[node name="shifrator2" parent="objects_node/objects" instance=ExtResource("14_fmw65")]
-position = Vector2(-627, -2768)
 
 [node name="Run_NPC" parent="objects_node/objects" instance=ExtResource("18_35k87")]
 position = Vector2(-747, -3031)
