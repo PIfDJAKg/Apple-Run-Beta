@@ -3,6 +3,7 @@ extends CharacterBody2D
 @export var skin_name := "green"
 @export var JUMP_VELOCITY := -1200
 @export var sprite_speed: float = 1
+var sprite_speed_addition: float = 0
 var hindrances: Array[String] = ["rock", "log", "run_npc", "run_npc_2", "stump"]
 var dead: bool = false
 var jumps: int = 0
@@ -41,28 +42,39 @@ func _input(event: InputEvent) -> void:
 		get_tree().reload_current_scene()
 
 func _physics_process(delta: float) -> void:
+	if "speed_addition" in $"../..":
+		sprite_speed_addition = $"../..".speed_addition / 1000
+	
+	$Sprite.speed_scale = sprite_speed + sprite_speed_addition
+	
 	if position.x != 0:
 		position.x = 0
 
 	if not GlobalScript.stop_game:
-		if not is_on_floor():
+		if (Input.is_action_just_pressed("jump") or Input.is_action_just_pressed("mouse_jump")) and not is_on_floor():
+			jerk()
+		elif not is_on_floor():
 			velocity += get_gravity() * delta * 4
-
+			
 		if Input.is_action_pressed("jump") and is_on_floor():
 			get_viewport().gui_release_focus()
-			velocity.y = JUMP_VELOCITY
-			$Sprite.play("jump")
-			jumps += 1
+			jump()
 		elif Input.is_action_pressed("mouse_jump") and is_on_floor() and get_tree().current_scene.name == "Plains_Game":
-			velocity.y = JUMP_VELOCITY
-			$Sprite.play("jump")
-			jumps += 1
+			jump()
 		elif is_on_floor():
 			$Sprite.play("run")
 		
 		if velocity.y > 0:
 			$Sprite.play("fall")
 		move_and_slide()
+
+func jerk() -> void:
+	velocity.y = -JUMP_VELOCITY
+
+func jump() -> void:
+	velocity.y = JUMP_VELOCITY
+	$Sprite.play("jump")
+	jumps += 1
 
 func _on_area_collision_body_entered(body: Node2D) -> void:
 	if body.name.to_lower() in hindrances:
