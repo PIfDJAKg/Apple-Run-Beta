@@ -13,7 +13,6 @@ func _process(delta: float) -> void:
 	
 func update_color() -> void:
 	var fps := int(Engine.get_frames_per_second())
-	print(fps)
 	if fps <= 15:
 		$Label2.label_settings.font_color = Color("ff8b93")
 	elif fps >= 16 and fps <= 35:

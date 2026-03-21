@@ -33,6 +33,7 @@ scale = Vector2(6, 6)
 sprite_frames = ExtResource("3_m5a7j")
 animation = &"damage"
 autoplay = "run"
+speed_scale = 1.001
 
 [node name="Collision" type="CollisionShape2D" parent="."]
 position = Vector2(0, -70)

@@ -153,7 +153,7 @@ func _process(delta: float) -> void:
 	if not GlobalScript.stop_game:
 		for current_object in objects_on_scene:
 			if current_object.global_position.x > -900:
-				current_object.global_position.x -= move_speed * delta
+				current_object.global_position.x -= (move_speed + $"..".speed_addition) * delta
 			else:
 				earse_objects_list.append(current_object)
 		_clear_object_list()
