@@ -1,0 +1,441 @@
+[gd_scene load_steps=33 format=3 uid="uid://cnpnr2hyht105"]
+
+[ext_resource type="Script" uid="uid://umk4dfloexb8" path="res://Scripts/pause_menu.gd" id="1_jwth1"]
+[ext_resource type="Shader" uid="uid://bpnqokv2astkd" path="res://Scripts/blur.gdshader" id="2_bfouo"]
+[ext_resource type="Texture2D" uid="uid://danj2w8ud1pkw" path="res://assets/textures/UI/menu_black1.png" id="3_wqh3t"]
+[ext_resource type="Texture2D" uid="uid://bxm0fidynsgaj" path="res://assets/textures/UI/Buttons.png" id="4_bqj3n"]
+[ext_resource type="FontFile" uid="uid://dkm447ll7ldtg" path="res://assets/textures/UI/AppleRunFont.png" id="5_c7jhf"]
+[ext_resource type="Script" uid="uid://f5iaxctlbnxx" path="res://Scripts/eye.gd" id="6_xbu6u"]
+[ext_resource type="Texture2D" uid="uid://d1vlogac202tk" path="res://assets/textures/UI/eye.png" id="7_cp667"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yo0lp"]
+shader = ExtResource("2_bfouo")
+shader_parameter/blur_amount = 1.0
+shader_parameter/mix_amount = 0.2
+shader_parameter/color_over = Color(0, 0, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fpvit"]
+atlas = ExtResource("4_bqj3n")
+region = Rect2(20, 20, 71, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5vivy"]
+atlas = ExtResource("4_bqj3n")
+region = Rect2(20, 80, 71, 20)
+
+[sub_resource type="LabelSettings" id="LabelSettings_y77nt"]
+font = ExtResource("5_c7jhf")
+font_size = 12
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sdy3c"]
+atlas = ExtResource("4_bqj3n")
+region = Rect2(0, 20, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y77nt"]
+atlas = ExtResource("4_bqj3n")
+region = Rect2(0, 80, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pgohy"]
+atlas = ExtResource("4_bqj3n")
+region = Rect2(145, 49, 14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r8y06"]
+atlas = ExtResource("4_bqj3n")
+region = Rect2(0, 0, 96, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mb03m"]
+atlas = ExtResource("4_bqj3n")
+region = Rect2(0, 60, 96, 20)
+
+[sub_resource type="LabelSettings" id="LabelSettings_pgohy"]
+font = ExtResource("5_c7jhf")
+font_size = 71
+
+[sub_resource type="Animation" id="Animation_5vivy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Buttons:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(856, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:material:shader_parameter/blur_amount")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ColorRect:material:shader_parameter/mix_amount")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_yo0lp"]
+resource_name = "close_ui"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Buttons:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-352, 0), Vector2(400, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_fpvit"]
+resource_name = "open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Buttons:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(400, 0), Vector2(-352, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:material:shader_parameter/blur_amount")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ColorRect:material:shader_parameter/mix_amount")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.2]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yo0lp"]
+_data = {
+&"RESET": SubResource("Animation_5vivy"),
+&"close_ui": SubResource("Animation_yo0lp"),
+&"open": SubResource("Animation_fpvit")
+}
+
+[sub_resource type="Animation" id="Animation_pgohy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Eye:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-150.42, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_y77nt"]
+resource_name = "eye_open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Eye:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-150.42, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r8y06"]
+_data = {
+&"RESET": SubResource("Animation_pgohy"),
+&"eye_open": SubResource("Animation_y77nt")
+}
+
+[sub_resource type="Animation" id="Animation_3kk8e"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/blur_amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:material:shader_parameter/mix_amount")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.2]
+}
+
+[sub_resource type="Animation" id="Animation_mb03m"]
+resource_name = "close"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/blur_amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 9.5e-08]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:material:shader_parameter/mix_amount")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.2, 9.5e-08]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r8cyy"]
+_data = {
+&"RESET": SubResource("Animation_3kk8e"),
+&"close": SubResource("Animation_mb03m")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_570l1"]
+atlas = ExtResource("7_cp667")
+region = Rect2(0, 0, 19, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0xfvk"]
+atlas = ExtResource("7_cp667")
+region = Rect2(19, 0, 19, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_82yh7"]
+atlas = ExtResource("7_cp667")
+region = Rect2(38, 0, 19, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vjdrv"]
+atlas = ExtResource("7_cp667")
+region = Rect2(57, 0, 19, 17)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fiw85"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_570l1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0xfvk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_82yh7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vjdrv")
+}],
+"loop": false,
+"name": &"close",
+"speed": 13.0
+}]
+
+[node name="Pause_menu" type="Node2D"]
+script = ExtResource("1_jwth1")
+metadata/_edit_horizontal_guides_ = [-36.0, -114.0]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_yo0lp")
+offset_left = -4364.0
+offset_top = -1976.0
+offset_right = 4631.0
+offset_bottom = 2311.0
+
+[node name="Buttons" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 856.0
+offset_right = 896.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Buttons"]
+modulate = Color(1, 1, 1, 0.784314)
+scale = Vector2(6, 6)
+texture = ExtResource("3_wqh3t")
+
+[node name="Retry" type="TextureButton" parent="Buttons"]
+layout_mode = 0
+offset_left = -138.0
+offset_top = -6.0
+offset_right = -67.0
+offset_bottom = 14.0
+scale = Vector2(6, 6)
+texture_normal = SubResource("AtlasTexture_fpvit")
+texture_pressed = SubResource("AtlasTexture_5vivy")
+metadata/_edit_use_anchors_ = true
+
+[node name="text" type="Label" parent="Buttons/Retry"]
+layout_mode = 0
+offset_top = 1.0
+offset_right = 71.0
+offset_bottom = 19.0
+text = "Занаво"
+label_settings = SubResource("LabelSettings_y77nt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Settings" type="TextureButton" parent="Buttons"]
+layout_mode = 0
+offset_left = -288.0
+offset_top = -6.0
+offset_right = -268.0
+offset_bottom = 14.0
+scale = Vector2(6, 6)
+texture_normal = SubResource("AtlasTexture_sdy3c")
+texture_pressed = SubResource("AtlasTexture_y77nt")
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="Buttons/Settings"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 2.0
+offset_right = 17.0
+offset_bottom = 16.0
+texture = SubResource("AtlasTexture_pgohy")
+metadata/_edit_use_anchors_ = true
+
+[node name="Back" type="TextureButton" parent="Buttons"]
+layout_mode = 0
+offset_left = -288.0
+offset_top = 144.0
+offset_right = -192.0
+offset_bottom = 164.0
+scale = Vector2(6, 6)
+texture_normal = SubResource("AtlasTexture_r8y06")
+texture_pressed = SubResource("AtlasTexture_mb03m")
+metadata/_edit_use_anchors_ = true
+
+[node name="text" type="Label" parent="Buttons/Back"]
+layout_mode = 0
+offset_top = 1.0
+offset_right = 96.0
+offset_bottom = 19.0
+text = "В Меню"
+label_settings = SubResource("LabelSettings_y77nt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Continue" type="TextureButton" parent="Buttons"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -7.5
+anchor_bottom = -7.5
+offset_left = -288.0
+offset_top = 144.0
+offset_right = -192.0
+offset_bottom = 164.0
+scale = Vector2(6, 6)
+texture_normal = SubResource("AtlasTexture_r8y06")
+texture_pressed = SubResource("AtlasTexture_mb03m")
+metadata/_edit_use_anchors_ = true
+
+[node name="text" type="Label" parent="Buttons/Continue"]
+layout_mode = 0
+offset_top = 1.0
+offset_right = 96.0
+offset_bottom = 19.0
+text = "Продолжить"
+label_settings = SubResource("LabelSettings_y77nt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="pause" type="Label" parent="Buttons"]
+layout_mode = 0
+offset_left = -193.0
+offset_top = -263.0
+offset_right = 180.0
+offset_bottom = -197.917
+text = "Пауза"
+label_settings = SubResource("LabelSettings_pgohy")
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_yo0lp")
+}
+
+[node name="Eye_view" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_r8y06")
+}
+
+[node name="blur_close" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_r8cyy")
+}
+
+[node name="Eye" type="Node2D" parent="."]
+position = Vector2(-150.42, 0)
+script = ExtResource("6_xbu6u")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Eye"]
+position = Vector2(0, 465)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_fiw85")
+animation = &"close"
+
+[node name="TextureButton" type="TextureButton" parent="Eye/AnimatedSprite2D"]
+offset_left = -14.1667
+offset_top = -13.8333
+offset_right = 13.8333
+offset_bottom = 14.1667
+toggle_mode = true
+
+[connection signal="pressed" from="Buttons/Retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="Buttons/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Buttons/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Buttons/Continue" to="." method="_on_continue_pressed"]
+[connection signal="toggled" from="Eye/AnimatedSprite2D/TextureButton" to="Eye" method="_on_texture_button_toggled"]

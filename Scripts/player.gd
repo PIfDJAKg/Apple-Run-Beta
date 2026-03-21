@@ -10,6 +10,7 @@ var jumps: int = 0
 
 func _ready() -> void:
 	$Sprite.speed_scale = sprite_speed
+	GlobalScript.player_dead = false
 	
 	if SaveConfigurations._get_value("v-sync") == true:
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
@@ -40,6 +41,13 @@ func _input(event: InputEvent) -> void:
 		GlobalScript.stop_game = false
 		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 		get_tree().reload_current_scene()
+
+func _process(delta: float) -> void:
+	if !dead:
+		if GlobalScript.stop_game and $Sprite.is_playing():
+			$Sprite.speed_scale = 0
+		elif !$Sprite.is_playing():
+			$Sprite.speed_scale = sprite_speed + sprite_speed_addition
 
 func _physics_process(delta: float) -> void:
 	if "speed_addition" in $"../..":
@@ -80,19 +88,19 @@ func _on_area_collision_body_entered(body: Node2D) -> void:
 	if body.name.to_lower() in hindrances:
 		GlobalScript.stop_game = true
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		GlobalScript.player_dead = true
 		dead = true
 		$Sprite.play("damage")
 		_save_statistic(jumps)
 		MoneyManager.save_file()
 		$"../../Music/AnimationPlayer".play("music_off")
+		$Sprite.speed_scale = sprite_speed + sprite_speed_addition
 		await get_tree().create_timer(2).timeout
 		$"../../UI/Dead_menu"._open()
-
 
 func _save_statistic(value) -> void:
 	Stats_Profiler._increase_key_value("jump_count", value)
 	Stats_Profiler._save_statistic()
-
 
 func _on_time_in_game_timeout() -> void:
 	if !GlobalScript.stop_game:

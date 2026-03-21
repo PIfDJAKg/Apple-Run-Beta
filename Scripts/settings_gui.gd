@@ -78,8 +78,12 @@ func _on_back_pressed() -> void:
 		_close()
 	elif parent_node.name == "Plains_Game":
 		_close()
-		$"../Dead_menu".settings_opened = false
-		$"../Dead_menu/AnimationPlayer".play_backwards("close_ui")
+		if $"../Dead_menu".settings_opened:
+			$"../Dead_menu".settings_opened = false
+			$"../Dead_menu/AnimationPlayer".play_backwards("close_ui")
+		elif $"../Pause_menu".settings_opened:
+			$"../Pause_menu".settings_opened = false
+			$"../Pause_menu/AnimationPlayer".play_backwards("close_ui")
  
 func _on_sound_value_changed(value: float) -> void:
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Sounds"), value)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3 uid="uid://bpo3620js850p"]
+[gd_scene load_steps=33 format=3 uid="uid://bpo3620js850p"]
 
 [ext_resource type="PackedScene" uid="uid://cwndlc0m4tugh" path="res://Scenes/other/parralax_bg.tscn" id="1_6srt2"]
 [ext_resource type="Script" uid="uid://ch7k0i011ugsa" path="res://Scripts/plains_game.gd" id="1_eqh5o"]
@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://c18k2nw6nls5k" path="res://Scenes/ui/gui_main.tscn" id="20_1idxa"]
 [ext_resource type="PackedScene" uid="uid://tg1uspbe541d" path="res://Scenes/ui/settings_gui.tscn" id="20_avk3d"]
 [ext_resource type="PackedScene" uid="uid://qap45b8frudw" path="res://Scenes/objects/money_group.tscn" id="25_adkuw"]
+[ext_resource type="PackedScene" uid="uid://cnpnr2hyht105" path="res://Scenes/ui/pause_menu.tscn" id="26_y67vp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6srt2"]
 size = Vector2(6486, 47)
@@ -300,6 +301,10 @@ offset_right = 4352.0
 offset_bottom = 1969.0
 
 [node name="GUI_main" parent="UI" instance=ExtResource("20_1idxa")]
+
+[node name="Pause_menu" parent="UI" instance=ExtResource("26_y67vp")]
+visible = false
+position = Vector2(960, 540)
 
 [node name="Dead_menu" parent="UI" instance=ExtResource("14_yc8or")]
 visible = false

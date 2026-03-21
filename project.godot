@@ -25,7 +25,6 @@ SaveConfigurations="*res://Scripts/SaveConfigurations.gd"
 Stats_Profiler="*res://Scripts/Save_statistic_to_file.gd"
 MoneyManager="*res://Scripts/MoneyManager.gd"
 AesEncrypter="*res://Scripts/aesEncrypter.gd"
-InputSwipe="*res://Scripts/Input_swipe.gd"
 
 [display]
 

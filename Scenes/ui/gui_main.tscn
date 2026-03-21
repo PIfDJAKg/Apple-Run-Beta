@@ -1,8 +1,8 @@
-[gd_scene load_steps=41 format=3 uid="uid://c18k2nw6nls5k"]
+[gd_scene load_steps=46 format=3 uid="uid://c18k2nw6nls5k"]
 
 [ext_resource type="Script" uid="uid://wmt8iq2fkga3" path="res://Scripts/counter.gd" id="1_80fv1"]
 [ext_resource type="Texture2D" uid="uid://ckbvrfhxy605x" path="res://assets/textures/UI/record_panels.png" id="2_kt34w"]
-[ext_resource type="PackedScene" path="res://Scenes/other/dead_particles.tscn" id="2_nrbc5"]
+[ext_resource type="PackedScene" uid="uid://vgrk1606v2ef" path="res://Scenes/other/dead_particles.tscn" id="2_nrbc5"]
 [ext_resource type="Script" uid="uid://jdrspxldw7ju" path="res://Scripts/fps_counter.gd" id="4_kt34w"]
 [ext_resource type="AudioStream" uid="uid://fnhckv1xmgtn" path="res://assets/sounds/184377cd32b3fe6.mp3" id="5_efqkv"]
 [ext_resource type="Texture2D" uid="uid://gxb2i2g5x8jh" path="res://assets/textures/UI/New_score.png" id="5_kocaq"]
@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://cglj5e18n1yon" path="res://Scripts/money_bar.gd" id="6_ga03q"]
 [ext_resource type="Texture2D" uid="uid://bpy8c6exdymkv" path="res://assets/textures/UI/Money_Bar_Sprites.png" id="7_wvdy1"]
 [ext_resource type="Script" uid="uid://wvsnebwypb13" path="res://Scripts/collect_coin.gd" id="8_6jny5"]
+[ext_resource type="Texture2D" uid="uid://bxm0fidynsgaj" path="res://assets/textures/UI/Buttons.png" id="9_m8ox8"]
+[ext_resource type="Script" uid="uid://dsxvcpy7hnam4" path="res://Scripts/pause_button.gd" id="10_aggm0"]
 
 [sub_resource type="Animation" id="Animation_e27x1"]
 length = 0.001
@@ -291,6 +293,18 @@ font_size = 12
 [sub_resource type="LabelSettings" id="LabelSettings_ga03q"]
 font = ExtResource("5_wvdy1")
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_uyp4l"]
+atlas = ExtResource("9_m8ox8")
+region = Rect2(178, 34, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_55wdn"]
+atlas = ExtResource("9_m8ox8")
+region = Rect2(178, 34, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hw6ih"]
+atlas = ExtResource("9_m8ox8")
+region = Rect2(178, 34, 12, 12)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_7pst1"]
 atlas = ExtResource("5_kocaq")
 region = Rect2(0, 0, 86, 13)
@@ -506,8 +520,9 @@ position = Vector2(60, 44)
 
 [node name="FPS_Counter" type="Control" parent="."]
 anchors_preset = 0
+offset_top = 80.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 120.0
 script = ExtResource("4_kt34w")
 
 [node name="Label2" type="Label" parent="FPS_Counter"]
@@ -520,6 +535,18 @@ scale = Vector2(4.565, 4.565)
 text = "60 fps"
 label_settings = SubResource("LabelSettings_ga03q")
 horizontal_alignment = 2
+
+[node name="pause_button" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = -51.0
+offset_top = 22.0
+offset_right = -39.0
+offset_bottom = 34.0
+scale = Vector2(6, 6)
+texture_normal = SubResource("AtlasTexture_uyp4l")
+texture_pressed = SubResource("AtlasTexture_55wdn")
+texture_hover = SubResource("AtlasTexture_hw6ih")
+script = ExtResource("10_aggm0")
 
 [node name="ColorRect" type="ColorRect" parent="."]
 visible = false
@@ -555,3 +582,4 @@ offset_bottom = 727.0
 script = ExtResource("8_6jny5")
 
 [connection signal="timeout" from="Counter/Timer" to="Counter" method="_on_timer_timeout"]
+[connection signal="pressed" from="pause_button" to="pause_button" method="_on_pressed"]
