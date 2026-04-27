@@ -33,12 +33,13 @@ func _on_back_pressed() -> void:
 
 # Открытие Меню смерти
 func open() -> void:
-	opened = true
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	GlobalScript.stop_game = true
-	visible = true
-	$AnimationPlayer.play("open")
-	$Eye_view.play("eye_open")
+	if !GlobalScript.player_dead:
+		opened = true
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		GlobalScript.stop_game = true
+		visible = true
+		$AnimationPlayer.play("open")
+		$Eye_view.play("eye_open")
 
 func close() -> void:
 	closing = true
@@ -65,4 +66,5 @@ func _on_settings_pressed() -> void:
 	$"../SettingsGUI"._open()
 
 func _on_continue_pressed() -> void:
-	close()
+	if !GlobalScript.player_dead:
+		close()

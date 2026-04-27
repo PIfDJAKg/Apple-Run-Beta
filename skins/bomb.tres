@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" script_class="skinfile" load_steps=24 format=3 uid="uid://d01poinc62jcm"]
+[gd_resource type="SpriteFrames" script_class="skinfile" load_steps=24 format=3 uid="uid://dgtb3di1fxewv"]
 
 [ext_resource type="Texture2D" uid="uid://c6ndaycpea0qn" path="res://assets/textures/skins/Apple_Sprites_Bomb.png" id="1_8bb8g"]
 [ext_resource type="Texture2D" uid="uid://v2qqmwo08agr" path="res://assets/textures/Shop_Skins.png" id="2_8bb8g"]
@@ -155,7 +155,7 @@ animations = [{
 "speed": 30.0
 }]
 script = ExtResource("3_xq70f")
-purchased = false
+purchased = true
 index = 7
 preorety = false
 logo_texture = SubResource("AtlasTexture_tbi8f")

@@ -11,12 +11,13 @@ config_version=5
 [application]
 
 config/name="Apple Run Beta"
+config/version="0.1.1"
 run/main_scene="uid://sxhax6lahymf"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 boot_splash/bg_color=Color(0.121094, 0.121094, 0.121094, 1)
 boot_splash/show_image=false
 boot_splash/image="uid://c3p02ysqcnjr0"
-config/icon="res://icon.svg"
+config/icon="uid://dd5txg07e2v7f"
 
 [autoload]
 

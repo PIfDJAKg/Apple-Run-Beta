@@ -90,6 +90,7 @@ func _spawn_new_log() -> void:
 
 func _spawn_new_shifrator() -> void:
 	var shifrator_obj := _get_some_hidden_object("shifrator")
+	shifrator_obj.randomize_skin()
 	shifrator_obj.global_position = $objects.global_position
 	
 	randomize()

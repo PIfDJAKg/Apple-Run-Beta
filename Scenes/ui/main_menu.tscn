@@ -1697,23 +1697,24 @@ offset_right = 17.1667
 offset_bottom = 16.0
 texture = SubResource("AtlasTexture_ajqjj")
 
-[node name="Shop_btn" type="TextureButton" parent="MenuGUI/Buttons/menu/Control"]
+[node name="Galery_btn" type="TextureButton" parent="MenuGUI/Buttons/menu/Control"]
 layout_mode = 0
 offset_left = -492.0
 offset_top = 522.0
 offset_right = -421.0
 offset_bottom = 542.0
 scale = Vector2(6, 6)
+disabled = true
 texture_normal = SubResource("AtlasTexture_qgvty")
 texture_pressed = SubResource("AtlasTexture_3no6k")
 texture_disabled = SubResource("AtlasTexture_3no6k")
 
-[node name="Label" type="Label" parent="MenuGUI/Buttons/menu/Control/Shop_btn"]
+[node name="Label" type="Label" parent="MenuGUI/Buttons/menu/Control/Galery_btn"]
 layout_mode = 0
 offset_top = 4.0
 offset_right = 71.0
 offset_bottom = 15.0
-text = "Магазин"
+text = "Галерея"
 label_settings = SubResource("LabelSettings_y4wpr")
 horizontal_alignment = 1
 
@@ -1787,7 +1788,7 @@ layout_mode = 0
 offset_top = 27.0
 offset_right = 97.0
 offset_bottom = 38.0
-text = "версия 0.1.0"
+text = "версия 0.1.1"
 label_settings = SubResource("LabelSettings_y4wpr")
 horizontal_alignment = 2
 
@@ -2244,6 +2245,7 @@ libraries = {
 }
 
 [node name="ShopGUI" type="Control" parent="."]
+visible = false
 z_index = 8
 anchors_preset = 0
 offset_right = 40.0
@@ -2718,7 +2720,6 @@ libraries = {
 [connection signal="pressed" from="SkinSelect/buttons/jump_button" to="SkinSelect" method="_on_jump_button_pressed"]
 [connection signal="pressed" from="MenuGUI/Buttons/menu/Control/Play_btn" to="MenuGUI/Buttons" method="_on_play_btn_pressed"]
 [connection signal="pressed" from="MenuGUI/Buttons/menu/Control/Skins_btn" to="MenuGUI/Buttons" method="_on_skins_btn_pressed"]
-[connection signal="pressed" from="MenuGUI/Buttons/menu/Control/Shop_btn" to="MenuGUI/Buttons" method="_on_shop_btn_pressed"]
 [connection signal="pressed" from="MenuGUI/Buttons/menu/Control/Exit_btn" to="MenuGUI/Buttons" method="_on_exit_btn_pressed"]
 [connection signal="pressed" from="MenuGUI/Buttons/menu/Control/Statistic_btn" to="MenuGUI/Buttons" method="_on_statistic_btn_pressed"]
 [connection signal="pressed" from="MenuGUI/Buttons/menu/Control/Settings_btn" to="MenuGUI/Buttons" method="_on_settings_btn_pressed"]
