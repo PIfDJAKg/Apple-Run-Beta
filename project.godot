@@ -26,11 +26,21 @@ SaveConfigurations="*res://Scripts/SaveConfigurations.gd"
 Stats_Profiler="*res://Scripts/Save_statistic_to_file.gd"
 MoneyManager="*res://Scripts/MoneyManager.gd"
 AesEncrypter="*res://Scripts/aesEncrypter.gd"
+DiscordRPCLoader="*res://addons/discord-rpc-gd/nodes/discord_autoload.gd"
+DiscordRcpStart="*res://Scripts/discord_rcp_start.gd"
+
+[discord_rpc]
+
+application_id="1525359576780767293"
 
 [display]
 
 window/size/mode=3
 mouse_cursor/custom_image="uid://byonkquckml8y"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/discord-rpc-gd/plugin.cfg")
 
 [input]
 

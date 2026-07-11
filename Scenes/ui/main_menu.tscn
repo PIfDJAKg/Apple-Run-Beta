@@ -1,5 +1,6 @@
-[gd_scene load_steps=199 format=3 uid="uid://sxhax6lahymf"]
+[gd_scene load_steps=200 format=3 uid="uid://sxhax6lahymf"]
 
+[ext_resource type="Script" uid="uid://um4bwayqmklj" path="res://Scripts/main_menu.gd" id="1_1ob64"]
 [ext_resource type="Script" uid="uid://cwadfx8t5ucl8" path="res://Scripts/bg_parralax.gd" id="1_cdfg5"]
 [ext_resource type="Texture2D" uid="uid://bx0d0ldy3h06d" path="res://assets/textures/Clouds.png" id="1_e23ap"]
 [ext_resource type="Texture2D" uid="uid://brs3chxthq6j" path="res://assets/textures/Sun.png" id="1_iiquc"]
@@ -1245,6 +1246,7 @@ _data = {
 [node name="MainMenu" type="Control"]
 layout_mode = 3
 anchors_preset = 0
+script = ExtResource("1_1ob64")
 
 [node name="Parralax" type="Node2D" parent="."]
 position = Vector2(0, 128)
