@@ -13,7 +13,6 @@ config_version=5
 config/name="Apple Run Beta"
 run/main_scene="uid://sxhax6lahymf"
 config/features=PackedStringArray("4.4", "GL Compatibility")
-boot_splash/bg_color=Color(0.121094, 0.121094, 0.121094, 1)
 boot_splash/show_image=false
 boot_splash/image="uid://c3p02ysqcnjr0"
 config/icon="res://icon.svg"
@@ -28,7 +27,7 @@ AesEncrypter="*res://Scripts/aesEncrypter.gd"
 
 [display]
 
-window/size/mode=3
+window/size/mode=4
 mouse_cursor/custom_image="uid://byonkquckml8y"
 
 [input]
@@ -87,3 +86,4 @@ textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.359375, 0.359375, 0.359375, 1)

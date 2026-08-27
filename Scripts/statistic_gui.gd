@@ -17,8 +17,8 @@ func _update_stats() -> void:
 	
 	$Buttons/Stats_texts/Time_on_game.text = time_on_game["hours"] + " / " + time_on_game["minutes"] + " / " + time_on_game["seconds"]
 	
-	while len(record_text) < 9:
-		record_text = "0" + record_text
+	while len(record_text) < 10:
+		record_text = "*" + record_text
 	
 	$Buttons/Stats_texts/Record.text = record_text
 	$Buttons/Stats_texts/Runs_count.text = str(Stats_Profiler._get_value("runs_count"))

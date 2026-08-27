@@ -3,9 +3,12 @@ extends Control
 var count: int = 0
 var actual_record: int = 0
 var new_record: bool = false
+var GoldenFont = preload("res://assets/textures/UI/AppleRuGoldenFont.png")
+var DefaultFont = load("res://assets/textures/UI/AppleRunFont.png")
 
 func _ready() -> void:
 	_update_counter_position()
+	$Counter.label_settings.font = DefaultFont
 	# Получение рекорда игрока
 	actual_record = Stats_Profiler._get_value("record")
 
@@ -20,7 +23,7 @@ func _update_counter_position() -> void:
 		var visible_weight = screen_size.x / camera.zoom.y
 
 		$Image.global_position.x = (0 - (visible_weight - 1920) / 2) + 32
-		$Label.global_position.x = (0 - (visible_weight - 1920) / 2) + 130
+		$Counter.global_position.x = (0 - (visible_weight - 1920) / 2) + 130
 		
 # Обновление текстуры
 func _update_texture() -> void:
@@ -31,6 +34,7 @@ func _update_texture() -> void:
 		$"../new_record_text/AnimationPlayer".play("new_record")
 		$Image/DeadParticles.emitting = true
 		$Image/AudioStreamPlayer.play()
+		$Counter.label_settings.font = GoldenFont
 
 # Функция для изменения счета
 func _update_count(much:int) -> void:
@@ -41,7 +45,7 @@ func _update_count(much:int) -> void:
 		
 		# Добавление недостающих нулей
 		while len(string_count) < 10:
-			string_count = "0" + string_count
+			string_count = "*" + string_count
 		
 		GlobalScript.new_record_count = count
 		# Обновление текстуры по надобности
@@ -51,7 +55,7 @@ func _update_count(much:int) -> void:
 			Stats_Profiler._save_statistic()
 			_update_texture()
 		
-		$Label.text = string_count
+		$Counter.text = string_count
 
 # Изменение счета по таймеру
 func _on_timer_timeout() -> void:

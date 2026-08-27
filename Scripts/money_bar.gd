@@ -22,6 +22,6 @@ func add_money_to_count(count: int) -> void:
 	var money_text := str(money)
 	
 	while money_text.length() < 6:
-		money_text = "0" + money_text
+		money_text = "*" + money_text
 	
 	$Control/Label.text = money_text

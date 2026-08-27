@@ -50,15 +50,20 @@ func _process(delta: float) -> void:
 			$Sprite.speed_scale = sprite_speed + sprite_speed_addition
 
 func _physics_process(delta: float) -> void:
-	if "speed_addition" in $"../..":
-		sprite_speed_addition = $"../..".speed_addition / 1000
-	
-	$Sprite.speed_scale = sprite_speed + sprite_speed_addition
-	
+	# 1. Позицию по X проверяем всегда
 	if position.x != 0:
 		position.x = 0
 
+	# 2. Все расчеты движения и СКОРОСТИ делаем ТОЛЬКО если игра идет
 	if not GlobalScript.stop_game:
+		# Считываем ускорение из узла уровня только во время активной игры
+		if "speed_addition" in $"../..":
+			sprite_speed_addition = $"../..".speed_addition / 1000
+		
+		# Обновляем скорость анимации спрайта
+		$Sprite.speed_scale = sprite_speed + sprite_speed_addition
+		
+		# Логика прыжков и падения
 		if (Input.is_action_just_pressed("jump") or Input.is_action_just_pressed("mouse_jump")) and not is_on_floor():
 			jerk()
 		elif not is_on_floor():
@@ -74,7 +79,15 @@ func _physics_process(delta: float) -> void:
 		
 		if velocity.y > 0:
 			$Sprite.play("fall")
+			
 		move_and_slide()
+	else:
+		# Если игра остановлена, но игрок мертв — даем анимации урона проиграться
+		if dead:
+			$Sprite.speed_scale = sprite_speed + sprite_speed_addition
+		else:
+			# Если это просто обычная пауза — останавливаем анимацию
+			$Sprite.speed_scale = 0
 
 func jerk() -> void:
 	velocity.y = -JUMP_VELOCITY

@@ -38,10 +38,10 @@ func _update_texts() -> void:
 	var record: String = str(Stats_Profiler._get_value("record"))
 	
 	# Добавление недостающих нулей
-	while len(count) < 9:
-		count = "0" + count
-	while len(record) < 9:
-		record = "0" + record
+	while len(count) < 10:
+		count = "*" + count
+	while len(record) < 10:
+		record = "*" + record
 	
 	$Buttons/texts/count.text = count
 	$Buttons/texts/record.text = record

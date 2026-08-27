@@ -19,7 +19,7 @@ width = 786
 atlas = ExtResource("1_uclm5")
 region = Rect2(0, 88, 320, 88)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_sg122"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_itxlo"]
 atlas = ExtResource("1_uclm5")
 region = Rect2(0, 0, 320, 88)
 
@@ -88,11 +88,8 @@ texture = ExtResource("2_ngdvl")
 repeat_size = Vector2(1920, 0)
 repeat_times = 5
 
-[node name="TextureRect" type="TextureRect" parent="Clouds 1"]
-modulate = Color(1, 1, 1, 0.941176)
-offset_top = -90.0
-offset_right = 320.0
-offset_bottom = -2.00002
+[node name="Sprite2D" type="Sprite2D" parent="Clouds 1"]
+position = Vector2(960, 174)
 scale = Vector2(6, 6)
 texture = SubResource("AtlasTexture_sox5b")
 
@@ -100,13 +97,11 @@ texture = SubResource("AtlasTexture_sox5b")
 repeat_size = Vector2(1920, 0)
 repeat_times = 5
 
-[node name="TextureRect" type="TextureRect" parent="Clouds 2"]
-modulate = Color(1, 1, 1, 0.941176)
-offset_top = 36.0
-offset_right = 320.0
-offset_bottom = 124.0
+[node name="Sprite2D" type="Sprite2D" parent="Clouds 2"]
+position = Vector2(920, 251)
 scale = Vector2(6, 6)
-texture = SubResource("AtlasTexture_sg122")
+texture = SubResource("AtlasTexture_itxlo")
+offset = Vector2(6, 6)
 
 [node name="Mountains" type="Parallax2D" parent="."]
 repeat_size = Vector2(2297.96, 0)

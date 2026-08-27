@@ -1,4 +1,4 @@
-[gd_scene load_steps=199 format=3 uid="uid://sxhax6lahymf"]
+[gd_scene load_steps=198 format=3 uid="uid://sxhax6lahymf"]
 
 [ext_resource type="Script" uid="uid://cwadfx8t5ucl8" path="res://Scripts/bg_parralax.gd" id="1_cdfg5"]
 [ext_resource type="Texture2D" uid="uid://bx0d0ldy3h06d" path="res://assets/textures/Clouds.png" id="1_e23ap"]
@@ -33,13 +33,12 @@
 [ext_resource type="Script" uid="uid://dji1m4nqilmrg" path="res://Scripts/zone_skin_scroll.gd" id="28_d7ivg"]
 [ext_resource type="Theme" uid="uid://ypilgbspxcie" path="res://main_menu.tres" id="29_d7ivg"]
 [ext_resource type="PackedScene" uid="uid://cxy2c7ncu4sh8" path="res://Scenes/player.tscn" id="30_8735d"]
-[ext_resource type="Script" uid="uid://chx1aklsos3nq" path="res://Scripts/links_panel.gd" id="30_jisd2"]
+[ext_resource type="Script" path="res://Scripts/links_panel.gd" id="30_jisd2"]
 [ext_resource type="Script" uid="uid://d4nxx7qfsuj0q" path="res://Scripts/news.gd" id="31_jx1ql"]
 [ext_resource type="Texture2D" uid="uid://jnnr0o2q62bp" path="res://assets/textures/UI/menu_black7.png" id="32_3pcyq"]
 [ext_resource type="Texture2D" uid="uid://01fj3c6p7w5q" path="res://assets/textures/UI/Icons.png" id="33_s5man"]
 [ext_resource type="Texture2D" uid="uid://cw3p41ft7y23t" path="res://assets/textures/UI/menu_black6.png" id="36_7siv8"]
 [ext_resource type="Texture2D" uid="uid://cxxdkq5kjxh5d" path="res://assets/textures/UI/Shop.png" id="39_eco2t"]
-[ext_resource type="Script" uid="uid://dpgvviulv0sxu" path="res://Scripts/shop_gui.gd" id="39_r4168"]
 [ext_resource type="Script" uid="uid://cem04faxha25s" path="res://Scenes/ui/load_all_skins.gd" id="40_kal3i"]
 [ext_resource type="PackedScene" uid="uid://csv4lf6l12uf5" path="res://Scenes/other/coin.tscn" id="41_wktv4"]
 [ext_resource type="Script" uid="uid://s54giid48fyy" path="res://Scripts/buy_buttons.gd" id="42_0wnjb"]
@@ -48,7 +47,6 @@
 [ext_resource type="FontFile" uid="uid://dkm447ll7ldtg" path="res://assets/textures/UI/AppleRunFont.png" id="42_wktv4"]
 [ext_resource type="Texture2D" uid="uid://mqktfytf0ko1" path="res://assets/textures/UI/Shop/menu_black8.png" id="43_j4hft"]
 [ext_resource type="Texture2D" uid="uid://bjx2fww7k1x5v" path="res://assets/textures/UI/Shop/Statues.png" id="43_xcf24"]
-[ext_resource type="AudioStream" uid="uid://b1damuvy0jqws" path="res://assets/music/1272767_Apple-Run---Shop-OST.mp3" id="43_y4wpr"]
 [ext_resource type="Texture2D" uid="uid://cx4nwgujicebu" path="res://assets/textures/UI/Shop/Shop_Text.png" id="48_1ob64"]
 
 [sub_resource type="Gradient" id="Gradient_4nnnn"]
@@ -689,7 +687,7 @@ region = Rect2(113, 49, 14, 14)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qgvty"]
 atlas = ExtResource("4_1u1h3")
-region = Rect2(20, 20, 71, 20)
+region = Rect2(20, 80, 71, 20)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3no6k"]
 atlas = ExtResource("4_1u1h3")
@@ -1034,6 +1032,8 @@ _data = {
 &"hide": SubResource("Animation_3no6k")
 }
 
+[sub_resource type="GDScript" id="GDScript_lfvlb"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_g6ido"]
 atlas = ExtResource("43_xcf24")
 region = Rect2(27, 0, 27, 27)
@@ -1139,7 +1139,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("ShopOST:volume_db")
+tracks/0/path = NodePath("MainMenuOST:volume_db")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -1151,34 +1151,10 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("MainMenuOST:volume_db")
+tracks/1/path = NodePath("MainMenuOST:playing")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [-6.7]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("ShopOST:playing")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("MainMenuOST:playing")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -1190,46 +1166,22 @@ resource_name = "new_animation"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("ShopOST:volume_db")
+tracks/0/path = NodePath("MainMenuOST:volume_db")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [-80.0, -6.7]
+"values": [-6.7, -80.0]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("MainMenuOST:volume_db")
+tracks/1/path = NodePath("MainMenuOST:playing")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [-6.7, -80.0]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("ShopOST:playing")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("MainMenuOST:playing")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
 "times": PackedFloat32Array(1),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -1787,7 +1739,7 @@ layout_mode = 0
 offset_top = 27.0
 offset_right = 97.0
 offset_bottom = 38.0
-text = "версия 0.1.0"
+text = "beta 0.1.1"
 label_settings = SubResource("LabelSettings_y4wpr")
 horizontal_alignment = 2
 
@@ -2052,7 +2004,7 @@ offset_left = 126.5
 offset_top = 37.4999
 offset_right = 214.5
 offset_bottom = 48.4999
-text = "000000000"
+text = "**********"
 label_settings = SubResource("LabelSettings_xcf24")
 horizontal_alignment = 2
 
@@ -2244,11 +2196,12 @@ libraries = {
 }
 
 [node name="ShopGUI" type="Control" parent="."]
+visible = false
 z_index = 8
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
-script = ExtResource("39_r4168")
+script = SubResource("GDScript_lfvlb")
 
 [node name="mainGUI" type="Control" parent="ShopGUI"]
 anchors_preset = 0
@@ -2699,11 +2652,6 @@ libraries = {
 stream = ExtResource("10_wvo6i")
 volume_db = -6.7
 autoplay = true
-bus = &"Music"
-
-[node name="ShopOST" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("43_y4wpr")
-volume_db = -6.7
 bus = &"Music"
 
 [node name="music anim" type="AnimationPlayer" parent="."]

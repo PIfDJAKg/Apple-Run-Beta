@@ -1,0 +1,25 @@
+[remap]
+
+importer="font_data_image"
+type="FontFile"
+uid="uid://buym0hhdyena4"
+path="res://.godot/imported/AppleRuGoldenFont.png-cc37d19ee4dbedd4f073142409918570.fontdata"
+
+[deps]
+
+source_file="res://assets/textures/UI/AppleRuGoldenFont.png"
+dest_files=["res://.godot/imported/AppleRuGoldenFont.png-cc37d19ee4dbedd4f073142409918570.fontdata"]
+
+[params]
+
+character_ranges=PackedStringArray("\'0\' -6", "\'1\' -6", "\'2\' -6", "\'3\' -6", "\'4\' -6", "\'5\' -6", "\'6\' -6", "\'7\' -6", "\'8\' -6", "\'9\' -6", "\'*\' -6")
+kerning_pairs=PackedStringArray()
+columns=11
+rows=1
+image_margin=Rect2i(0, 0, 0, 0)
+character_margin=Rect2i(0, 0, 0, 0)
+ascent=10
+descent=0
+fallbacks=[]
+compress=true
+scaling_mode=2

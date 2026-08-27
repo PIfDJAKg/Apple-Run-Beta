@@ -50,7 +50,10 @@ func _physics_process(delta: float) -> void:
 			$Sprite.sprite_frames = load("res://npc skins/" + skin_array[randi_range(0, len(skin_array) - 1)] + ".tres")
 		move_and_slide()
 		
-	elif GlobalScript.stop_game and $Sprite.is_playing():
-		$Sprite.play("damage")
-		await get_tree().create_timer(0.5).timeout
-		$Sprite.pause()
+	else:
+		if GlobalScript.player_dead:
+			if $Sprite.animation != "damage":
+				$Sprite.play("damage")
+		else:
+			if $Sprite.is_playing():
+				$Sprite.speed_scale = 0

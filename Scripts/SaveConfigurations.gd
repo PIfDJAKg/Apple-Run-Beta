@@ -5,7 +5,7 @@ var config_file_path := "user://config.cfg"
 
 var default_values := {
 	"sound":0,
-	"music":-6,
+	"music":0,
 	"detail":true,
 	"hitboxes":false,
 	"v-sync":true,
